@@ -118,6 +118,10 @@ def _unicode_from_mapping(s: str) -> str:
     return chr(int(m.group(1), 16)) if m else ""
 
 
+def _is_pua(text: str) -> bool:
+    return any(0xE000 <= ord(c) <= 0xF8FF or ord(c) >= 0xF0000 for c in text)
+
+
 def _witness_table(root) -> dict[str, str]:
     return {
         w.get(f"{{{XML_NS}}}id"): (w.text or "").strip()
@@ -230,8 +234,11 @@ def parse_xml_p5(data: bytes | str, juan: int | None = None) -> Juan:
         if name == "g":
             ref = (el.get("ref") or "").lstrip("#")
             info = gaiji.get(ref, {})
-            text = el.text or _unicode_from_mapping(info.get("unicode", "")) \
-                or _unicode_from_mapping(info.get("normal_unicode", "")) or info.get("composition", "")
+            text = el.text or ""
+            if not text or _is_pua(text):
+                # 私用區字元在一般電腦上無法顯示，改用 CBETA 的通用字或 Unicode 對應
+                text = info.get("normalized form") or _unicode_from_mapping(info.get("unicode", "")) \
+                    or _unicode_from_mapping(info.get("normal_unicode", "")) or info.get("composition", "") or text
             b.add(Token(GAIJI, text, code=ref, composition=info.get("composition", "")))
             return
         if name == "caesura":

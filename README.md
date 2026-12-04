@@ -9,7 +9,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 - [x] Phase 0：專案骨架、測試框架、CBETA API 實測（[紀錄](docs/cbeta_api.md)）
 - [x] Phase 1：CBETA 搜尋與抓取（夾注、缺字、行號、校勘都保留；有快取）
 - [x] Phase 2：轉寫（音節／注音／天城體／悉曇體）
-- [ ] Phase 3：分句、版本搜尋、對齊
+- [x] Phase 3：分句、版本搜尋、對齊
 - [ ] Phase 4：字典與連音拆解
 - [ ] Phase 5：漢字→梵語還原
 - [ ] Phase 6：HTML 報告與人工修正
@@ -46,6 +46,23 @@ mantra fetch T1064 --json T1064.json     # 另存完整結構化資料
 mantra transliterate "gate gate pāragate" # 音節、注音、天城體、悉曇體
 mantra transliterate "oṃ maṇipadme hūṃ" --to zhuyin,deva
 ```
+
+### 找版本、分句、對齊（Phase 3）
+
+```powershell
+mantra find-variants 心經咒              # 用別名（見 config/mantra_aliases.yaml）
+mantra find-variants T1050:4:0062c24     # 用 CBETA 位置（經號:卷:行號）
+mantra find-variants "唵(引)麼抳鉢訥銘(二合)吽(引)"   # 直接貼咒文
+mantra mantras                           # 列出已存的咒語與版本編號
+mantra align 1                           # 逐句對照（終端機有顏色）
+mantra align 1 --html 心經咒對照.html     # 另存 HTML 對照表
+mantra resplit 3                         # 看版本 3 目前的分句
+mantra resplit 3 "揭帝揭帝|般羅揭帝|般羅僧揭帝|菩提莎婆訶"   # 手動改分句
+mantra pick 1 3,4,7                      # 重新選擇要比較的版本
+```
+
+- `find-variants` 會列出候選版本與相似度，讓你輸入要納入的編號後才存檔。
+- 換字是否「音近」依《廣韻》中古音判斷，見 `src/mantra/variants/normalize.py`；《廣韻》沒收的咒語用字可在 `config/char_variants.yaml` 補上。
 
 - 注音沒有官方標準，對照表在 `config/zhuyin_map.yaml`，改了馬上生效。濁音以 ˬ、捲舌音以 ˳ 標記（組合式附加符號在 Windows 上會變方框）。
 - 終端機通常沒有悉曇字型，悉曇體可能顯示成方框；HTML 報告會內嵌 Noto Sans Siddham。

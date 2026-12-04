@@ -126,6 +126,27 @@ class CbetaClient:
             hits.append(hit)
         return int(data.get("num_found", len(hits))), hits
 
+    def search_title(self, title: str, rows: int = 30) -> list[dict]:
+        """經名檢索：回傳 [{work, juan（卷數）, title, byline, dynasty}]。"""
+        data = self.http.get_json(ep.SEARCH_TITLE, {"q": title, "rows": rows})
+        out = []
+        for r in data.get("results", []):
+            out.append({
+                "work": r.get("work", ""), "juans": int(r.get("juan") or 1),
+                "title": r.get("content", ""), "byline": r.get("byline", ""),
+                "dynasty": r.get("time_dynasty", ""),
+            })
+        return out
+
+    def search_similar(self, text: str) -> list[tuple[str, int, str]]:
+        """相似段落檢索：回傳 [(work, juan, 行號)]。"""
+        data = self.http.get_json(ep.SEARCH_SIMILAR, {"q": text})
+        out = []
+        for r in data.get("results", []):
+            m = re.search(r"_p(\w+)$", r.get("linehead", "") or "")
+            out.append((r.get("work", ""), int(r.get("juan") or 1), m.group(1) if m else ""))
+        return out
+
     # -- 抓整卷 -----------------------------------------------------------
     def fetch(self, work: str, juan: int = 1, *, source: str = "auto", vol: str | None = None) -> Juan:
         """取得整卷。source：auto（先 API，失敗改 XML）、api、xml。"""

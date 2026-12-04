@@ -34,3 +34,4 @@ markers = [
     "network: 需要連線到 CBETA 等外部服務的測試（預設略過，用 -m network 執行）",
 ]
 addopts = "-m 'not network'"
+pythonpath = ["tests"]

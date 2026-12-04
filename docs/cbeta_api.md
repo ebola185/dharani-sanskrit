@@ -6,6 +6,9 @@
 |---|---|---|
 | `GET /stable/search` | `q`, `rows`, `start` | 可用。回傳 `num_found` 與 `results[]`，每筆含 `work`（如 T0251）、`juan`、`title`、`byline`、`creators`、`time_dynasty`、`file`、`term_hits`。 |
 | `GET /stable/search/kwic` | `q`, **`work`（必填）**, `juan`, `around` | 可用。回傳 `results[]`，每筆含 `vol`、`lb`（行號，如 0848c21）、`kwic`（上下文）。不帶 `work` 會回 `缺少必要參數： work 佛典編號`。 |
+| `GET /stable/search/title` | `q`, `rows` | 可用。經名檢索，回傳 `work`、`content`（經名）、`juan`（卷數）、`byline`。 |
+| `GET /stable/search/similar` | `q` | 可用。相似段落（模糊）檢索，回傳 `work`、`juan`、`linehead`（如 `T08n0252_p0849b12`）。結果較雜，只當候選來源。 |
+| `GET /stable/search/variants` | `q` | 可用。回傳異體字寫法，例如「揭帝」→「結帝」。尚未使用。 |
 | `GET /stable/works` | `work` | 可用。回傳經名、譯者、朝代、冊別 `vol`、卷數、`cjk_chars`。 |
 | `GET /stable/juans` | `work`, `juan`, `work_info=1` | 可用。`results[0]` 是整卷 HTML：行號在 `span.lb`（id 如 `T08n0251_p0848a01`），正文在 `span.t`，標點在 `span.pc`。 |
 

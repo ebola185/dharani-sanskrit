@@ -163,16 +163,210 @@ def transliterate(
         typer.echo("（悉曇體需要 Noto Sans Siddham 字型才能正確顯示；終端機看不到時，Phase 6 的 HTML 報告會內嵌字型。）")
 
 
+def _parse_selection(text: str, n: int) -> list[int]:
+    text = text.strip().lower()
+    if text in ("all", "a", "全部"):
+        return list(range(1, n + 1))
+    out = set()
+    for part in text.replace("，", ",").split(","):
+        part = part.strip()
+        if "-" in part:
+            a, b = part.split("-")
+            out.update(range(int(a), int(b) + 1))
+        elif part:
+            out.add(int(part))
+    return sorted(i for i in out if 1 <= i <= n)
+
+
 @app.command("find-variants")
-def find_variants(query: str) -> None:
-    """找出同一咒語的各個版本。"""
-    _todo("Phase 3")
+def find_variants(
+    query: str = typer.Argument(..., help="咒語名稱（如 大悲咒）、咒文、或位置（如 T0251:0848c21、T1050:4:0062c24）"),
+    threshold: float = typer.Option(0.5, "--threshold", help="相似度門檻（0–1）"),
+    max_fetch: int = typer.Option(40, "--max-fetch", help="最多檢查幾卷"),
+    rows: int = typer.Option(20, "--rows", help="每個片段最多取幾筆檢索結果"),
+    select: str = typer.Option(None, "--select", help="直接指定要納入的編號，如 1,2,5 或 all（不互動）"),
+    yes: bool = typer.Option(False, "--yes", "-y", help="全部納入，不互動"),
+    name: str = typer.Option(None, "--name", help="存檔用的咒語名稱"),
+    offline: bool = typer.Option(False, "--offline", help="只用本機快取"),
+) -> None:
+    """找出同一咒語在各經典的版本，勾選後存進資料庫。"""
+    from mantra.cbeta.http import FetchError
+    from mantra.db import DB
+    from mantra.variants.finder import VariantFinder, resolve_seed
+
+    client = _client(offline=offline)
+    try:
+        seed = resolve_seed(query, client)
+    except (FetchError, ValueError) as e:
+        _fail(e)
+    typer.echo(f"基準版本：{seed.source}\n  {seed.raw}\n")
+    finder = VariantFinder(client, rows=rows, max_fetch=max_fetch, threshold=threshold,
+                           progress=lambda m: typer.echo(f"  … {m}", err=True))
+    cands = finder.find(seed)
+    for line in finder.log:
+        typer.echo(f"  ! {line}", err=True)
+    if not cands:
+        typer.echo("沒有找到相似度超過門檻的版本。")
+        raise typer.Exit(code=1)
+    typer.echo(f"\n找到 {len(cands)} 個候選版本（依相似度排序）：\n")
+    for i, c in enumerate(cands, 1):
+        tag = "【基準】" if c.is_seed else ""
+        typer.echo(f"{i:>3}. {tag}{c.work} 卷{c.juan}《{c.title}》{c.byline}（{c.dynasty or '朝代不詳'}）"
+                   f"  相似度 {c.score:.2f}")
+        typer.echo(f"      {c.citation}")
+        typer.echo(f"      {c.raw[:80]}{'…' if len(c.raw) > 80 else ''}")
+    if yes:
+        chosen = list(range(1, len(cands) + 1))
+    elif select:
+        chosen = _parse_selection(select, len(cands))
+    else:
+        typer.echo("")
+        ans = typer.prompt("要納入比較的編號（例：1,2,5 或 1-4 或 all）", default="all")
+        chosen = _parse_selection(ans, len(cands))
+    if not chosen:
+        typer.echo("沒有選任何版本，未存檔。")
+        raise typer.Exit(code=1)
+    db = DB()
+    mid = db.add_mantra(name or seed.name, [query] if query != seed.name else [], query)
+    for i, c in enumerate(cands, 1):
+        db.upsert_work(c.work, c.title, c.byline, c.dynasty, c.vol)
+        vid = db.add_version(mid, work=c.work, juan=c.juan, lb_start=c.lb_start, lb_end=c.lb_end,
+                             citation=c.citation, units=c.units, score=c.score,
+                             found_by="；".join(sorted(c.found_by)), selected=i in chosen)
+        db.conn.execute("UPDATE versions SET text=? WHERE id=?", (c.raw, vid))
+    db.conn.commit()
+    typer.echo(f"\n已存成咒語 #{mid}，納入 {len(chosen)} 個版本。下一步：mantra align {mid}")
+
+
+@app.command("mantras")
+def list_mantras() -> None:
+    """列出資料庫中的咒語與版本。"""
+    from mantra.db import DB
+
+    db = DB()
+    rows = db.mantras()
+    if not rows:
+        typer.echo("資料庫中還沒有咒語，請先執行 mantra find-variants。")
+    for m in rows:
+        typer.echo(f"#{m['id']} {m['name']}")
+        for v in db.versions(m["id"], selected_only=False):
+            mark = "✓" if v["selected"] else "　"
+            split_mark = "（手動分句）" if v["manual_splits"] else ""
+            typer.echo(f"   {mark} 版本 {v['id']}：{v['work']} {v['citation']}{split_mark}  {v['text'][:50]}")
+
+
+@app.command("pick")
+def pick(mantra_id: int, versions: str = typer.Argument(..., help="要納入的版本編號，如 3,4,7 或 all")) -> None:
+    """重新選擇要納入比較的版本（版本編號見 mantra mantras）。"""
+    from mantra.db import DB
+
+    db = DB()
+    allv = db.versions(mantra_id, selected_only=False)
+    ids = {v["id"] for v in allv}
+    if versions.strip().lower() == "all":
+        keep = ids
+    else:
+        keep = {int(x) for x in versions.replace("，", ",").split(",") if x.strip()}
+    if not keep <= ids:
+        typer.echo(f"✗ 版本編號 {sorted(keep - ids)} 不屬於咒語 #{mantra_id}", err=True)
+        raise typer.Exit(code=2)
+    for v in allv:
+        db.set_selected(v["id"], v["id"] in keep)
+    db.log_edit("mantras", mantra_id, "selected_versions", None, ",".join(map(str, sorted(keep))))
+    typer.echo(f"咒語 #{mantra_id} 現在納入 {len(keep)} 個版本。")
+
+
+def _version_segments(db, v, max_len: int):
+    from mantra.segment.splitter import segments_from_raw
+
+    return segments_from_raw(v["text"], db.units(v), v["manual_splits"], max_len=max_len)
 
 
 @app.command()
-def align(mantra_id: int) -> None:
-    """分句並跨版本對齊。"""
-    _todo("Phase 3")
+def align(
+    mantra_id: int,
+    reference: int = typer.Option(None, "--reference", help="以哪個版本的分句為準（版本編號）"),
+    html_out: str = typer.Option(None, "--html", help="另存成 HTML 對照表"),
+    max_len: int = typer.Option(8, "--max-len", help="沒有句數或標點時，每句最多幾字"),
+    no_color: bool = typer.Option(False, "--no-color", help="不使用顏色"),
+) -> None:
+    """分句並跨版本對齊，列出逐句對照表。"""
+    from pathlib import Path
+
+    from mantra.db import DB
+    from mantra.segment.aligner import build_table
+    from mantra.segment.render import table_html, table_terminal
+
+    db = DB()
+    m = db.mantra(mantra_id)
+    if m is None:
+        typer.echo(f"✗ 找不到咒語 #{mantra_id}", err=True)
+        raise typer.Exit(code=2)
+    vs = db.versions(mantra_id)
+    if not vs:
+        typer.echo("✗ 這個咒語沒有納入任何版本", err=True)
+        raise typer.Exit(code=2)
+    segs = [_version_segments(db, v, max_len) for v in vs]
+    names = [v["work"] if [x["work"] for x in vs].count(v["work"]) == 1 else f"{v['work']}#{v['id']}" for v in vs]
+    ref_idx = None
+    if reference is not None:
+        ids = [v["id"] for v in vs]
+        if reference not in ids:
+            typer.echo(f"✗ 版本 {reference} 不在納入的版本中", err=True)
+            raise typer.Exit(code=2)
+        ref_idx = ids.index(reference)
+    if ref_idx is None:
+        # 預設以搜尋時的基準版本為準
+        ref_idx = next((k for k, v in enumerate(vs) if "種子" in (v["found_by"] or "")), None)
+    table = build_table(names, segs, reference=ref_idx)
+    # 存分句結果與對齊後所屬的列
+    for k, v in enumerate(vs):
+        db.replace_segments(v["id"], segs[k])
+    typer.echo(f"咒語 #{mantra_id} {m['name']}：{len(vs)} 個版本，{len(table.rows)} 句\n")
+    for k, v in enumerate(vs):
+        basis = {"number": "原文句數", "punct": "標點", "structure": "結構詞", "length": "字數",
+                 "manual": "手動", "whole": "未分句"}.get(segs[k][0].basis if segs[k] else "", "")
+        typer.echo(f"  版本 {v['id']} {names[k]}：{len(segs[k])} 句（分句依據：{basis}）  {v['citation']}")
+    typer.echo("")
+    typer.echo(table_terminal(table, color=not no_color))
+    if html_out:
+        Path(html_out).write_text(
+            table_html(table, f"{m['name']} 版本對照", [v["citation"] for v in vs]), encoding="utf-8")
+        typer.echo(f"已存成 {html_out}")
+
+
+@app.command()
+def resplit(
+    version_id: int,
+    spec: str = typer.Argument(None, help="用 | 標出切點，如「揭帝|揭帝|般羅揭帝|般羅僧揭帝|菩提|莎婆訶」"),
+    clear: bool = typer.Option(False, "--clear", help="清除手動分句，恢復自動分句"),
+) -> None:
+    """手動調整某個版本的分句，結果存進資料庫（修改紀錄另存）。"""
+    from mantra.db import DB
+    from mantra.segment.splitter import resplit as do_resplit, segments_from_raw, units_of
+
+    db = DB()
+    v = db.version(version_id)
+    if v is None:
+        typer.echo(f"✗ 找不到版本 {version_id}", err=True)
+        raise typer.Exit(code=2)
+    if clear:
+        db.set_manual_splits(version_id, None, "清除手動分句")
+        typer.echo("已恢復自動分句。")
+        return
+    if not spec:
+        segs = segments_from_raw(v["text"], db.units(v), v["manual_splits"])
+        typer.echo("目前分句：" + "|".join(s.hanzi for s in segs))
+        typer.echo("要修改時：mantra resplit " + str(version_id) + " \"" + "|".join(s.hanzi for s in segs) + "\"")
+        return
+    base = segments_from_raw(v["text"], db.units(v))
+    try:
+        do_resplit(units_of(base), spec)
+    except ValueError as e:
+        typer.echo(f"✗ {e}", err=True)
+        raise typer.Exit(code=2)
+    db.set_manual_splits(version_id, spec.replace("｜", "|"), "手動分句")
+    typer.echo(f"已存檔。執行 mantra align {v['mantra_id']} 查看新的對照表。")
 
 
 @app.command()

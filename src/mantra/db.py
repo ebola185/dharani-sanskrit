@@ -1,0 +1,150 @@
+"""SQLite 資料庫（data/mantra.db）。人工修正一律另存一筆，不覆蓋原始推測。"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+from mantra.paths import DB_PATH
+from mantra.segment.splitter import Segment, Unit
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS works (
+    work TEXT PRIMARY KEY, title TEXT, byline TEXT, dynasty TEXT, vol TEXT
+);
+CREATE TABLE IF NOT EXISTS mantras (
+    id INTEGER PRIMARY KEY, name TEXT NOT NULL, aliases TEXT DEFAULT '[]',
+    query TEXT, created_at REAL
+);
+CREATE TABLE IF NOT EXISTS versions (
+    id INTEGER PRIMARY KEY, mantra_id INTEGER NOT NULL REFERENCES mantras(id),
+    work TEXT, juan INTEGER, lb_start TEXT, lb_end TEXT, citation TEXT,
+    text TEXT,              -- 含夾注的原文
+    units TEXT,             -- JSON：[{char, notes, lb, gaiji}]
+    score REAL, found_by TEXT, selected INTEGER DEFAULT 1,
+    manual_splits TEXT      -- 使用者指定的切法，如「揭帝|揭帝|般羅揭帝」
+);
+CREATE TABLE IF NOT EXISTS segments (
+    id INTEGER PRIMARY KEY, version_id INTEGER NOT NULL REFERENCES versions(id),
+    idx INTEGER, hanzi TEXT, text TEXT, notes TEXT, label TEXT, basis TEXT,
+    row_idx INTEGER         -- 對齊後屬於第幾列
+);
+CREATE TABLE IF NOT EXISTS reconstructions (
+    id INTEGER PRIMARY KEY, segment_id INTEGER REFERENCES segments(id),
+    iast TEXT, score REAL, source TEXT, rationale TEXT, created_at REAL
+);
+CREATE TABLE IF NOT EXISTS analyses (
+    id INTEGER PRIMARY KEY, reconstruction_id INTEGER REFERENCES reconstructions(id),
+    word TEXT, stem TEXT, pos TEXT, inflection TEXT, meaning TEXT, sandhi_rule TEXT
+);
+CREATE TABLE IF NOT EXISTS human_edits (
+    id INTEGER PRIMARY KEY, target TEXT, target_id INTEGER, field TEXT,
+    old_value TEXT, new_value TEXT, note TEXT, created_at REAL
+);
+"""
+
+
+class DB:
+    def __init__(self, path: Path | str | None = None) -> None:
+        self.path = Path(path) if path else DB_PATH
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.conn = sqlite3.connect(self.path)
+        self.conn.row_factory = sqlite3.Row
+        self.conn.executescript(SCHEMA)
+
+    def close(self) -> None:
+        self.conn.close()
+
+    # -- 經目 ---------------------------------------------------------------
+    def upsert_work(self, work: str, title: str = "", byline: str = "", dynasty: str = "", vol: str = "") -> None:
+        self.conn.execute(
+            "INSERT INTO works VALUES (?,?,?,?,?) ON CONFLICT(work) DO UPDATE SET "
+            "title=COALESCE(NULLIF(excluded.title,''),title), byline=COALESCE(NULLIF(excluded.byline,''),byline),"
+            "dynasty=COALESCE(NULLIF(excluded.dynasty,''),dynasty), vol=COALESCE(NULLIF(excluded.vol,''),vol)",
+            (work, title, byline, dynasty, vol),
+        )
+        self.conn.commit()
+
+    def work(self, work: str) -> sqlite3.Row | None:
+        return self.conn.execute("SELECT * FROM works WHERE work=?", (work,)).fetchone()
+
+    # -- 咒語與版本 ---------------------------------------------------------
+    def add_mantra(self, name: str, aliases: list[str] | None = None, query: str = "") -> int:
+        cur = self.conn.execute(
+            "INSERT INTO mantras (name, aliases, query, created_at) VALUES (?,?,?,?)",
+            (name, json.dumps(aliases or [], ensure_ascii=False), query, time.time()),
+        )
+        self.conn.commit()
+        return cur.lastrowid
+
+    def mantras(self) -> list[sqlite3.Row]:
+        return self.conn.execute("SELECT * FROM mantras ORDER BY id").fetchall()
+
+    def mantra(self, mantra_id: int) -> sqlite3.Row | None:
+        return self.conn.execute("SELECT * FROM mantras WHERE id=?", (mantra_id,)).fetchone()
+
+    def add_version(self, mantra_id: int, *, work: str, juan: int, lb_start: str, lb_end: str,
+                    citation: str, units: list[Unit], score: float, found_by: str,
+                    selected: bool = True) -> int:
+        text = "".join(u.text for u in units)
+        cur = self.conn.execute(
+            "INSERT INTO versions (mantra_id, work, juan, lb_start, lb_end, citation, text, units, score,"
+            " found_by, selected) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (mantra_id, work, juan, lb_start, lb_end, citation, text,
+             json.dumps([u.to_dict() for u in units], ensure_ascii=False), score, found_by, int(selected)),
+        )
+        self.conn.commit()
+        return cur.lastrowid
+
+    def versions(self, mantra_id: int, selected_only: bool = True) -> list[sqlite3.Row]:
+        q = "SELECT * FROM versions WHERE mantra_id=?" + (" AND selected=1" if selected_only else "")
+        return self.conn.execute(q + " ORDER BY id", (mantra_id,)).fetchall()
+
+    def version(self, version_id: int) -> sqlite3.Row | None:
+        return self.conn.execute("SELECT * FROM versions WHERE id=?", (version_id,)).fetchone()
+
+    @staticmethod
+    def units(row: sqlite3.Row) -> list[Unit]:
+        return [Unit.from_dict(d) for d in json.loads(row["units"])]
+
+    def set_selected(self, version_id: int, selected: bool) -> None:
+        self.conn.execute("UPDATE versions SET selected=? WHERE id=?", (int(selected), version_id))
+        self.conn.commit()
+
+    def set_manual_splits(self, version_id: int, spec: str | None, note: str = "") -> None:
+        old = self.version(version_id)["manual_splits"]
+        self.conn.execute("UPDATE versions SET manual_splits=? WHERE id=?", (spec, version_id))
+        self.log_edit("versions", version_id, "manual_splits", old, spec, note)
+
+    # -- 分句 ---------------------------------------------------------------
+    def replace_segments(self, version_id: int, segments: list[Segment], rows: list[int] | None = None) -> list[int]:
+        self.conn.execute("DELETE FROM segments WHERE version_id=?", (version_id,))
+        ids = []
+        for k, s in enumerate(segments):
+            cur = self.conn.execute(
+                "INSERT INTO segments (version_id, idx, hanzi, text, notes, label, basis, row_idx)"
+                " VALUES (?,?,?,?,?,?,?,?)",
+                (version_id, s.index, s.hanzi, s.text, json.dumps(s.notes, ensure_ascii=False), s.label,
+                 s.basis, rows[k] if rows else None),
+            )
+            ids.append(cur.lastrowid)
+        self.conn.commit()
+        return ids
+
+    def segments(self, version_id: int) -> list[sqlite3.Row]:
+        return self.conn.execute(
+            "SELECT * FROM segments WHERE version_id=? ORDER BY idx", (version_id,)).fetchall()
+
+    # -- 人工修正紀錄 -------------------------------------------------------
+    def log_edit(self, target: str, target_id: int, field: str, old, new, note: str = "") -> None:
+        self.conn.execute(
+            "INSERT INTO human_edits (target, target_id, field, old_value, new_value, note, created_at)"
+            " VALUES (?,?,?,?,?,?,?)",
+            (target, target_id, field, old, new, note, time.time()),
+        )
+        self.conn.commit()
+
+    def edits(self) -> list[sqlite3.Row]:
+        return self.conn.execute("SELECT * FROM human_edits ORDER BY id").fetchall()

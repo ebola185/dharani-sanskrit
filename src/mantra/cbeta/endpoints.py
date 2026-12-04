@@ -7,6 +7,10 @@ API_BASE = "https://cbdata.dila.edu.tw/stable"
 SEARCH = f"{API_BASE}/search"  # ?q=...&rows=...&start=...
 # 關鍵字上下文：必須帶 work，可加 juan、around。回傳行號與含夾注的上下文。
 KWIC = f"{API_BASE}/search/kwic"  # ?q=...&work=T0251&juan=1&around=20
+# 經名檢索：回傳經名含關鍵字的經（2026-12-04 實測）。
+SEARCH_TITLE = f"{API_BASE}/search/title"  # ?q=大悲心陀羅尼&rows=30
+# 相似段落檢索（模糊比對），回傳 work、juan、linehead（如 T08n0252_p0849b12）。
+SEARCH_SIMILAR = f"{API_BASE}/search/similar"  # ?q=揭帝揭帝般羅揭帝…
 # 經目資訊：經名、譯者、朝代、冊別、卷數。
 WORKS = f"{API_BASE}/works"  # ?work=T0251
 # 整卷內容（HTML 片段，行號在 span.lb，正文在 span.t）。

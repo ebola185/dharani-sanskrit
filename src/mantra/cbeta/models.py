@@ -21,10 +21,11 @@ FOREIGN = "foreign"  # 非漢文（如悉曇、梵文轉寫）
 # 夾注分類
 NOTE_NUMBER = "number"  # 句數：一、二、十三…
 NOTE_PHONETIC = "phonetic"  # 音譯註記：引、二合、半音、去、上…
+NOTE_FANQIE = "fanqie"  # 反切注音：蘇紇反、多曷切
 NOTE_COMMENT = "comment"  # 其他說明文字
 
 _CJK_DIGITS = "〇一二三四五六七八九十百千"
-_NUMBER_RE = re.compile(rf"^[{_CJK_DIGITS}]+$")
+_NUMBER_RE = re.compile(rf"^[{_CJK_DIGITS}]+句?$")
 _PHONETIC_TERMS = (
     "二合", "三合", "四合", "引", "半音", "去", "上", "入", "平", "彈舌", "轉舌",
     "鼻音", "重", "輕", "長", "短", "聲", "合", "反", "切", "呼",
@@ -41,6 +42,8 @@ def classify_note(text: str) -> str:
     t = text.strip()
     if _NUMBER_RE.match(t):
         return NOTE_NUMBER
+    if re.match(r"^[^\s引合]{2}[反切]$", t):
+        return NOTE_FANQIE
     if len(t) <= 6 and any(term in t for term in _PHONETIC_TERMS):
         return NOTE_PHONETIC
     return NOTE_COMMENT
@@ -49,7 +52,7 @@ def classify_note(text: str) -> str:
 def split_note_number(text: str) -> tuple[str, str]:
     """把「引一」「二合三」拆成（音註, 句數）。不含句數時句數為空字串。"""
     t = text.strip()
-    m = re.match(rf"^(.*?(?:引|合|音|舌|去|上|入|聲))([{_CJK_DIGITS}]+)$", t)
+    m = re.match(rf"^(.*?(?:引|合|音|舌|去|上|入|聲))([{_CJK_DIGITS}]+)句?$", t)
     if m:
         return m.group(1), m.group(2)
     return t, ""
