@@ -8,7 +8,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 
 - [x] Phase 0：專案骨架、測試框架、CBETA API 實測（[紀錄](docs/cbeta_api.md)）
 - [x] Phase 1：CBETA 搜尋與抓取（夾注、缺字、行號、校勘都保留；有快取）
-- [ ] Phase 2：轉寫（注音／天城體／悉曇體）
+- [x] Phase 2：轉寫（音節／注音／天城體／悉曇體）
 - [ ] Phase 3：分句、版本搜尋、對齊
 - [ ] Phase 4：字典與連音拆解
 - [ ] Phase 5：漢字→梵語還原
@@ -43,7 +43,12 @@ mantra search "麼抳鉢訥銘" --rows 5
 mantra fetch T0251 --juan 1 --dharani    # 只看這一卷的咒語段落與校勘註
 mantra fetch T1050 --juan 4              # 整卷，夾注以 (引)、(二合) 表示
 mantra fetch T1064 --json T1064.json     # 另存完整結構化資料
+mantra transliterate "gate gate pāragate" # 音節、注音、天城體、悉曇體
+mantra transliterate "oṃ maṇipadme hūṃ" --to zhuyin,deva
 ```
+
+- 注音沒有官方標準，對照表在 `config/zhuyin_map.yaml`，改了馬上生效。濁音以 ˬ、捲舌音以 ˳ 標記（組合式附加符號在 Windows 上會變方框）。
+- 終端機通常沒有悉曇字型，悉曇體可能顯示成方框；HTML 報告會內嵌 Noto Sans Siddham。
 
 - 抓過的資料都存在 `data/cache/`，第二次執行不必再連線；加 `--offline` 只用快取，加 `--refresh` 強制重抓。
 - 連不到 CBETA API 時，`fetch` 會自動改從 GitHub 下載 CBETA 的 XML 原始檔。

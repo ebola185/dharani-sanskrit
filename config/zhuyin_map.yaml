@@ -1,33 +1,49 @@
-# IAST → 注音對照表（沒有官方標準，可自行修改）。Phase 2 會讀取此檔。
+# IAST → 注音對照表（沒有官方標準，可自行修改後直接生效）。
+#
+# 關於濁音與捲舌音的記號：CLAUDE.md 原本建議用組合附加符號（ㄉ̬、ㄉ̣），
+# 但 2026-12-04 在 Windows 實測，這類符號疊在注音上會顯示成方框。
+# 所以改用不疊字、各平台都能顯示的記號：濁音 ˬ（U+02EC，IPA 的濁音記號）、
+# 捲舌 ˳（U+02F3）。想改回原本的寫法，把下面對應的值換掉即可。
+# 輸出時以音節為單位，音節之間用空格，詞與詞之間用「 / 」。
 vowels:
   a: ㄚ
-  ā: ㄚˉ
+  ā: ㄚˉ        # 長音加 ˉ
   i: ㄧ
   ī: ㄧˉ
   u: ㄨ
   ū: ㄨˉ
-  e: ㄝ
+  e: ㄝ          # 梵語 e、o 本為長音
   o: ㄛ
   ai: ㄞ
   au: ㄠ
   ṛ: ㄖ˞
+  ṝ: ㄖ˞ˉ
+  ḷ: ㄌ˞
+  ḹ: ㄌ˞ˉ
 consonants:
   k: ㄍ
   kh: ㄎ
-  g: ㆣ
+  g: ㆣ          # 注音擴充字母（有聲 g）
   gh: ㆣʰ
+  ṅ: ㄫ          # 注音擴充字母（舌根鼻音 ng）
   c: ㄐ
   ch: ㄑ
-  j: ㆢ
+  j: ㆢ          # 注音擴充字母（有聲 j）
   jh: ㆢʰ
+  ñ: ㄬ          # 注音擴充字母（顎化鼻音 gn）
+  ṭ: ㄉ˳          # 捲舌音：t 組加 ˳（見檔頭說明）
+  ṭh: ㄊ˳
+  ḍ: ㄉˬ˳
+  ḍh: ㄉˬ˳ʰ
+  ṇ: ㄋ˳
   t: ㄉ
   th: ㄊ
-  d: ㄉ̬
-  dh: ㄉ̬ʰ
+  d: ㄉˬ          # 注音無有聲 d，以 ˬ（IPA 濁音記號）標記
+  dh: ㄉˬʰ
   n: ㄋ
   p: ㄅ
   ph: ㄆ
-  b: ㆠ
+  b: ㆠ          # 注音擴充字母（有聲 b）
   bh: ㆠʰ
   m: ㄇ
   y: ㄧ
@@ -38,7 +54,15 @@ consonants:
   ṣ: ㄕ
   s: ㄙ
   h: ㄏ
-# 捲舌音 ṭ ṭh ḍ ḍh ṇ：用 t 組的注音再加底點標記
-retroflex_mark: "̣"
-anusvara: ㄥ
-visarga: ㄏ
+modifiers:
+  ṃ: ㄥ          # anusvāra
+  ḥ: ㄏ          # visarga
+  m̐: ㄥ          # candrabindu
+# true：ṃ 依後面的子音變成 ㄇ（唇音前）／ㄋ（舌尖、捲舌、顎音前）／ㄥ（舌根音前）
+anusvara_assimilation: false
+anusvara_before:
+  labial: ㄇ
+  dental: ㄋ
+  velar: ㄥ
+syllable_separator: " "
+word_separator: " / "

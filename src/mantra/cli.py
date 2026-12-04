@@ -141,10 +141,26 @@ def fetch(
 @app.command()
 def transliterate(
     text: str,
-    to: str = typer.Option("zhuyin,deva,siddham", "--to", help="目標文字，以逗號分隔"),
+    to: str = typer.Option(
+        "syllables,zhuyin,deva,siddham", "--to",
+        help="目標，以逗號分隔：iast、syllables（音節）、zhuyin（注音）、deva（天城體）、siddham（悉曇體）",
+    ),
 ) -> None:
     """把 IAST 轉寫成注音、天城體、悉曇體。"""
-    _todo("Phase 2")
+    from mantra.script import TARGETS, transliterate as tr
+    from mantra.script.zhuyin import ZhuyinError
+
+    try:
+        result = tr(text, to.split(","))
+    except (ValueError, ZhuyinError) as e:
+        typer.echo(f"✗ {e}", err=True)
+        raise typer.Exit(code=2)
+    width = max(len(TARGETS[k][0]) for k in result)
+    for key, value in result.items():
+        label = TARGETS[key][0]
+        typer.echo(f"{label}{'　' * (width - len(label))}：{value}")
+    if "siddham" in result:
+        typer.echo("（悉曇體需要 Noto Sans Siddham 字型才能正確顯示；終端機看不到時，Phase 6 的 HTML 報告會內嵌字型。）")
 
 
 @app.command("find-variants")
