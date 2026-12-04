@@ -1,0 +1,78 @@
+/* VOICE: 安靜、學術，像一部經過校勘的寫經；資訊密而不亂
+   IDEA: 紺紙金字經——深藍經紙上以金泥書寫，每句咒文一行，旁註梵本
+   PICTURE: 每一句本身就是畫面：大字漢譯、金色 IAST、下方悉曇與天城體並列
+   COLOUR and TYPE: 紺青 #172554 為主、金泥 #b8860b 為輔、朱砂 #c2410c 標註信心；思源宋體＋Noto Serif＋Noto Sans Siddham
+   LAYOUT: 頂部紺色經題帶；下方工具列；咒句逐行列表，可展開拆連音與版本對照；最後是流程與轉寫試驗區 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#0d1326);--card:light-dark(#ffffff,#141c36);--ink:light-dark(#18181b,#e8e6df);--mute:light-dark(#5b5b66,#a6a9b8);--line:light-dark(#e4e2da,#26304f);--indigo:#172554;--gold:light-dark(#8a6408,#e0b84c);--goldb:#e0b84c;--red:light-dark(#c2410c,#fb923c);--chip:light-dark(#eef1fa,#1c2648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif TC","Noto Serif",serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--indigo);color:#f3ead2;border-bottom:3px solid var(--goldb)}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;text-wrap:balance;color:#f6e7b8}
+header p{margin:0;max-width:68ch;color:#d9d3c2}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.om{font-family:"Noto Sans Siddham";font-size:clamp(56px,9vw,112px);line-height:1;color:var(--goldb);text-align:end;white-space:nowrap;overflow:hidden}
+.om small{display:block;font:17px/1.4 "Noto Serif";color:#d9d3c2;font-style:italic;margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px;color:#e9dfbf}
+.stats b{font-size:22px;color:#fff;margin-inline-end:4px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar input[type=search]{font:16px "Noto Serif TC";padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;flex:1 1 220px}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px;user-select:none}
+.tg input{accent-color:var(--indigo);width:16px;height:16px}
+.tg:has(input:checked){border-color:var(--gold);background:var(--chip)}
+select{font:15px "Noto Serif TC";min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.list{display:grid;gap:10px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+.no{font:600 15px "Noto Serif";color:var(--mute);padding-top:6px;text-align:end}
+.zh{font-size:24px;letter-spacing:.06em;font-weight:600;word-break:break-all}
+.iast{font:italic 21px/1.4 "Noto Serif";color:var(--gold)}
+.scr{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--ink)}
+.dev{font:20px/1.5 "Noto Serif Devanagari"}.sid{font:23px/1.5 "Noto Sans Siddham"}.zy{font-size:16px;color:var(--mute);letter-spacing:.04em}
+.conf{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;margin-inline-start:8px;vertical-align:middle;border:1px solid}
+.c3{color:#15803d;border-color:#15803d55}.c2{color:var(--gold);border-color:currentColor}.c1{color:var(--red);border-color:currentColor}
+details{grid-column:2}summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:32px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 4px}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.w{font:italic 16px "Noto Serif";color:var(--gold);white-space:nowrap}
+.vz td:first-child{white-space:nowrap;color:var(--mute);font-size:13px}
+.vz td:nth-child(2){font-size:17px;letter-spacing:.04em}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.merge{color:var(--mute);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+h2{font-size:30px;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
+.st{font-size:13px;padding:2px 8px;border-radius:6px;height:fit-content;white-space:nowrap}
+.st.a{background:#15803d22;color:#15803d}.st.h{background:#b8860b22;color:var(--gold)}.st.p{background:#c2410c1a;color:var(--red)}
+.steps small{grid-column:2;color:var(--mute);font-size:14px}
+.play textarea{width:100%;min-height:96px;font:italic 18px "Noto Serif";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;display:grid;gap:6px}
+.out div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:baseline}
+.out span:first-child{font-size:13px;color:var(--mute)}
+button{font:15px "Noto Serif TC";min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer a,.src a{color:var(--gold)}
+.src{font-size:14px;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:820px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.om{text-align:start}}
+@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}.no{text-align:start;padding:0}details{grid-column:1}.zh{font-size:21px}.iast{font-size:19px}td.w{white-space:normal}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.ph{transition:border-color .2s}.ph:hover{border-color:var(--gold)}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs button{background:transparent;color:#f3ead2;border-color:#f3ead255}
+.tabs button[aria-selected=true]{background:var(--goldb);color:#172554;border-color:var(--goldb)}
+.panel{display:grid;gap:12px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input[type=text]{font:16px "Noto Serif TC";padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;flex:1 1 240px}
+.pick{display:grid;gap:6px}
+.pick button,.pick label{text-align:start;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;min-height:44px;font-size:15px;color:var(--ink)}
+.pick small{color:var(--mute)}
+.primary{background:var(--indigo);color:#f6e7b8;border-color:var(--indigo)}
+.status{color:var(--mute);font-size:15px;min-height:1.6em}
+.auto{color:var(--mute);font-size:13px;margin-inline-start:6px}
+[hidden]{display:none!important}

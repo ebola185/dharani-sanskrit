@@ -1,0 +1,1312 @@
+{
+ "id": "dabeizhou-T1060",
+ "title": "大悲心陀羅尼（千手千眼觀世音菩薩廣大圓滿無礙大悲心陀羅尼）",
+ "work": "T1060",
+ "juan": 1,
+ "translator": "唐 伽梵達摩",
+ "basis": "以伽梵達摩譯本 82 句分段為主軸，參照不空梵漢對音本（F1050）與慈賢譯本（F1064）重建。信心：3 高、2 中、1 低。",
+ "parallels": [
+  {
+   "work": "T1064",
+   "juan": 1
+  },
+  {
+   "work": "F1064",
+   "juan": 1
+  },
+  {
+   "work": "F1050",
+   "juan": 1
+  }
+ ],
+ "phrases": [
+  {
+   "n": 1,
+   "zh": "南無喝囉怛那哆囉夜㖿",
+   "iast": "namo ratnatrayāya",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "中性名詞·主格單數（連音 -as→-o）",
+     "meaning": "敬禮、皈命"
+    },
+    {
+     "form": "ratna-traya",
+     "grammar": "依主釋複合詞·與格單數 -āya",
+     "meaning": "向三寶（佛法僧）"
+    }
+   ],
+   "confidence": 3,
+   "note": "namas + r- 依連音規則變為 namo"
+  },
+  {
+   "n": 2,
+   "zh": "南無阿唎㖿",
+   "iast": "nama āryā-",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "中性名詞·主格單數（-as 遇元音 → -a）",
+     "meaning": "敬禮"
+    },
+    {
+     "form": "ārya-",
+     "grammar": "形容詞·複合詞前分",
+     "meaning": "聖"
+    }
+   ],
+   "confidence": 3,
+   "note": "namas 遇 ā- 時 s 脫落，兩元音不再合併"
+  },
+  {
+   "n": 3,
+   "zh": "婆盧羯帝爍鉢囉㖿",
+   "iast": "valokiteśvarāya",
+   "words": [
+    {
+     "form": "avalokita-",
+     "grammar": "過去被動分詞·複合詞前分（ārya+avalokita → āryāvalokita）",
+     "meaning": "所觀見的"
+    },
+    {
+     "form": "īśvara",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "自在者（a+ī → e）"
+    }
+   ],
+   "confidence": 3,
+   "note": "āryāvalokiteśvarāya：向聖觀自在"
+  },
+  {
+   "n": 4,
+   "zh": "菩提薩跢婆㖿",
+   "iast": "bodhisattvāya",
+   "words": [
+    {
+     "form": "bodhi-sattva",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向菩薩（覺有情）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 5,
+   "zh": "摩訶薩跢婆㖿",
+   "iast": "mahāsattvāya",
+   "words": [
+    {
+     "form": "mahā-sattva",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向摩訶薩（大有情）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 6,
+   "zh": "摩訶迦盧尼迦㖿",
+   "iast": "mahākāruṇikāya",
+   "words": [
+    {
+     "form": "mahā-kāruṇika",
+     "grammar": "形容詞（作名詞）·與格單數",
+     "meaning": "向大悲者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 7,
+   "zh": "唵",
+   "iast": "oṃ",
+   "words": [
+    {
+     "form": "oṃ",
+     "grammar": "不變詞·聖音",
+     "meaning": "唵"
+    }
+   ],
+   "confidence": 3,
+   "note": "註「上聲」"
+  },
+  {
+   "n": 8,
+   "zh": "薩皤囉罰曳",
+   "iast": "sarvabhaye-",
+   "words": [
+    {
+     "form": "sarva-",
+     "grammar": "形容詞·複合詞前分",
+     "meaning": "一切"
+    },
+    {
+     "form": "bhaya",
+     "grammar": "中性名詞·處格複數 -eṣu（跨句）",
+     "meaning": "怖畏"
+    }
+   ],
+   "confidence": 2,
+   "note": "不空本 F1050 作 sarvabhayeṣu"
+  },
+  {
+   "n": 9,
+   "zh": "數怛那怛寫",
+   "iast": "ṣu trāṇakarāya tasmai",
+   "words": [
+    {
+     "form": "trāṇa-kara",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "作救護者"
+    },
+    {
+     "form": "tasmai",
+     "grammar": "代名詞 tad·與格單數",
+     "meaning": "向彼"
+    }
+   ],
+   "confidence": 2,
+   "note": "伽梵本作「數怛那怛寫」，缺 karāya；寫 = sya，或讀 tasya"
+  },
+  {
+   "n": 10,
+   "zh": "南無悉吉利埵伊蒙阿唎㖿",
+   "iast": "namas kṛtvā imam āryā-",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "中性名詞·業格",
+     "meaning": "敬禮"
+    },
+    {
+     "form": "kṛtvā",
+     "grammar": "動詞 √kṛ·獨立式（絕對分詞）",
+     "meaning": "作了之後"
+    },
+    {
+     "form": "imam",
+     "grammar": "代名詞 idam·陽性業格單數",
+     "meaning": "此"
+    },
+    {
+     "form": "ārya-",
+     "grammar": "形容詞·複合詞前分",
+     "meaning": "聖"
+    }
+   ],
+   "confidence": 3,
+   "note": "namas kṛtvā = 敬禮已"
+  },
+  {
+   "n": 11,
+   "zh": "婆盧吉帝室佛囉㘄馱婆",
+   "iast": "valokiteśvara tava",
+   "words": [
+    {
+     "form": "avalokiteśvara",
+     "grammar": "陽性名詞·呼格單數",
+     "meaning": "觀自在啊"
+    },
+    {
+     "form": "tava",
+     "grammar": "代名詞 tvad·屬格單數",
+     "meaning": "你的"
+    }
+   ],
+   "confidence": 1,
+   "note": "「㘄馱婆」對應 tava 的推定有爭議"
+  },
+  {
+   "n": 12,
+   "zh": "南無那囉謹墀",
+   "iast": "namo nīlakaṇṭha",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "名詞（連音 → namo）",
+     "meaning": "敬禮"
+    },
+    {
+     "form": "nīla-kaṇṭha",
+     "grammar": "有財釋·呼格單數",
+     "meaning": "青頸者"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 tava nīlakaṇṭha nāma（語序不同）；那囉謹墀 = nīlakaṇṭha 已是通說"
+  },
+  {
+   "n": 13,
+   "zh": "醯唎摩訶皤哆沙咩",
+   "iast": "hṛdayam āvartayiṣyāmi",
+   "words": [
+    {
+     "form": "hṛdaya",
+     "grammar": "中性名詞·業格單數",
+     "meaning": "心（心咒）"
+    },
+    {
+     "form": "ā-√vṛt",
+     "grammar": "致使動詞·未來式第一人稱單數",
+     "meaning": "我將誦出"
+    }
+   ],
+   "confidence": 1,
+   "note": "音譯殘缺嚴重，依 F1050「𠶹哩娜野…伊灑弭也」推定；註「羊鳴音」"
+  },
+  {
+   "n": 14,
+   "zh": "薩婆阿他豆輸朋",
+   "iast": "sarvārthasādhanaṃ śubham",
+   "words": [
+    {
+     "form": "sarva-artha-sādhana",
+     "grammar": "中性名詞·業格單數（a+a → ā）",
+     "meaning": "成辦一切利益"
+    },
+    {
+     "form": "śubha",
+     "grammar": "形容詞·業格單數",
+     "meaning": "吉祥的"
+    }
+   ],
+   "confidence": 2,
+   "note": "豆 ≈ sādhanaṃ 殘譯"
+  },
+  {
+   "n": 15,
+   "zh": "阿逝孕",
+   "iast": "ajeyam",
+   "words": [
+    {
+     "form": "ajeya",
+     "grammar": "未來被動分詞·業格單數",
+     "meaning": "不可勝的"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 16,
+   "zh": "薩婆薩哆那摩婆伽",
+   "iast": "sarvabhūtānāṃ bhavamārga-",
+   "words": [
+    {
+     "form": "sarva-bhūta",
+     "grammar": "中性名詞·屬格複數",
+     "meaning": "一切眾生的"
+    },
+    {
+     "form": "bhava-mārga",
+     "grammar": "依主釋·複合詞前分",
+     "meaning": "有（輪迴）之道"
+    }
+   ],
+   "confidence": 2,
+   "note": "伽梵本「薩哆那」近 sattvānāṃ；F1050 作 bhūtānāṃ"
+  },
+  {
+   "n": 17,
+   "zh": "摩罰特豆",
+   "iast": "viśodhakam",
+   "words": [
+    {
+     "form": "viśodhaka",
+     "grammar": "形容詞·業格單數",
+     "meaning": "淨化的"
+    }
+   ],
+   "confidence": 1,
+   "note": "摩罰特豆 與 viśodhakam 對音不完整"
+  },
+  {
+   "n": 18,
+   "zh": "怛姪他",
+   "iast": "tadyathā",
+   "words": [
+    {
+     "form": "tadyathā",
+     "grammar": "不變詞",
+     "meaning": "即說咒曰"
+    }
+   ],
+   "confidence": 3,
+   "note": "T1064 註「此是劍語」"
+  },
+  {
+   "n": 19,
+   "zh": "唵阿婆盧醯",
+   "iast": "oṃ avaloki",
+   "words": [
+    {
+     "form": "oṃ",
+     "grammar": "聖音",
+     "meaning": "唵"
+    },
+    {
+     "form": "avaloki",
+     "grammar": "語幹（avalokin?）·呼格",
+     "meaning": "觀照者"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 āloke ālokamati"
+  },
+  {
+   "n": 20,
+   "zh": "盧迦帝",
+   "iast": "lokāti-",
+   "words": [
+    {
+     "form": "loka-atikrānta",
+     "grammar": "過去被動分詞·複合詞前分（跨句）",
+     "meaning": "超越世間"
+    }
+   ],
+   "confidence": 2,
+   "note": "20–21 兩句合為 lokātikrānte"
+  },
+  {
+   "n": 21,
+   "zh": "迦羅帝",
+   "iast": "krānte",
+   "words": [
+    {
+     "form": "atikrānta",
+     "grammar": "過去被動分詞·陰性呼格/處格",
+     "meaning": "已超越者"
+    }
+   ],
+   "confidence": 2,
+   "note": ""
+  },
+  {
+   "n": 22,
+   "zh": "夷醯唎",
+   "iast": "ehi hare",
+   "words": [
+    {
+     "form": "ehi",
+     "grammar": "動詞 ā-√i·命令式第二人稱單數（ā+i → e）",
+     "meaning": "來吧"
+    },
+    {
+     "form": "hari",
+     "grammar": "陽性名詞·呼格單數",
+     "meaning": "訶利（毗濕奴之名）"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 he he hare"
+  },
+  {
+   "n": 23,
+   "zh": "摩訶菩提薩埵",
+   "iast": "mahābodhisattva",
+   "words": [
+    {
+     "form": "mahā-bodhisattva",
+     "grammar": "陽性名詞·呼格單數",
+     "meaning": "大菩薩啊"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 24,
+   "zh": "薩婆薩婆",
+   "iast": "sarva sarva",
+   "words": [
+    {
+     "form": "sarva",
+     "grammar": "形容詞·呼格",
+     "meaning": "一切"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 smara smara（憶念）"
+  },
+  {
+   "n": 25,
+   "zh": "摩羅摩羅",
+   "iast": "mala mala",
+   "words": [
+    {
+     "form": "mala",
+     "grammar": "中性名詞·呼格",
+     "meaning": "垢"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 此處為 hṛdayam"
+  },
+  {
+   "n": 26,
+   "zh": "摩醯摩醯唎馱孕",
+   "iast": "mahi mahi hṛdayam",
+   "words": [
+    {
+     "form": "mahi",
+     "grammar": "語幹·呼格",
+     "meaning": "大"
+    },
+    {
+     "form": "hṛdaya",
+     "grammar": "中性名詞·業格單數",
+     "meaning": "心"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1064 作 hṛdayam"
+  },
+  {
+   "n": 27,
+   "zh": "俱盧俱盧羯懞",
+   "iast": "kuru kuru karmam",
+   "words": [
+    {
+     "form": "kuru",
+     "grammar": "動詞 √kṛ·命令式第二人稱單數（重複表強調）",
+     "meaning": "作吧"
+    },
+    {
+     "form": "karman",
+     "grammar": "中性名詞·業格單數",
+     "meaning": "事業"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 28,
+   "zh": "度盧度盧罰闍耶帝",
+   "iast": "dhuru dhuru vijayate",
+   "words": [
+    {
+     "form": "dhuru",
+     "grammar": "擬聲詞",
+     "meaning": "（咒音）"
+    },
+    {
+     "form": "vi-√ji",
+     "grammar": "動詞·現在式第三人稱單數中間語態",
+     "meaning": "得勝"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 vijayanti"
+  },
+  {
+   "n": 29,
+   "zh": "摩訶罰闍耶帝",
+   "iast": "mahāvijayate",
+   "words": [
+    {
+     "form": "mahā-vi-√ji",
+     "grammar": "現在式第三人稱單數",
+     "meaning": "大得勝"
+    }
+   ],
+   "confidence": 2,
+   "note": ""
+  },
+  {
+   "n": 30,
+   "zh": "陀羅陀羅",
+   "iast": "dhara dhara",
+   "words": [
+    {
+     "form": "dhara",
+     "grammar": "動詞 √dhṛ·命令式第二人稱單數",
+     "meaning": "持吧"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 31,
+   "zh": "地利尼",
+   "iast": "dhṛṇi-",
+   "words": [
+    {
+     "form": "dhṛṇī-",
+     "grammar": "語幹·複合詞前分",
+     "meaning": "（持？）"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 dharendreśvara（持帝主）"
+  },
+  {
+   "n": 32,
+   "zh": "室佛囉耶",
+   "iast": "śvarāya",
+   "words": [
+    {
+     "form": "īśvara",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向自在者"
+    }
+   ],
+   "confidence": 1,
+   "note": "與 31 合讀"
+  },
+  {
+   "n": 33,
+   "zh": "遮羅遮羅",
+   "iast": "cala cala",
+   "words": [
+    {
+     "form": "cala",
+     "grammar": "動詞 √cal·命令式第二人稱單數",
+     "meaning": "動吧"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 34,
+   "zh": "摩摩罰摩囉",
+   "iast": "mama vimala",
+   "words": [
+    {
+     "form": "mama",
+     "grammar": "代名詞 mad·屬格單數",
+     "meaning": "我的"
+    },
+    {
+     "form": "vimala",
+     "grammar": "形容詞·呼格",
+     "meaning": "離垢者"
+    }
+   ],
+   "confidence": 3,
+   "note": "T1064 註「某甲受持」：誦者於此加自己名字"
+  },
+  {
+   "n": 35,
+   "zh": "穆帝囇",
+   "iast": "muktele",
+   "words": [
+    {
+     "form": "mukta",
+     "grammar": "過去被動分詞（語尾不明）",
+     "meaning": "已解脫"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 amalamūrte（無垢身）"
+  },
+  {
+   "n": 36,
+   "zh": "伊醯移醯",
+   "iast": "ehi ehi",
+   "words": [
+    {
+     "form": "ehi",
+     "grammar": "動詞 ā-√i·命令式",
+     "meaning": "來吧"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 37,
+   "zh": "室那室那",
+   "iast": "śina śina",
+   "words": [
+    {
+     "form": "śina",
+     "grammar": "語義不明",
+     "meaning": ""
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 此處為 lokeśvara"
+  },
+  {
+   "n": 38,
+   "zh": "阿囉嘇佛囉舍利",
+   "iast": "ārṣaṃ prasari",
+   "words": [
+    {
+     "form": "ārṣa",
+     "grammar": "形容詞·業格單數",
+     "meaning": "仙人的"
+    },
+    {
+     "form": "prasari",
+     "grammar": "動詞 pra-√sṛ·命令式",
+     "meaning": "流布"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 rāgaviṣaṃ vināśaya（滅貪毒）"
+  },
+  {
+   "n": 39,
+   "zh": "罰沙罰嘇",
+   "iast": "viṣa viṣaṃ",
+   "words": [
+    {
+     "form": "viṣa",
+     "grammar": "中性名詞·業格單數",
+     "meaning": "毒"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 dveṣaviṣaṃ（瞋毒）"
+  },
+  {
+   "n": 40,
+   "zh": "佛羅舍耶",
+   "iast": "prāśaya",
+   "words": [
+    {
+     "form": "pra-√naś",
+     "grammar": "致使動詞·命令式",
+     "meaning": "令消滅"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 vināśaya"
+  },
+  {
+   "n": 41,
+   "zh": "呼嚧呼嚧摩囉",
+   "iast": "huru huru mara",
+   "words": [
+    {
+     "form": "huru",
+     "grammar": "擬聲詞",
+     "meaning": "（咒音）"
+    },
+    {
+     "form": "mala",
+     "grammar": "中性名詞·呼格（r/l 互通）",
+     "meaning": "垢"
+    }
+   ],
+   "confidence": 2,
+   "note": ""
+  },
+  {
+   "n": 42,
+   "zh": "呼嚧呼嚧醯利",
+   "iast": "huru huru hare",
+   "words": [
+    {
+     "form": "huru",
+     "grammar": "擬聲詞",
+     "meaning": "（咒音）"
+    },
+    {
+     "form": "hari",
+     "grammar": "陽性名詞·呼格單數",
+     "meaning": "訶利"
+    }
+   ],
+   "confidence": 2,
+   "note": ""
+  },
+  {
+   "n": 43,
+   "zh": "娑囉娑囉",
+   "iast": "sara sara",
+   "words": [
+    {
+     "form": "sara",
+     "grammar": "動詞 √sṛ·命令式",
+     "meaning": "流動吧"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 44,
+   "zh": "悉利悉利",
+   "iast": "siri siri",
+   "words": [
+    {
+     "form": "siri",
+     "grammar": "擬聲詞",
+     "meaning": "（咒音）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 45,
+   "zh": "蘇嚧蘇嚧",
+   "iast": "suru suru",
+   "words": [
+    {
+     "form": "suru",
+     "grammar": "擬聲詞",
+     "meaning": "（咒音）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 46,
+   "zh": "菩提夜菩提夜",
+   "iast": "bodhiya bodhiya",
+   "words": [
+    {
+     "form": "budhya",
+     "grammar": "動詞 √budh·被動語態命令式",
+     "meaning": "覺悟吧"
+    }
+   ],
+   "confidence": 2,
+   "note": "F1050 作 buddhya buddhya"
+  },
+  {
+   "n": 47,
+   "zh": "菩馱夜菩馱夜",
+   "iast": "bodhaya bodhaya",
+   "words": [
+    {
+     "form": "bodhaya",
+     "grammar": "動詞 √budh·致使·命令式",
+     "meaning": "令覺悟吧"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 48,
+   "zh": "彌帝利夜",
+   "iast": "maitriya",
+   "words": [
+    {
+     "form": "maitriya",
+     "grammar": "陽性名詞·呼格單數",
+     "meaning": "慈者（彌勒）"
+    }
+   ],
+   "confidence": 2,
+   "note": ""
+  },
+  {
+   "n": 49,
+   "zh": "那囉謹墀",
+   "iast": "nīlakaṇṭha",
+   "words": [
+    {
+     "form": "nīla-kaṇṭha",
+     "grammar": "有財釋·呼格單數",
+     "meaning": "青頸者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 50,
+   "zh": "地唎瑟尼那",
+   "iast": "dhṛṣṇina",
+   "words": [
+    {
+     "form": "dhṛṣṇin",
+     "grammar": "形容詞·呼格",
+     "meaning": "勇猛者"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 kāmasya darśanam"
+  },
+  {
+   "n": 51,
+   "zh": "波夜摩那",
+   "iast": "prahlādaya manaḥ",
+   "words": [
+    {
+     "form": "prahlādaya",
+     "grammar": "動詞 pra-√hlād·致使·命令式",
+     "meaning": "令歡喜"
+    },
+    {
+     "form": "manas",
+     "grammar": "中性名詞·業格單數",
+     "meaning": "心意"
+    }
+   ],
+   "confidence": 1,
+   "note": "依 F1050「鉢囉賀攞娜野 摩諾」推定，亦有讀 bhayamana"
+  },
+  {
+   "n": 52,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 53,
+   "zh": "悉陀夜",
+   "iast": "siddhāya",
+   "words": [
+    {
+     "form": "siddha",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向成就者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 54,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 55,
+   "zh": "摩訶悉陀夜",
+   "iast": "mahāsiddhāya",
+   "words": [
+    {
+     "form": "mahā-siddha",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向大成就者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 56,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 57,
+   "zh": "悉陀喻藝",
+   "iast": "siddhayoge-",
+   "words": [
+    {
+     "form": "siddha-yoga-",
+     "grammar": "複合詞前分",
+     "meaning": "成就瑜伽"
+    }
+   ],
+   "confidence": 3,
+   "note": "57–58 合為 siddhayogeśvarāya"
+  },
+  {
+   "n": 58,
+   "zh": "室皤囉耶",
+   "iast": "śvarāya",
+   "words": [
+    {
+     "form": "īśvara",
+     "grammar": "陽性名詞·與格單數（a+ī → e）",
+     "meaning": "向自在者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 59,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 60,
+   "zh": "那囉謹墀",
+   "iast": "nīlakaṇṭhāya",
+   "words": [
+    {
+     "form": "nīla-kaṇṭha",
+     "grammar": "有財釋·與格單數",
+     "meaning": "向青頸者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 61,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 62,
+   "zh": "摩囉那囉",
+   "iast": "varāhamukha-",
+   "words": [
+    {
+     "form": "varāha-mukha",
+     "grammar": "有財釋·複合詞前分",
+     "meaning": "豬面者"
+    }
+   ],
+   "confidence": 1,
+   "note": "伽梵本作「摩囉那囉」，依 F1050「嚩囉賀穆佉」推定"
+  },
+  {
+   "n": 63,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 64,
+   "zh": "悉囉僧阿穆佉耶",
+   "iast": "siṃhamukhāya",
+   "words": [
+    {
+     "form": "siṃha-mukha",
+     "grammar": "有財釋·與格單數",
+     "meaning": "向獅面者"
+    }
+   ],
+   "confidence": 2,
+   "note": "悉囉 = 前句殘音"
+  },
+  {
+   "n": 65,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 66,
+   "zh": "娑婆摩訶阿悉陀夜",
+   "iast": "sarvamahāsiddhāya",
+   "words": [
+    {
+     "form": "sarva-mahā-siddha",
+     "grammar": "與格單數",
+     "meaning": "向一切大成就者"
+    }
+   ],
+   "confidence": 1,
+   "note": "「阿」為贅音或 a- 否定前綴，未定"
+  },
+  {
+   "n": 67,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 68,
+   "zh": "者吉囉阿悉陀夜",
+   "iast": "cakrāyudhāya",
+   "words": [
+    {
+     "form": "cakra-āyudha",
+     "grammar": "有財釋·與格單數（a+ā → ā）",
+     "meaning": "向持輪為武器者"
+    }
+   ],
+   "confidence": 2,
+   "note": "依 F1050「作羯囉庾䭾野」推定"
+  },
+  {
+   "n": 69,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 70,
+   "zh": "波陀摩羯悉哆夜",
+   "iast": "padmahastāya",
+   "words": [
+    {
+     "form": "padma-hasta",
+     "grammar": "有財釋·與格單數",
+     "meaning": "向手持蓮華者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 71,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 72,
+   "zh": "那囉謹墀皤伽囉㖿",
+   "iast": "nīlakaṇṭhavyāghrāya",
+   "words": [
+    {
+     "form": "nīla-kaṇṭha",
+     "grammar": "複合詞前分",
+     "meaning": "青頸"
+    },
+    {
+     "form": "vyāghra",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "虎"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 vyāghracarmanivasanāya（披虎皮者）"
+  },
+  {
+   "n": 73,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 74,
+   "zh": "摩婆利勝羯囉夜",
+   "iast": "mahābaliśaṅkarāya",
+   "words": [
+    {
+     "form": "mahā-bali",
+     "grammar": "複合詞前分",
+     "meaning": "大力"
+    },
+    {
+     "form": "śaṅkara",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "商羯羅（濕婆之名）"
+    }
+   ],
+   "confidence": 1,
+   "note": "F1050 作 mahālakuṭadharāya"
+  },
+  {
+   "n": 75,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 76,
+   "zh": "南無喝囉怛那哆囉夜耶",
+   "iast": "namo ratnatrayāya",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "名詞（連音 → namo）",
+     "meaning": "敬禮"
+    },
+    {
+     "form": "ratna-traya",
+     "grammar": "與格單數",
+     "meaning": "向三寶"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 77,
+   "zh": "南無阿唎㖿",
+   "iast": "nama āryā-",
+   "words": [
+    {
+     "form": "namas",
+     "grammar": "名詞（-as → -a）",
+     "meaning": "敬禮"
+    },
+    {
+     "form": "ārya-",
+     "grammar": "形容詞",
+     "meaning": "聖"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 78,
+   "zh": "婆嚧吉帝",
+   "iast": "valokite-",
+   "words": [
+    {
+     "form": "avalokita-",
+     "grammar": "過去被動分詞·複合詞前分",
+     "meaning": "所觀見"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 79,
+   "zh": "爍皤囉夜",
+   "iast": "śvarāya",
+   "words": [
+    {
+     "form": "īśvara",
+     "grammar": "陽性名詞·與格單數",
+     "meaning": "向自在者"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 80,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 81,
+   "zh": "唵悉殿都曼哆囉鉢馱耶",
+   "iast": "oṃ siddhyantu mantrapadāya",
+   "words": [
+    {
+     "form": "siddhyantu",
+     "grammar": "動詞 √sidh·命令式第三人稱複數",
+     "meaning": "願成就"
+    },
+    {
+     "form": "mantra-pada",
+     "grammar": "中性名詞·與格單數",
+     "meaning": "向真言句"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  },
+  {
+   "n": 82,
+   "zh": "娑婆訶",
+   "iast": "svāhā",
+   "words": [
+    {
+     "form": "svāhā",
+     "grammar": "不變詞·感嘆詞",
+     "meaning": "吉祥圓滿、願成就（咒語結尾）"
+    }
+   ],
+   "confidence": 3,
+   "note": ""
+  }
+ ]
+}
