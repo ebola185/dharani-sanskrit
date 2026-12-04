@@ -7,12 +7,13 @@
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 
 from .align import similarity
 from .cbeta import CbetaClient
-from .extract import Dharani, extract_dharanis
+from .extract import Dharani, Segment, extract_dharanis
 
 COMMON = {"娑婆訶", "南無", "唵", "怛姪他", "摩訶", "薩婆訶", "娑嚩賀"}
 
@@ -56,6 +57,24 @@ def search_candidates(client: CbetaClient, probes: list[str], title_query: str |
     return out
 
 
+TITLE_CORE = re.compile(r"(.{0,4}(?:陀羅尼|神咒|神呪|真言|心經|咒|呪))")
+
+
+def title_hint(title: str) -> str | None:
+    """從經名取出咒名核心，例如「千手千眼觀世音菩薩大悲心陀羅尼經」→「菩薩大悲心陀羅尼」。"""
+    m = TITLE_CORE.findall(title or "")
+    if m:
+        return m[-1][-8:]
+    return title if title and len(title) <= 10 else None
+
+
+def title_candidates(client: CbetaClient, hint: str, rows: int = 20) -> list[Candidate]:
+    out = []
+    for r in client.title_search(hint, rows=rows).get("results", []):
+        out.append(Candidate(r["work"], int(r.get("juan") or 1), r.get("content", ""), r.get("byline", ""), 1))
+    return out
+
+
 def best_match(base: Dharani, groups: list[Dharani]) -> tuple[Dharani | None, float]:
     best, score = None, 0.0
     for g in groups:
@@ -68,12 +87,26 @@ def best_match(base: Dharani, groups: list[Dharani]) -> tuple[Dharani | None, fl
 
 
 def find_variants(client: CbetaClient, work: str, juan: int, index: int = 0, title_query: str | None = None,
-                  extra: list[tuple[str, int]] | None = None, limit: int = 8, min_score: float = 0.45) -> dict:
-    _, groups = extract_dharanis(client.juan_html(work, juan))
-    base = groups[index]
+                  extra: list[tuple[str, int]] | None = None, limit: int = 8, min_score: float = 0.45,
+                  base_segments: list[str] | None = None) -> dict:
+    base_title = ""
+    if work:
+        base_title, groups = extract_dharanis(client.juan_html(work, juan))
+    if base_segments:
+        base = Dharani(index=index, context="", segments=[Segment(text=t) for t in base_segments])
+    else:
+        base = groups[index]
     probes = pick_probes(base)
-    cands = [c for c in search_candidates(client, probes, title_query) if not (c.work == work and c.juan == juan)]
+    cands = [c for c in search_candidates(client, probes, title_query) if not (c.work == work and c.juan == juan)] if probes or title_query else []
     picked = cands[:limit]
+    # 不同譯者用字差太多時，中文探針找不到；再用經名核心找同名經典
+    hint = title_hint(base_title)
+    if hint:
+        for c in title_candidates(client, hint):
+            if not (c.work == work and c.juan == juan) and not any(p.work == c.work and p.juan == c.juan for p in picked):
+                picked.append(c)
+            if len(picked) >= limit * 2:
+                break
     for w, j in extra or []:
         if not any(c.work == w and c.juan == j for c in picked):
             picked.append(Candidate(w, j, "", "", 0))
@@ -89,7 +122,8 @@ def find_variants(client: CbetaClient, work: str, juan: int, index: int = 0, tit
             continue
         variants.append({"work": c.work, "juan": c.juan, "title": title or c.title, "byline": c.byline,
                          "probe_hits": c.hits, "dharani_index": g.index, "score": round(score, 3),
-                         "accepted": score >= min_score, "segments": [s.text for s in g.segments]})
+                         "accepted": score >= min_score, "segments": [s.text for s in g.segments],
+                         "split_method": g.split_method})
     variants.sort(key=lambda v: -v.get("score", 0))
     return {"base": {"work": work, "juan": juan, "index": index, "segments": [s.text for s in base.segments]},
-            "probes": probes, "variants": variants}
+            "probes": probes, "title_hint": hint, "variants": variants}

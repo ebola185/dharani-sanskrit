@@ -18,9 +18,9 @@ uvicorn app.main:app --reload
 
 | 步驟 | 模組 | 狀態 |
 |---|---|---|
-| 1. 搜尋、抓取經文 | `app/cbeta.py` | 自動。使用 CBETA 開放 API（`cbdata.dila.edu.tw/stable`），回應快取在 `.cache/cbeta/` |
-| 2. 找同一咒語的各版本 | `app/variants.py` | 自動。挑少見咒句當探針全文搜尋，再以音類相似度選出最像的咒；可加經題關鍵字或手動經號（不同譯者用字差太多時） |
-| 3. 分段、跨版本比對 | `app/extract.py`、`app/align.py` | 自動。CBETA 以 `p.dharani` 與夾註序號標記咒文；對齊用「漢字→梵語聲母類」音類表加動態規劃，允許多句對多句 |
+| 1. 搜尋、抓取經文 | `app/cbeta.py`、`app/search.py` | 自動。經名相符的列最前面；全文結果可依部類篩選、依經合併，並標出每卷有幾部咒（預設隱藏沒有咒文的卷）。回應快取在 `.cache/cbeta/` |
+| 2. 找同一咒語的各版本 | `app/variants.py` | 自動。挑少見咒句當探針全文搜尋，並用經名核心（如「大悲心陀羅尼」）搜經名，再以音類相似度選出最像的咒；也可加經題關鍵字或手動經號 |
+| 3. 分段、跨版本比對 | `app/extract.py`、`app/align.py` | 自動分段：夾註序號、標點、全形空格、解說夾註都當句界；沒有句界的長句再依「娑婆訶之後、南無／唵之前、-āya 語尾之後」補切。網頁上可手動切開／合併，或用文字模式一行一句。對齊用「漢字→梵語聲母類」音類表加動態規劃，允許多句對多句 |
 | 4. 還原 IAST | `app/restore.py` | 有校訂資料就用校訂；否則用音譯字表自動產生初稿（處理不空系「二合」「引」音註），標為低信心 |
 | 5. 拆連音 | `data/curated/*.json` | 目前為人工標註 |
 | 6. 詞性、意義 | `data/curated/*.json` | 目前為人工標註 |
@@ -28,10 +28,12 @@ uvicorn app.main:app --reload
 
 ## API
 
-- `GET /api/search?q=` 全文搜尋
+- `GET /api/search?q=&category=&page=` 經名＋全文搜尋（含部類統計、各卷咒數）
+- `POST /api/segment` `{"text": "..."}` 把貼上的咒文分段
 - `GET /api/dharanis?work=T1060&juan=1` 抽出某卷所有咒
 - `GET /api/variants?work=T1060&juan=1&index=0[&title_query=][&extra=F1050,T1064:1]` 找其他版本
-- `POST /api/compare` `{"base": {"work","juan","index"}, "others": [...]}` 逐句對齊並還原
+- `POST /api/variants` 同上，但可帶手動分段 `{"base": {"work","juan","index","segments": [...]}}`
+- `POST /api/compare` `{"base": {"work","juan","index","segments"?}, "others": [...]}` 逐句對齊並還原；`segments` 有值時取代自動分段
 - `GET /api/curated`、`GET /api/curated/{id}` 校訂咒本
 - `GET /api/translit?iast=` 轉寫
 

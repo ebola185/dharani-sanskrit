@@ -37,9 +37,20 @@ class CbetaClient:
             cached.write_text(json.dumps(data, ensure_ascii=False), "utf-8")
         return data
 
-    def search(self, q: str, rows: int = 20, start: int = 0) -> dict:
-        """全文搜尋。回傳 CBETA 原始結果（num_found, results[...]）。"""
-        return self._get("search", {"q": q, "rows": rows, "start": start})
+    def search(self, q: str, rows: int = 20, start: int = 0, category: str | None = None) -> dict:
+        """全文搜尋。回傳 CBETA 原始結果（num_found, results[...]）。category 可用逗號分隔多個部類。"""
+        params = {"q": q, "rows": rows, "start": start}
+        if category:
+            params["category"] = category
+        return self._get("search", params)
+
+    def title_search(self, q: str, rows: int = 30) -> dict:
+        """經名搜尋（results[].content 為經名）。"""
+        return self._get("search/title", {"q": q, "rows": rows})
+
+    def category_facet(self, q: str) -> list:
+        """各部類的命中數。"""
+        return self._get("search/facet/category", {"q": q})
 
     def kwic(self, q: str, work: str, juan: int) -> dict:
         return self._get("search/kwic", {"q": q, "work": work, "juan": juan})

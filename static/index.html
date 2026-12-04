@@ -5,29 +5,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Sans+Siddham&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 </head><body>
-<header class="band"><div class="wrap hero">
- <div>
-  <h1>佛經咒語梵語還原平台</h1>
-  <p>從 CBETA 搜尋經文、抽出咒語、自動找出其他譯本並逐句對齊，再還原為梵語 IAST，附拆連音、詞性、意義，以及天城體、悉曇體與注音。</p>
-  <div class="tabs" role="tablist">
-   <button role="tab" data-tab="curated" aria-selected="true">校訂咒本</button>
-   <button role="tab" data-tab="search" aria-selected="false">從 CBETA 找咒語</button>
-   <button role="tab" data-tab="play" aria-selected="false">轉寫工具</button>
-  </div>
- </div>
- <div class="om" aria-label="悉曇體 oṃ">𑖌𑖽<small>oṃ ・ 悉曇體</small></div>
+<header class="top"><div class="wrap topin">
+ <h1>佛經咒語梵語還原平台 <span class="sid" aria-hidden="true">𑖌𑖽</span></h1>
+ <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="search" aria-selected="true">找咒語</button>
+  <button role="tab" data-tab="curated" aria-selected="false">校訂咒本</button>
+  <button role="tab" data-tab="play" aria-selected="false">轉寫工具</button>
+ </nav>
 </div></header>
 
-<main class="band"><div class="wrap">
- <section id="tab-curated" class="panel">
-  <div class="pick" id="curList"></div>
- </section>
-
- <section id="tab-search" class="panel" hidden>
-  <form class="row" id="sForm"><input type="text" id="sQ" placeholder="輸入經名或咒句，例如：大悲心陀羅尼、盧羯帝爍鉢囉" aria-label="搜尋 CBETA"><button class="primary" type="submit">搜尋 CBETA</button></form>
+<main class="band tight"><div class="wrap">
+ <!-- 找咒語 -->
+ <section id="tab-search" class="panel">
+  <form class="row" id="sForm">
+   <input type="text" id="sQ" placeholder="經名或咒句，例如：般若波羅蜜多心經、大悲心陀羅尼、盧羯帝爍鉢囉" aria-label="搜尋 CBETA">
+   <button class="primary" type="submit">搜尋</button>
+   <button type="button" id="pasteBtn">直接貼上咒文</button>
+  </form>
+  <div id="pasteBox" hidden class="card">
+   <textarea id="pasteText" rows="4" placeholder="貼上咒文。空格、標點、（一）（二）序號都會當作分句處；沒有的話會自動切。"></textarea>
+   <div class="row"><input type="text" id="pasteLabel" placeholder="名稱（選填）"><button class="primary" type="button" id="pasteGo">分段</button></div>
+  </div>
   <div class="status" id="sStatus" role="status"></div>
-  <div class="pick" id="sResults"></div>
-  <div class="pick" id="dList"></div>
+
+  <div id="sRes" hidden>
+   <div class="chips" id="facets"></div>
+   <div class="row small"><label class="tg"><input type="checkbox" id="onlyD" checked>只看有咒文的卷</label><span class="note" id="hiddenN"></span></div>
+   <div class="cols">
+    <div><h3>經名相符</h3><div class="pick" id="titles"></div></div>
+    <div><h3>內文提到 <span class="note" id="ftN"></span></h3><div class="pick" id="fulltext"></div>
+     <div class="row" id="pager"></div></div>
+   </div>
+  </div>
+
+  <div id="dBox" hidden>
+   <h2 id="dTitle"></h2>
+   <div class="pick" id="dList"></div>
+  </div>
+
+  <div id="edBox" hidden>
+   <h2>分段 <span class="note" id="edInfo"></span></h2>
+   <p class="note">點兩字之間可以切開，點分隔線「｜」可以合併。也可以切到文字模式，一行就是一句。</p>
+   <div class="row small">
+    <button type="button" id="edMode">文字模式</button>
+    <button type="button" id="edAuto">回到自動分段</button>
+    <button type="button" id="edUndo">復原</button>
+   </div>
+   <div id="edChars" class="chars" aria-label="分段編輯"></div>
+   <textarea id="edText" hidden rows="10" aria-label="一行一句"></textarea>
+   <div class="row"><button class="primary" type="button" id="findV">用這個分段找其他版本</button><button type="button" id="cmpOnly">不找版本，直接還原</button></div>
+  </div>
+
   <div id="vBox" hidden>
    <h2>其他版本</h2>
    <form class="row" id="vForm"><input type="text" id="vTitle" placeholder="（選填）用經題再找，例如：大悲心陀羅尼"><input type="text" id="vExtra" placeholder="（選填）手動加經號，例如：F1050, T1064:1"><button type="submit">重新尋找</button></form>
@@ -36,8 +64,11 @@
   </div>
  </section>
 
+ <!-- 校訂咒本 -->
+ <section id="tab-curated" class="panel" hidden><div class="pick" id="curList"></div></section>
+
+ <!-- 轉寫工具 -->
  <section id="tab-play" class="panel play" hidden>
-  <h2>轉寫工具</h2>
   <p class="note" style="margin:0">輸入 IAST，即時轉成天城體、悉曇體與注音。注音規則是草案。</p>
   <textarea id="pin" aria-label="IAST 輸入">oṃ maṇi padme hūṃ</textarea>
   <div class="out" id="pout"></div>
@@ -46,7 +77,7 @@
  <div id="result" hidden>
   <h2 id="rTitle"></h2>
   <p class="note" id="rBasis"></p>
-  <div class="bar" style="margin:10px 0"><div class="wrap">
+  <div class="bar"><div class="wrap">
    <input type="search" id="q" placeholder="在結果中搜尋漢字、IAST 或意義" aria-label="搜尋結果">
    <label class="tg"><input type="checkbox" id="sDev" checked>天城體</label>
    <label class="tg"><input type="checkbox" id="sSid" checked>悉曇體</label>
