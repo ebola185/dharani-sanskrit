@@ -243,6 +243,9 @@ class VariantFinder:
             need = self.threshold + (0 if par.kind == "dharani" else NON_DHARANI_PENALTY)
             if score < need:
                 continue
+            if par.kind == "dharani" and (end - start + 1) >= 0.5 * len(p.units):
+                # 咒語段落大部分都對上時，整段收進來，讓多出的部分（如開頭的唵）顯示為增字
+                start, end = 0, len(p.units) - 1
             units = p.units[start: end + 1]
             lb_s, lb_e = units[0].lb, units[-1].lb
             out.append(Candidate(

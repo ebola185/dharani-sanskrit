@@ -1,6 +1,6 @@
 """跨版本對齊：以中古音相似度做 Needleman–Wunsch，再漸進式合併成多序列對齊。
 
-計分：兩字的語音相似度 s（0–1，見 variants/normalize.py）換算成 2s−1，
+計分：兩字的語音相似度 s（0–1，見 variants/normalize.py）換算成 2s²−1，
 同字 +1、音近字接近 +1、不相干的字 −1；空格（增字、缺字）罰分 GAP。
 """
 
@@ -25,7 +25,8 @@ DIFF_LABELS = {SAME: "同", SOUND: "換字（音近）", SUBST: "換字", INSERT
 
 
 def _score(ph: Phonology, a: str, b: str) -> float:
-    return 2 * ph.similarity(a, b) - 1
+    # 平方讓「半像」的字得負分，避免為了湊對而錯位（例：莎婆訶 對 僧莎呵）
+    return 2 * ph.similarity(a, b) ** 2 - 1
 
 
 def needleman_wunsch(a: list[str], b: list[str], ph: Phonology | None = None, *, gap: float = GAP,

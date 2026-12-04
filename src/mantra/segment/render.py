@@ -16,6 +16,8 @@ _COLORS = {SOUND: typer.colors.YELLOW, SUBST: typer.colors.RED, INSERT: typer.co
 def cell_terminal(cell: Cell, color: bool = True) -> str:
     out = []
     for u, d in zip(cell.units, cell.diffs):
+        if u is None and d == SAME:
+            continue  # 參考版本也沒有這個字
         s = GAP_MARK if u is None else u.text
         if color and d != SAME:
             s = typer.style(s, fg=_COLORS[d], bold=d in (SUBST, DELETE))
@@ -68,6 +70,8 @@ def table_html(t: AlignmentTable, title: str = "", citations: list[str] | None =
         for i, cell in enumerate(row.cells):
             parts = []
             for u, d in zip(cell.units, cell.diffs):
+                if u is None and d == SAME:
+                    continue  # 參考版本也沒有這個字
                 s = GAP_MARK if u is None else esc(u.text)
                 parts.append(s if d == SAME else f"<span class={d} title='{DIFF_LABELS[d]}'>{s}</span>")
             cls = " ".join(c for c in ("ref" if i == t.reference else "", "order" if cell.flags else "") if c)
