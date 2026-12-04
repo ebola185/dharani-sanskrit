@@ -1,0 +1,13 @@
+# 音譯夾注規則。Phase 5 會讀取此檔。
+二合:
+  effect: cluster
+  description: 前兩字合成一個複輔音音節（例：薩嚩(二合) → sva）
+引:
+  effect: lengthen
+  description: 前一音節母音為長音（a → ā）
+半音:
+  effect: half
+  description: 只取聲母或尾音
+二合引:
+  effect: [cluster, lengthen]
+  description: 二合並延長

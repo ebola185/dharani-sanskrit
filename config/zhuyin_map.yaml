@@ -1,0 +1,44 @@
+# IAST → 注音對照表（沒有官方標準，可自行修改）。Phase 2 會讀取此檔。
+vowels:
+  a: ㄚ
+  ā: ㄚˉ
+  i: ㄧ
+  ī: ㄧˉ
+  u: ㄨ
+  ū: ㄨˉ
+  e: ㄝ
+  o: ㄛ
+  ai: ㄞ
+  au: ㄠ
+  ṛ: ㄖ˞
+consonants:
+  k: ㄍ
+  kh: ㄎ
+  g: ㆣ
+  gh: ㆣʰ
+  c: ㄐ
+  ch: ㄑ
+  j: ㆢ
+  jh: ㆢʰ
+  t: ㄉ
+  th: ㄊ
+  d: ㄉ̬
+  dh: ㄉ̬ʰ
+  n: ㄋ
+  p: ㄅ
+  ph: ㄆ
+  b: ㆠ
+  bh: ㆠʰ
+  m: ㄇ
+  y: ㄧ
+  r: ㄖ
+  l: ㄌ
+  v: ㄨ
+  ś: ㄒ
+  ṣ: ㄕ
+  s: ㄙ
+  h: ㄏ
+# 捲舌音 ṭ ṭh ḍ ḍh ṇ：用 t 組的注音再加底點標記
+retroflex_mark: "̣"
+anusvara: ㄥ
+visarga: ㄏ

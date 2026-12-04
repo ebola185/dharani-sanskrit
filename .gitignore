@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 .cache/
 .pytest_cache/
+*.egg-info/
+data/cache/*
+!data/cache/.gitkeep
+data/mantra.db
+*.html.tmp

@@ -1,0 +1,36 @@
+[project]
+name = "mantra-tool"
+version = "0.0.1"
+description = "佛經咒語研究工具：CBETA 搜尋、版本對齊、梵語（IAST）還原、連音拆解、詞法分析與多文字轉寫"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.12",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "lxml>=5.0",
+    "indic-transliteration>=2.3",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mantra = "mantra.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mantra"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: 需要連線到 CBETA 等外部服務的測試（預設略過，用 -m network 執行）",
+]
+addopts = "-m 'not network'"
