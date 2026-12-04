@@ -164,9 +164,12 @@ def build_lexicon(mw_txt: Path = MW_TXT, db_path: Path = MW_DB, max_senses: int 
 def download_mw(dest: Path = MW_TXT) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(MW_URL, headers={"User-Agent": "mantra-tool/0.1 (lexicon setup)"})
-    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
+    # 先寫到 .part，下載完整才改名；中斷時不會留下半個檔案被當成已下載
+    part = dest.with_suffix(dest.suffix + ".part")
+    with urllib.request.urlopen(req, timeout=120) as r, open(part, "wb") as f:
         while chunk := r.read(1 << 20):
             f.write(chunk)
+    part.replace(dest)
     return dest
 
 
