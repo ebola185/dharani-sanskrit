@@ -7,7 +7,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 ## 目前進度
 
 - [x] Phase 0：專案骨架、測試框架、CBETA API 實測（[紀錄](docs/cbeta_api.md)）
-- [ ] Phase 1：CBETA 搜尋與抓取
+- [x] Phase 1：CBETA 搜尋與抓取（夾注、缺字、行號、校勘都保留；有快取）
 - [ ] Phase 2：轉寫（注音／天城體／悉曇體）
 - [ ] Phase 3：分句、版本搜尋、對齊
 - [ ] Phase 4：字典與連音拆解
@@ -34,6 +34,20 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
 `mantra check-cbeta` 全部打 ✓ 代表你的電腦可以連到 CBETA。
+
+## 使用方式
+
+```powershell
+mantra search "揭帝揭帝"                 # 搜尋（會忽略夾注），列出經號、卷、行號、上下文
+mantra search "麼抳鉢訥銘" --rows 5
+mantra fetch T0251 --juan 1 --dharani    # 只看這一卷的咒語段落與校勘註
+mantra fetch T1050 --juan 4              # 整卷，夾注以 (引)、(二合) 表示
+mantra fetch T1064 --json T1064.json     # 另存完整結構化資料
+```
+
+- 抓過的資料都存在 `data/cache/`，第二次執行不必再連線；加 `--offline` 只用快取，加 `--refresh` 強制重抓。
+- 連不到 CBETA API 時，`fetch` 會自動改從 GitHub 下載 CBETA 的 XML 原始檔。
+- 若已把 [cbeta-org/xml-p5](https://github.com/cbeta-org/xml-p5) 整個下載到本機，可設定環境變數 `MANTRA_XML_P5_DIR` 指到那個資料夾，連不上 API 時就改用本機搜尋。
 
 ## 測試
 

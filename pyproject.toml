@@ -19,7 +19,7 @@ llm = ["anthropic>=0.40"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-mantra = "mantra.cli:app"
+mantra = "mantra.cli:main"
 
 [build-system]
 requires = ["hatchling"]

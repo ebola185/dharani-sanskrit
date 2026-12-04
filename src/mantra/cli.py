@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 import typer
 
 from mantra import __version__
@@ -46,16 +48,94 @@ def check_cbeta() -> None:
     raise typer.Exit(code=0 if ok_all else 1)
 
 
-@app.command()
-def search(keyword: str) -> None:
-    """在 CBETA 搜尋關鍵字。"""
-    _todo("Phase 1")
+def _client(offline: bool = False, refresh: bool = False):
+    from mantra.cbeta.client import CbetaClient
+    from mantra.cbeta.http import CachedHttp
+
+    return CbetaClient(CachedHttp(offline=offline, refresh=refresh))
+
+
+def _fail(e: Exception) -> None:
+    typer.echo(f"✗ {e}", err=True)
+    typer.echo(
+        "提示：若是連不到 CBETA，請確認網路，或改在可以連上 cbdata.dila.edu.tw 的電腦上執行。",
+        err=True,
+    )
+    raise typer.Exit(code=2)
 
 
 @app.command()
-def fetch(work: str, juan: int = typer.Option(1, "--juan", help="卷數")) -> None:
-    """抓取指定經號的某一卷原文。"""
-    _todo("Phase 1")
+def search(
+    keyword: str,
+    rows: int = typer.Option(10, "--rows", help="最多列出幾筆（每筆會再查一次上下文）"),
+    start: int = typer.Option(0, "--start", help="從第幾筆開始（翻頁用）"),
+    no_context: bool = typer.Option(False, "--no-context", help="不查行號與上下文（較快）"),
+    offline: bool = typer.Option(False, "--offline", help="只用本機快取"),
+) -> None:
+    """在 CBETA 搜尋（自動忽略夾注，例如「麼抳鉢訥銘」可命中「麼抳鉢訥銘(二合)」）。"""
+    from mantra.cbeta.http import FetchError
+
+    client = _client(offline=offline)
+    try:
+        total, hits = client.search(keyword, rows=rows, start=start, contexts=not no_context)
+    except FetchError as e:
+        _fail(e)
+    for line in client.log[:1]:
+        typer.echo(line)
+    typer.echo(f"「{keyword}」共 {total} 筆（顯示第 {start + 1}–{start + len(hits)} 筆）\n")
+    for i, h in enumerate(hits, start + 1):
+        typer.echo(f"{i}. {h.work} 卷{h.juan}《{h.title}》 {h.byline}（{h.dynasty or '朝代不詳'}）")
+        for lb, ctx in h.contexts:
+            typer.echo(f"     {h.vol} p.{lb}  {ctx}")
+    if total > start + len(hits):
+        typer.echo(f"\n還有更多結果，可加 --start {start + len(hits)} 看下一頁。")
+
+
+@app.command()
+def fetch(
+    work: str,
+    juan: int = typer.Option(1, "--juan", help="卷數"),
+    source: str = typer.Option("auto", "--source", help="auto／api／xml"),
+    vol: str = typer.Option(None, "--vol", help="冊別，例如 T20（只有用 XML 且查不到冊別時需要）"),
+    dharani: bool = typer.Option(False, "--dharani", help="只顯示咒語段落"),
+    json_out: str = typer.Option(None, "--json", help="另存完整結構化資料（JSON）"),
+    refresh: bool = typer.Option(False, "--refresh", help="忽略快取，重新下載"),
+    offline: bool = typer.Option(False, "--offline", help="只用本機快取"),
+) -> None:
+    """抓取指定經號的某一卷，保留夾注（括號內小字）、缺字與行號。"""
+    import json
+    from pathlib import Path
+
+    from mantra.cbeta.http import FetchError
+
+    client = _client(offline=offline, refresh=refresh)
+    try:
+        j = client.fetch(work, juan, source=source, vol=vol)
+    except (FetchError, ValueError) as e:
+        _fail(e)
+    for line in client.log:
+        typer.echo(line)
+    typer.echo(f"《{j.title}》第 {j.juan} 卷　{j.byline}　{j.citation()}\n")
+
+    paras = j.dharanis() if dharani else j.paragraphs
+    if dharani and not paras:
+        typer.echo("這一卷沒有標記為咒語（dharani）的段落。")
+    refs: list[str] = []
+    for p in paras:
+        mark = "【咒】" if p.kind == "dharani" else ""
+        typer.echo(f"{p.start_lb} {mark}{p.text(noterefs=dharani)}")
+        if dharani:
+            typer.echo(f"        出處：{j.citation(p.start_lb, p.end_lb)}\n")
+            refs += [t.code for t in p.tokens if t.kind == "noteref"]
+    if dharani and refs:
+        typer.echo("校勘註：")
+        for n in refs:
+            if n in j.footnotes:
+                typer.echo(f"  [{n}] {j.footnotes[n]}")
+    if json_out:
+        Path(json_out).write_text(json.dumps(j.to_dict(), ensure_ascii=False, indent=1), encoding="utf-8")
+        typer.echo(f"\n已存成 {json_out}")
+    typer.echo("\n經文來源：CBETA 中華電子佛典協會（CC BY-NC-SA 3.0 TW）")
 
 
 @app.command()
@@ -97,5 +177,15 @@ def edit(segment_id: int, iast: str = typer.Option(..., "--iast")) -> None:
     _todo("Phase 6")
 
 
-if __name__ == "__main__":
+def main() -> None:
+    # Windows 終端機預設不是 UTF-8，先切換，避免罕用字變成亂碼或報錯
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except AttributeError:
+            pass
     app()
+
+
+if __name__ == "__main__":
+    main()

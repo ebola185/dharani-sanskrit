@@ -13,10 +13,42 @@
 
 1. **檢索會忽略夾注**：搜尋「麼抳鉢訥銘」可以命中原文「麼抳鉢訥銘(二合)」。所以搜尋時直接用不含夾注的字串即可。
 2. **KWIC 上下文保留夾注**：T1050 卷 4 的結果是 `唵(引)麼抳鉢訥銘(二合引)吽(引)`，可以直接拿到 `(引)`、`(二合引)` 等註記。
-3. **驗收案例需修正**：CLAUDE.md 第 8 節寫心經咒為「揭帝揭帝 般羅揭帝 般羅僧揭帝 菩提僧莎訶」，但 T0251 實際原文（T08, p. 848c21）是「揭帝　揭帝　般羅揭帝　般羅僧揭帝　菩提　莎婆訶」，沒有「僧」字，結尾是「莎婆訶」。
+3. **心經咒的校勘**：CLAUDE.md 第 8 節的「菩提僧莎訶」是大正藏印本的讀法。CBETA 依房山石經改為「菩提　莎婆訶」，宋、元、明本作「薩婆訶」。CBETA 校注原文：`莎婆【CB】【房山-CB】，僧莎【大】，薩婆【宋】【元】【明】`。本工具保留所有讀法，不擅自取捨。
 4. 搜尋「揭帝揭帝」共 6 筆，包含 T0901 陀羅尼集經卷 3、X0526、T0251 等。
 
 ## 備援來源
 
 - `https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T08/T08n0251.xml`：雲端環境可連線，可作為測試資料與備援。
 - 網頁 `cbetaonline.dila.edu.tw`：雲端環境無法連線，尚未實測。
+
+## 整卷 HTML 結構（/stable/juans）
+
+| 元素 | 意義 |
+|---|---|
+| `p.dharani` | 咒語段落（CBETA 已標記） |
+| `small.inline-note` | 夾注；跨行時內含 `span.lb` |
+| `a.noteAnchor` / `a.noteAnchor.star` / `a.noteAnchor.add` | 校勘註標／同一校勘重複出現／CBETA 新增校勘 |
+| `a.gaijiAnchor` | 缺字（href 為 CB 代碼）；有 Unicode 的缺字直接以文字出現 |
+| `span.pc` | CBETA 新式標點 |
+| `div.lg` > `div.lg-row` > `div.lg-cell` | 偈頌 |
+| `div#back div.footnote` | 卷末校勘註 |
+
+## TEI P5 XML 結構（GitHub 備援）
+
+| 元素 | 意義 |
+|---|---|
+| `<p cb:type="dharani">` | 咒語段落 |
+| `<note place="inline">` | 夾注 |
+| `<g ref="#CB01223">` + `<charDecl>` | 缺字，含組字式（如 `[口*耶]`）與 Unicode 對應 |
+| `<lb n="0848c21" ed="T"/>` | 行號 |
+| `<milestone unit="juan" n="4"/>` | 卷的起點（一個檔案含整部經的所有卷） |
+| `<back>` 裡的 `<app from to><lem/><rdg wit/></app>` | **結構化校勘**：底本與宋、元、明等版本讀法，API 的 HTML 沒有這種結構 |
+| `<note type="orig">` | 大正藏原註；部分附有梵文，例如 T0251：`呪文 Gate gate pāragate pārasaṃgate bodhi Svāhā.` |
+
+兩種格式實測一致：T1064 卷 1 解析後都是 42 個咒語段落、256 個夾注。
+
+## 實作決策
+
+- `fetch` 預設先用 API，失敗才改用 GitHub XML。XML 版多了結構化校勘，之後版本比較（Phase 3）會優先用它。
+- GitHub XML 路徑需要冊別（如 T20），由 `/works` 查得後記在 `data/cbeta_volumes.yaml`。
+- 網頁 `cbetaonline.dila.edu.tw` 與 API 同屬 DILA 主機，API 連不上時網頁通常也連不上，因此不實作第 3 種來源。

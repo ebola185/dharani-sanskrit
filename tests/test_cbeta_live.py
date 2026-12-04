@@ -25,3 +25,23 @@ def test_kwic_keeps_interlinear_notes():
 def test_xml_p5_fallback():
     r = _get(f"{ep.XML_P5_RAW}/T/T08/T08n0251.xml")
     assert r.status_code == 200 and "T08n0251" in r.text
+
+
+def test_client_fetch_via_api(tmp_path):
+    from mantra.cbeta.client import CbetaClient
+    from mantra.cbeta.http import CachedHttp
+
+    client = CbetaClient(CachedHttp(tmp_path / "c.sqlite"), volumes_file=tmp_path / "v.yaml")
+    j = client.fetch("T1050", 4, source="api")
+    assert "「唵(引)麼抳鉢訥銘(二合引)吽(引)」" in [p.text() for p in j.dharanis()]
+    assert j.vol == "T20"
+
+
+def test_client_search_with_context(tmp_path):
+    from mantra.cbeta.client import CbetaClient
+    from mantra.cbeta.http import CachedHttp
+
+    client = CbetaClient(CachedHttp(tmp_path / "c.sqlite"), volumes_file=tmp_path / "v.yaml")
+    total, hits = client.search("揭帝揭帝", rows=10)
+    t0251 = next(h for h in hits if h.work == "T0251")
+    assert t0251.contexts and t0251.contexts[0][0] == "0848c21"
