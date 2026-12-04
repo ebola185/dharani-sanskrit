@@ -10,7 +10,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 - [x] Phase 1：CBETA 搜尋與抓取（夾注、缺字、行號、校勘都保留；有快取）
 - [x] Phase 2：轉寫（音節／注音／天城體／悉曇體）
 - [x] Phase 3：分句、版本搜尋、對齊
-- [ ] Phase 4：字典與連音拆解
+- [x] Phase 4：字典與連音拆解（Monier-Williams；詞法分析、連音反向拆解）
 - [ ] Phase 5：漢字→梵語還原
 - [ ] Phase 6：HTML 報告與人工修正
 
@@ -60,6 +60,23 @@ mantra resplit 3                         # 看版本 3 目前的分句
 mantra resplit 3 "揭帝揭帝|般羅揭帝|般羅僧揭帝|菩提莎婆訶"   # 手動改分句
 mantra pick 1 3,4,7                      # 重新選擇要比較的版本
 ```
+
+### 詞法分析與連音拆解（Phase 4）
+
+第一次使用前，先安裝字典（會下載約 50 MB 的 Monier-Williams 梵英字典，建成本機資料庫，只需做一次）：
+
+```powershell
+mantra setup-lexicon
+mantra analyze gate bodhi svāhā          # 詞幹、詞性、格／數／性或動詞形式、字義（列出所有可能）
+mantra analyze hara --top 8
+mantra sandhi "pārasaṃgate"              # 拆連音：前 3 名＋套用的規則
+mantra sandhi "namoratnatrayāya oṃmaṇipadmehūṃ"
+```
+
+- 同一個詞可能有多種解析（如 gate 可以是 gata 的處格，也可以是 gatā 的呼格），全部列出並附信心分數，不擅自只留一個。
+- 種子字與咒語套語（oṃ、hūṃ、svāhā、phaṭ、namo、tadyathā…）查 `config/mantra_words.yaml`，依傳統解釋，不硬套一般詞法。
+- 中文簡釋在 `config/zh_glosses.yaml`，可以自行增補；英文字義一律是 Monier-Williams 原文。
+- 字典查不到的片段（如 huru huru）會標示「字典查不到」，可能是非梵語的咒語音節。
 
 - `find-variants` 會列出候選版本與相似度，讓你輸入要納入的編號後才存檔。
 - 換字是否「音近」依《廣韻》中古音判斷，見 `src/mantra/variants/normalize.py`；《廣韻》沒收的咒語用字可在 `config/char_variants.yaml` 補上。

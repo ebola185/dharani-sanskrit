@@ -7,3 +7,5 @@ data/cache/*
 !data/cache/.gitkeep
 data/mantra.db
 *.html.tmp
+data/lexicon/mw.txt
+data/lexicon/mw.sqlite

@@ -1,0 +1,79 @@
+# 咒語用語表：種子字、感嘆詞與咒語套語。
+# 這些詞在咒語中多半不依一般詞法使用，分析時優先查這張表，標示為「咒語用語」。
+# 「傳統解釋」是常見的佛教／密教說法摘要，不是語法解析；使用者可自行修改、增補。
+#
+# 欄位：
+#   forms: 會出現的寫法（含連音後的形式）
+#   type:  種子字 / 感嘆詞 / 套語 / 不變詞
+#   en:    英文簡述（取自 Monier-Williams 的意思為主）
+#   zh:    中文傳統解釋
+#   grammar: 若可作一般語法解析，附上（可省略）
+
+oṃ:
+  forms: [oṃ, om, auṃ]
+  type: 種子字
+  en: "sacred syllable of assent and invocation (MW: om, ind.)"
+  zh: "咒首發語，表歸命、攝持、三身（法報化）等義；常譯「唵」。"
+hūṃ:
+  forms: [hūṃ, hūm, huṃ, hum]
+  type: 種子字
+  en: "mystical syllable (MW: hūm, ind., an exclamation)"
+  zh: "常用於咒尾或句中，表菩提心、摧伏、金剛心等；常譯「吽」。"
+svāhā:
+  forms: [svāhā]
+  type: 套語
+  en: "hail! may (it) be well offered (MW: svāhā, ind., exclamation used in offering oblations)"
+  zh: "咒尾套語，表成就、吉祥、圓滿、息災增益；常譯「娑婆訶、莎訶、娑嚩賀」。"
+  grammar: "不變詞（感嘆用）；另作陰性名詞時為「供物、Agni 之妻」"
+phaṭ:
+  forms: [phaṭ, phaṭ]
+  type: 種子字
+  en: "crack! (onomatopoeic; a mystical syllable used in incantations, MW)"
+  zh: "表摧破、降伏障礙；常譯「泮吒、發吒、泮」。"
+hrīḥ:
+  forms: [hrīḥ, hrīh, hrīṃ, hrīm]
+  type: 種子字
+  en: "seed syllable"
+  zh: "阿彌陀佛、觀世音菩薩（蓮華部）的種子字；常譯「紇哩、頡哩」。"
+āḥ:
+  forms: [āḥ, āh]
+  type: 種子字
+  en: "seed syllable / exclamation"
+  zh: "表語密、佛之言語；常與 oṃ、hūṃ 並用（oṃ āḥ hūṃ）。"
+a:
+  forms: [a]
+  type: 種子字
+  en: "the first letter; seed syllable"
+  zh: "「阿」字，表本不生、諸法本源。"
+vaṃ:
+  forms: [vaṃ, vam, baṃ, bam]
+  type: 種子字
+  en: "seed syllable"
+  zh: "金剛界大日如來的種子字；常譯「鑁」。"
+trāṃ:
+  forms: [trāṃ, trām, trāḥ]
+  type: 種子字
+  en: "seed syllable"
+  zh: "寶生如來的種子字。"
+jaḥ:
+  forms: [jaḥ, jah]
+  type: 種子字
+  en: "seed syllable"
+  zh: "表鉤召、引入；常見於四攝咒 jaḥ hūṃ vaṃ hoḥ。"
+hoḥ:
+  forms: [hoḥ, hoh]
+  type: 種子字
+  en: "seed syllable / exclamation"
+  zh: "表歡喜；四攝咒最後一字。"
+namaḥ:
+  forms: [namaḥ, namo, nama, namas, namaś, namaṣ]
+  type: 套語
+  en: "bow, obeisance, adoration (MW: namas, n.)"
+  zh: "歸命、敬禮；常譯「南無、曩謨、娜謨」。後接與格（dative）表示禮敬的對象。"
+  grammar: "中性名詞 namas，單數主格／業格（namo 為 namaḥ 在有聲音前的連音形）"
+tadyathā:
+  forms: [tadyathā, tad yathā]
+  type: 套語
+  en: "namely, thus, as follows (tad + yathā)"
+  zh: "即說咒曰、所謂；常譯「怛姪他、怛你也他、怛儞也他」。"
+  grammar: "不變詞片語：tad（中性代名詞）+ yathā（如、正如）"

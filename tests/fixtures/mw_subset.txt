@@ -1,0 +1,1834 @@
+<L>14198<pc>82,2<k1>amfta<k2>a-mf/ta<e>2
+<s>a-mf/ta</s> ¦ <lex>mfn.</lex> (<ab>cf.</ab> <ls>Pāṇ. vi, 2, 116</ls>) not dead, <ls>MBh.</ls><info lex="m:f:n"/>
+<LEND>
+<L>14198.02<pc>82,2<k1>amfta<k2>a-mf/ta<e>2A
+¦ immortal, <ls>RV.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>14198.04<pc>82,2<k1>amfta<k2>a-mf/ta<e>2A
+¦ imperishable, <ls>RV.</ls>; <ls>VS.</ls><info lex="inh"/>
+<LEND>
+<L>14198.06<pc>82,2<k1>amfta<k2>a-mf/ta<e>2A
+¦ beautiful, beloved, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.08<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+<s>a-mf/ta</s> ¦ <lex>m.</lex> an immortal, a god, <ls>RV.</ls> &c.<info lex="m"/>
+<LEND>
+<L>14198.10<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ <ab>N.</ab> of <s1>Śiva</s1><info lex="inh"/>
+<LEND>
+<L>14198.12<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ of <s1>Viṣṇu</s1>, <ls>MBh. xiii</ls><info lex="inh"/>
+<LEND>
+<L>14198.14<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ of <s1>Dhanvantari</s1>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.16<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ the plant <bot>Phaseolus Trilobus Ait.</bot><info lex="inh"/>
+<LEND>
+<L>14198.18<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ the root of a plant, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.36<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+<s>a-mf/ta</s> ¦ <lex>n.</lex> collective body of immortals, <ls>RV.</ls><info lex="n"/>
+<LEND>
+<L>14198.38<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+<s>a-mf/ta</s> ¦ <lex>n.</lex> world of immortality, heaven, eternity, <ls>RV.</ls>; <ls>VS.</ls>; <ls>AV.</ls> (also <s>Ani</s> <lex type="hwinfo">n.</lex> <ab>pl.</ab> <ls>RV. i, 72, 1</ls> and <ls n="RV.">iii, 38, 4</ls>)<info lex="n"/>
+<LEND>
+<L>14198.42<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+<s>a-mf/ta</s> ¦ <lex>n.</lex> immortality, <ls>RV.</ls><info lex="n"/>
+<LEND>
+<L>14198.44<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ final emancipation, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.46<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ the nectar (conferring immortality, produced at the churning of the ocean), ambrosia, <ls>RV.</ls> (or the voice compared to it, <ab>N.</ab> <ls>Ragh.</ls>)<info lex="inh"/>
+<LEND>
+<L>14198.48<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ nectar-like food<info lex="inh"/>
+<LEND>
+<L>14198.50<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ antidote against poison, <ls>Suśr.</ls><info lex="inh"/>
+<LEND>
+<L>14198.52<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ <ab>N.</ab> of a medicament, <ls>Śiś. ix, 36</ls>; medicament in general, <ls>Buddh.</ls><info lex="inh"/>
+<LEND>
+<L>14198.54<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ the residue of a sacrifice (<ab>cf.</ab> <s>amfta-Buj</s>)<info lex="inh"/>
+<LEND>
+<L>14198.56<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ unsolicited alms, <ls>Mn. iv, 4</ls> and <ls n="Mn. iv,">5</ls>, water, <ls>Naigh.</ls><info lex="inh"/>
+<LEND>
+<L>14198.58<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ milk, <ls>L.</ls> clarified butter, <ls>L.</ls> (<ab>cf.</ab> <s>paYA<srs/>mfta</s>), boiled rice, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.60<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ anything sweet, a sweetmeat, <ls>R. vii, 7, 3</ls><info lex="inh"/>
+<LEND>
+<L>14198.62<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ a pear, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.64<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ food, <ls>L.</ls>, property, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.66<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ gold, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.68<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ quicksilver, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.70<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ poison, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.72<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ a particular poison, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.74<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ a ray of light, <ls>Ragh. x, 59</ls> <ab>N.</ab> of a metre, <ls>RPrāt.</ls><info lex="inh"/>
+<LEND>
+<L>14198.76<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ of a sacred place (in the north), <ls>Hariv. 14095</ls>, of various conjunctions of planets (supposed to confer long life), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>14198.78<pc>82,2<k1>amfta<k2>a-mf/ta<e>2B
+¦ the number, ‘four’, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>16492<pc>93,3<k1>arhat<k2>a/rhat<e>2
+<s>a/rhat</s> ¦ <lex>mfn.</lex> deserving, entitled to (<ab>acc.</ab>), <ls>RV.</ls><info lexcat="LEXID=prap,STEM=arhat,ROOTCLASS=arh-1"/>
+<LEND>
+<L>16493<pc>93,3<k1>arhat<k2>a/rhat<e>2A
+¦ used in a respectful address for <s>arhasi</s>, <ls>Pāṇ. iii, 2, 133</ls>, able, allowed to (<ab>acc.</ab>), <ls>RV.</ls><info lex="inh"/>
+<LEND>
+<L>16494<pc>93,3<k1>arhat<k2>a/rhat<e>2A
+¦ worthy, venerable, respectable, <ls>ŚBr.</ls>; <ls>AitBr.</ls> &c. (see <s>arhat-tama</s> below)<info lex="inh"/>
+<LEND>
+<L>16495<pc>93,3<k1>arhat<k2>a/rhat<e>2A
+¦ praised, celebrated, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>16496<pc>93,3<k1>arhat<k2>a/rhat<e>2B
+<s>a/rhat</s> ¦ <lex>m.</lex> (<s>an</s>) a <s1>Buddha</s1> who is still a candidate for <s1>Nirvāṇa</s1><info lexcat="LEXID=prap,STEM=arhat,ROOTCLASS=arh-1"/>
+<LEND>
+<L>16497<pc>93,3<k1>arhat<k2>a/rhat<e>2B
+¦ (= <s>kzapaRaka</s>) a <s1>Jaina</s1><info lex="inh"/>
+<LEND>
+<L>16498<pc>93,3<k1>arhat<k2>a/rhat<e>2B
+¦ an <s1>Arhat</s1> or superior divinity with the <s1>Jaina</s1>s<info lex="inh"/>
+<LEND>
+<L>16499<pc>93,3<k1>arhat<k2>a/rhat<e>2B
+¦ the highest rank in the <ns>Buddhist</ns> hierarchy, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>18098<pc>103,3<k1>avalokiteSvara<k2>avalokiteSvara<e>3
+<s>avalokite<srs/>Svara</s> ¦ <lex>m.</lex> <ab>N.</ab> of a <s1>Bodhisattva</s1>, worshipped by the northern <ns>Buddhists</ns>.<info lex="m"/>
+<LEND>
+<L>26533<pc>152,2<k1>Arya<k2>A/rya<e>1
+<s>A/rya</s> ¦ <lex>m.</lex> (<ab>fr.</ab> <s>arya/</s>, √ <s>f</s>), a respectable or honourable or faithful man, an inhabitant of <s1>Āryāvarta</s1><info lex="m"/>
+<LEND>
+<L>26534<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ one who is faithful to the religion of his country<info lex="inh"/>
+<LEND>
+<L>26535<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ <ab>N.</ab> of the race which immigrated from Central Asia into <s1>Āryāvarta</s1> (opposed to <s>an-Arya</s>, <s>dasyu</s>, <s>dAsa</s>)<info lex="inh"/>
+<LEND>
+<L>26536<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ in later times <ab>N.</ab> of the first three castes (opposed to <s>SUdra</s>), <ls>RV.</ls>; <ls>AV.</ls>; <ls>VS.</ls>; <ls>MBh.</ls>; <ls>Yājñ.</ls>; <ls>Pañcat.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>26537<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ a man highly esteemed, a respectable, honourable man, <ls>Pañcat.</ls>; <ls>Śak.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>26538<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ a master, an owner, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>26539<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ a friend, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>26540<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ a <s1>Vaiśya</s1>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>26541<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ <s1>Buddha</s1><info lex="inh"/>
+<LEND>
+<L>26542<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ (with <ns>Buddhists</ns> [<lang>Pāli</lang> <i>ayyo</i>, or <i>ariyo</i>]) a man who has thought on the four chief truths of Buddhism (see next <ab>col.</ab>) and lives accordingly, a <ns>Buddhist</ns> priest<info lex="inh"/>
+<LEND>
+<L>26543<pc>152,2<k1>Arya<k2>A/rya<e>1A
+¦ a son of <s1>Manu</s1> <s1>Sāvarṇa</s1>, <ls>Hariv.</ls><info lex="inh"/>
+<LEND>
+<L>26544<pc>152,2<k1>Arya<k2>A/rya<e>1B
+<s>A/rya</s> ¦ <lex>mf(<s>A</s> and <s>A/rI</s>)n.</lex> <ns>Āryan</ns>, favourable to the <ns>Āryan</ns> people, <ls>RV.</ls> &c.<info lex="m:f#A:f#ArI:n"/>
+<LEND>
+<L>26545<pc>152,2<k1>Arya<k2>A/rya<e>1B
+¦ behaving like an <ns>Āryan</ns>, worthy of one, honourable, respectable, noble, <ls>R.</ls>; <ls>Mn.</ls>; <ls>Śak.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>26546<pc>152,2<k1>Arya<k2>A/rya<e>1B
+¦ of a good family<info lex="inh"/>
+<LEND>
+<L>26547<pc>152,2<k1>Arya<k2>A/rya<e>1B
+¦ excellent<info lex="inh"/>
+<LEND>
+<L>26548<pc>152,2<k1>Arya<k2>A/rya<e>1B
+¦ wise<info lex="inh"/>
+<LEND>
+<L>26549<pc>152,2<k1>Arya<k2>A/rya<e>1B
+¦ suitable<info lex="inh"/>
+<LEND>
+<L>26551.2<pc>152,2<k1>Arya<k2>Arya<e>1E
+<s>Arya</s> ¦ [<ab>cf.</ab> <lang>Old Germ.</lang> <etym>êra</etym>; <lang>Mod. Germ.</lang> <etym>Ehre</etym>; <lang>Irish</lang> <etym>Erin</etym>.]
+<LEND>
+<L>40704<pc>235,3<k1>om<k2>o/m<e>1
+<s>o/m</s> ¦ <lex>ind.</lex> (√ <s>av</s>, <ls>Uṇ. i, 141</ls>;
+originally <s>oM</s> = <s>AM</s>, which may be derived from <s>A</s>, <ls>BRD.</ls>), a word of solemn affirmation and respectful assent, sometimes translated by ‘yes, verily, so be it’ (and in this sense compared with Amen;
+it is placed at the commencement of most <ns>Hindū</ns> works, and as a sacred exclamation may be uttered [but not so as to be heard by ears profane] at the beginning and end of a reading of the <s1>Veda</s1>s or previously to any prayer;
+it is also regarded as a particle of auspicious salutation [Hail!];
+<s>om</s> appears first in the <s1>Upaniṣad</s1>s as a mystic monosyllable, and is there set forth as the object of profound religious meditation, the highest spiritual efficacy being attributed not only to the whole word but also to the three sounds <s>a</s>, <s>u</s>, <s>m</s>, of which it consists;
+in later times <s>om</s> is the mystic name for the <ns>Hindū</ns> triad, and represents the union of the three gods, <ab>viz.</ab> <s>a</s> (<s1>Viṣṇu</s1>), <s>u</s> (<s1>Śiva</s1>), <s>m</s> (<s1>Brahmā</s1>);
+it may also be typical of the three <s1>Veda</s1>s;
+<s>om</s> is usually called <s>praRava</s>, more rarely <s>akzara</s>, or <s>ekAkzara</s>, and only in later times <s>oMkAra</s>), <ls>VS.</ls>;
+<ls>ŚBr.</ls>;
+<ls>ChUp.</ls> &c.<info lex="ind"/>
+<LEND>
+<L>40704.1<pc>235,3<k1>om<k2>o/m<e>1A
+¦ (Buddhists place <s>om</s> at the beginning of their <s>vidyA zaqakzarI</s> or mystical formulary in six syllables [<ab>viz.</ab> <s>om maRi padme hUM</s>]; according to <ls>T.</ls> <s>om</s> may be used in the following senses: <s>praRave</s>, <s>AramBe</s>, <s>svIkAre</s>, <s>anumatO</s>, <s>apA<srs/>kftO</s>, <s>asvIkAre</s>, <s>maNgale</s>, <s>SuBe</s>, <s>jYeye</s>, <s>brahmaRi</s>; with preceding <s>a</s> or <s>A</s>, the <s>o</s> of <s>om</s> does not form <s1>Vṛddhi</s1> (<s>O</s>), but <s1>Guṇa</s1> (<s>o</s>), <ls>Pāṇ. vi, 1, 95.</ls>)<info lex="inh"/>
+<LEND>
+<L>48692<pc>275,1<k1>kAruRika<k2>kAruRika<e>1
+<s>kAruRika</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> <s>karuRa</s>), compassionate, <ls>MBh.</ls> &c.<info lex="m:f:n"/>
+<LEND>
+<L>48692.1<pc>1324,3<k1>kAruRika<k2>kAruRika<e>1
+<s>kAruRika</s> ¦ <lex>m.</lex> <ab>N.</ab> of a <s1>Tathāgata</s1>, <ls>Sukh. i</ls>.<info n="sup"/><info lex="m"/>
+<LEND>
+<L>54148<pc>300,3<k1>kf<k2>kf<h>1<e>1
+<hom>1.</hom> <s>kf</s> ¦ <lang>Ved.</lang>
+I) <ab>cl.</ab> 2. <ab>P.</ab> 2. <ab>sg.</ab> <s>ka/rzi</s> <ab>du.</ab> <s>kfTa/s</s> <ab>pl.</ab> <s>kfTa/</s>;
+<ab>Ā.</ab> 2. <ab>sg.</ab> <s>kfze/</s>; <ab>impf.</ab> 2. and 3. <ab>sg.</ab> <s>a/kar</s>, 3. <ab>sg.</ab> rarely <s>a/kat</s> (<ls>ŚBr. iii</ls>, <ls n="ŚBr.">xi</ls>) <pb n="301,1"/>; 3. <ab>du.</ab> <s>a/kartAm</s>; <ab>pl.</ab> <s>a/karma</s>, <s>a/karta</s> (also, <ls>BhP. ix</ls>), <s>a/kran</s> (<ab>aor.</ab>, according to <ls>Pāṇ. iv, 2, 80</ls>, <ls>Kāś.</ls>);
+<ab>Ā.</ab> <s>a/kri</s> (<ls>RV. x, 159, 4</ls> and <ls n="RV. x,">174, 4</ls>), <s>a/kfTAs</s> (<ls>RV. v, 30, 8</ls>), <s>a/kfta</s> (<ls>RV.</ls>); <s>akrAtAm</s> (<ls>ŚāṅkhŚr.</ls>), <s>a/krata</s> (<ls>RV.</ls>; <ls>AV.</ls>) : <ab>Impv.</ab> <s>kfDi/</s> (also, <ls>MBh. i, 5141</ls> and <ls>BhP. viii</ls>), <s>kfta/m</s>, <s>kfta/</s>;
+<ab>Ā.</ab> <s>kfzva/</s>, <s>kfDva/m</s>; <ab>Subj.</ab> 2. and 3. <ab>sg.</ab> <s>kar</s> <ab>pl.</ab> <s>ka/rma</s>, <s>ka/rta</s> and <s>kartana</s>, <s>kran</s>;
+<ab>Ā.</ab> 3. <ab>sg.</ab> <s>kfta</s> (<ls>RV. ix, 69, 5</ls>), 3. <ab>pl.</ab> <s>kra/nta</s> (<ls>RV. i, 141, 3</ls>) : <ab>Pot.</ab> <s>kriyAma</s> (<ls>RV. x, 32, 9</ls>); <ab>pr. p.</ab> <ab>P.</ab> (<ab>nom.</ab> <ab>pl.</ab>) <s>kra/ntas</s> <ab>Ā.</ab> <s>krARa/</s>.
+II) <ab>cl.</ab> 1. <ab>P.</ab> <s>ka/rasi</s>, <s>ka/rati</s>, <s>ka/raTas</s>, <s>ka/ratas</s>, <s>ka/ranti</s>; <ab>Ā.</ab> <s>ka/rase</s>, <s>ka/rate</s>, <s>ka/rAmahe</s>: <ab>impf.</ab> <s>a/karam</s>, <s>a/karas</s>, <s>a/karat</s> (<ab>aor.</ab>, according to <ls>Pāṇ. iii, 1, 59</ls>) : <ab>Impv.</ab> <s>ka/ra</s>, <s>ka/ratam</s>, <s>ka/ratAm</s>: <ab>Subj.</ab> <s>ka/ram</s>, <s>ka/rARi</s>, <s>ka/ras</s>, <s>ka/rat</s>, <s>ka/rAma</s>, <s>ka/ran</s>; <ab>Ā.</ab> <s>karAmahE</s>; <ab>pr. p.</ab> <lex type="part">f.</lex> <s>ka/rantI</s> (<ls>Naigh.</ls>)
+III) <ab>cl.</ab> 5. <ab>P.</ab> <s>kfRo/mi</s>, <s>˚Ro/zi</s>, <s>˚Ro/ti</s>, <s>kfRuTa/s</s>, <s>kfRma/s</s> and <s>kfRmasi</s>, <s>kfRuTa/</s>, <s>kfRva/nti</s>;
+<ab>Ā.</ab> <s>kfRve/</s>, <s>kfRuze/</s>, <s>kfRute/</s>, 3. <ab>du.</ab> <s>kfRvE/te</s> (<ls>RV. vi, 25, 4</ls>); <ab>pl.</ab> <s>kfRma/he</s>, <s>kfRva/te</s>: <ab>impf.</ab> <s>a/kfRos</s>, <s>a/kfRot</s>, <s>a/kfRutam</s>, <s>a/kfRuta</s> and <s>˚Rotana</s> (<ls>RV. i, 110, 8</ls>), <s>a/kfRvan</s>;
+<ab>Ā.</ab> 3. <ab>sg.</ab> <s>a/kfRuta</s> <ab>pl.</ab> <s>a/kfRuDvam</s>, <s>a/kfRvata</s>: <ab>Impv.</ab> <s>kfRu/</s> or <s>kfRuhi/</s> or <s>kfRutA/t</s>, <s>kfRo/tu</s>, <s>kfRuta/m</s>, <s>kfRutA/m</s>, 2. <ab>pl.</ab> <s>kfRuta/</s> or <s>kfRo/ta</s> or <s>kfRo/tana</s>, 3. <ab>pl.</ab> <s>kfRva/ntu</s>;
+<ab>Ā.</ab> <s>kfRuzva/</s>, <s>kfRutA/m</s>, <s>kfRvA/TAm</s>, <s>kfRuDva/m</s>: <ab>Subj.</ab> <s>kfRa/vas</s>, <s>˚Ra/vat</s> or <s>˚Ra/vAt</s>, <s>kfRa/vAva</s>, <s>˚Ra/vAma</s>, <s>˚Ra/vATa</s>, <s>˚Ra/vaTa</s>, <s>˚Ra/van</s>;
+<ab>Ā.</ab> <s>kfRa/vE</s> (once <s>˚RavA</s>, <ls>RV. x, 95, 2</ls>), <s>kfRavase</s> (also, <ls>ŚvetUp. ii, 7</ls> <ab>v.l.</ab> <s>˚Rvase</s>), <s>kfRavate</s>, <s>kfRa/vAvahE</s>, <s>kfRa/vAmahE</s>, 3. <ab>pl.</ab> <s>kfRa/vanta</s> (<ls>RV.</ls>) or <s>kfRavante</s> or <s>kfRvata</s> (<ls>RV.</ls>) :
+<ab>Pot.</ab> <ab>Ā.</ab> <s>kfRvIta/</s>; <ab>pr. p.</ab> <ab>P.</ab> <s>kfRva/t</s> (<lex type="part">f.</lex> <s>˚vatI/</s>) <ab>Ā.</ab> <s>kfRvARa/</s>.
+IV) <ab>cl.</ab> 8. (this is the usual formation in the <s1>Brāhmaṇa</s1>s; <s1>Sūtra</s1>s, and in <lang>classical Sanskṛt</lang>)
+<ab>P.</ab> <s>karo/mi</s> (<lang>ep.</lang> <s>kurmi</s>, <ls>MBh. iii, 10943</ls>; <ls>R. ii, 12, 33</ls>); <s>kurva/s</s>, <s>kuruTa/s</s>, <s>kuruta/s</s>, <s>kurma/s</s> [<s>kulmas</s> in an interpolation after, <ls>RV. x, 128</ls>], <s>kuruTa/</s>, <s>kurva/nti</s>;
+<ab>Ā.</ab> <s>kurve/</s>, &c., 3. <ab>pl.</ab> <s>kurva/te</s> (<ls>Pāṇ. vi, 4, 108</ls>-<ls n="Pāṇ. vi, 4">110</ls>) : <ab>impf.</ab> <s>akaravam</s>, <s>akaros</s>, <s>akarot</s>, <s>akurva</s>, &c.;
+<ab>Ā.</ab> 3. <ab>sg.</ab> <s>akuruta</s> <ab>pl.</ab> <s>akurvata</s>: <ab>Impv.</ab> <s>kuru</s>, <s>karotu</s> (in the earlier language 2. and 3. <ab>sg.</ab> <s>kurutAt</s>, 3. <ab>sg.</ab> also, <ls>BhP. vi, 4, 34</ls>), <s>kuruta</s> or <s>kurutana</s> (<ls>Nir. iv, 7</ls>);
+<ab>Ā.</ab> <s>kuruzva</s>, <s>kuruDvam</s>, <s>kurva/tAm</s>: <ab>Subj.</ab> <s>karavARi</s>, <s>karavas</s>, <s>˚vAt</s>, <s>˚vAva</s> or <s>˚vAvas</s> (<ls>Pāṇ. iii, 4, 98</ls>, <ls>Kāś.</ls>), <s>˚vAma</s> or <s>˚vAmas</s> (<ls>ib.</ls>), <s>˚vATa</s>, <s>˚van</s>;
+<ab>Ā.</ab> <s>karavE</s>, <s>kuruTAs</s>, <s>karavAvahE</s> (<ls>TUp.</ls>; <s>˚he</s>, <ls>MBh. iii, 10762</ls>), <s>karavETe</s>, <s>˚vEte</s> (<ls>Pāṇ. iii, 4, 95</ls>, <ls>Kāś.</ls>), <s>˚vAmahE</s> (<s>˚he</s>, <ls>MBh.</ls>; <ls>R. i, 18, 12</ls>) : <ab>Pot.</ab>
+<ab>P.</ab> <s>kuryAm</s>
+<ab>Ā.</ab> <s>kurvIya</s> (<ls>Pāṇ. vi, 4, 109</ls> and <ls n="Pāṇ. vi, 4">110</ls>); <ab>pr. p.</ab>
+<ab>P.</ab> <s>kurva/t</s> (<lex type="part">f.</lex> <s>˚vatI/</s>);
+<ab>Ā.</ab> <s>kurvARa/</s>: <ab>perf.</ab>
+<ab>P.</ab> <s>cakA/ra</s>, <s>caka/rTa</s>, <s>cakfva/</s>, <s>cakfma/</s>, <s>cakra/</s> (<ls>Pāṇ. vii, 2, 13</ls>);
+<ab>Ā.</ab> <s>cakre/</s>, <s>cakrire/</s>; <ab>p.</ab> <s>cakfvas</s> (<ab>acc.</ab> <s>cakru/zam</s>, <ls>RV. x, 137, 1</ls>);
+<ab>Ā.</ab> <s>cakrARa</s> (<ls>Vop.</ls>) : 2nd <ab>fut.</ab> <s>karizya/ti</s>; <ab>Subj.</ab> 2. <ab>sg.</ab> <s>karizyA/s</s> (<ls>RV. iv, 30, 23</ls>); 1st <ab>fut.</ab> <s>ka/rtA</s>: <ab>Prec.</ab> <s>kriyAsam</s>: <ab>aor.</ab>
+<ab>P.</ab> <lang>Ved.</lang> <s>cakaram</s> (<ls>RV. iv, 42, 6</ls>), <s>acakrat</s> (<ls>RV. iv, 18, 12</ls>), <s>a/cakriran</s> (<ls>RV. viii, 6, 20</ls>);
+<ab>Ā.</ab> 1. <ab>sg.</ab> <s>kfze</s> (<ls>RV. x, 49, 7</ls>); <lang>Class.</lang> <s>akArzIt</s> (<ls>Pāṇ. vii, 2, 1</ls>, <ls>Kāś.</ls>; once <s>akArazIt</s>, <ls>BhP. i, 10, 1</ls>); <ab>Pass.</ab> <ab>aor.</ab> <ab>reflex.</ab> <s>akAri</s> and <s>akfta</s> (<ls>Pāṇ. iii, 1, 62</ls>, <ls>Kāś.</ls>) : <ab>Inf.</ab> <s>ka/rtum</s>, <lang>Ved.</lang> <s>ka/rtave</s>, <s>ka/rtavE/</s>, <s>ka/rtos</s> (see <ab>ss.vv.</ab>); <ab>ind.p.</ab> <s>kftvA/</s>, <lang>Ved.</lang> <s>kftvI/</s> [<ls>RV.</ls>] and <s>kftvA/ya</s> [<ls>TS. iv</ls>, <ls n="TS.">v</ls>];
+<div n="to"/>to do, make, perform, accomplish, cause, effect, prepare, undertake, <ls>RV.</ls> &c.;
+<div n="to"/>to do anything for the advantage or injury of another (<ab>gen.</ab> or <ab>loc.</ab>), <ls>MBh.</ls>; <ls>R.</ls> &c.;
+<div n="to"/>to execute, carry out (as an order or command), <ls>ib.</ls>;
+<div n="to"/>to manufacture, prepare, work at, elaborate, build, <ls>ib.</ls>;
+<div n="to"/>to form or construct one thing out of another (<ab>abl.</ab> or <ab>instr.</ab>), <ls>R. i, 2, 44</ls>; <ls>Hit.</ls> &c.;
+<div n="to"/>to employ, use, make use of (<ab>instr.</ab>), <ls>ŚvetUp.</ls>; <ls>Mn. x, 91</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to compose, describe, <ls>R. i</ls>;
+<div n="to"/>to cultivate, <ls>Yājñ. ii, 158</ls> (<ab>cf.</ab> <ls>Mn. x, 114</ls>);
+<div n="to"/>to accomplish any period, bring to completion, spend (<ab>e.g.</ab> <s>varzARi daSa cakruH</s>, ‘they spent ten years’, <ls>MBh. xv, 6</ls>; <s>kzaRaM kuru</s>, ‘wait a moment’, <ls>MBh.</ls>; <ab>cf.</ab> <s>kftakzaRa</s>);
+<div n="to"/>to place, put, lay, bring, lead, take hold of (<ab>acc.</ab> or <ab>loc.</ab> or <ab>instr.</ab>, <ab>e.g.</ab> <s>arDa/M-√ kf</s>, to take to one's own side or party, cause to share in (<ab>gen.</ab>; see <hom>2.</hom> <s>arDa/</s>); <s>haste</s> or <s>pARO-√ kf</s>, to take by the hand, marry, <ls>Pāṇ. i, 4, 77</ls>; <s>hfdayena-√ kf</s>, to place in one's heart, love, <ls>Mṛcch.</ls>; <s>hfdi-√ kf</s>, to take to heart, mind, think over, consider, <ls>Rājat. v, 313</ls>; <s>manasi-√ kf</s> <ab>id.</ab>, <ls>R. ii, 64, 8</ls>; <ls>Hcar.</ls>; to determine, purpose [<ab>ind.p.</ab> <s>˚si-kftvA</s> or <s>˚si-kftya</s>] <ls>Pāṇ. i, 4, 75</ls>; <s>vaSe-√ kf</s>, to place in subjection, become master of <ls>Mn. ii, 100</ls>);
+<div n="to"/>to direct the thoughts, mind, &c. (<s>ma/nas</s> [<ls>RV.</ls>; <ls>Mn.</ls>; <ls>MBh.</ls> &c.] or <s>budDim</s> [<ls>Nal. xxvi, 10</ls>] or <s>matim</s> [<ls>MBh.</ls>; <ls>R.</ls>] or <s>BAvam</s> [<ls>ib.</ls>], &c.) towards any object, turn the attention to, resolve upon, determine on (<ab>loc.</ab> <ab>dat.</ab> <ab>inf.</ab>, or a sentence with <s>iti</s>, <ab>e.g.</ab> <s>mA Soke manaH kfTAH</s>, do not turn your mind to grief, <ls>Nal. xiv, 22</ls> <pb n="301,2"/>; <s>gamanAya matiM cakre</s>, he resolved upon going, <ls>R. i, 9, 55</ls>; <s>alAbuM samutsrazwuM manaS cakre</s>, he resolved to create a gourd, <ls>MBh. iii, 8844</ls>; <s>drazwA tavA<srs/>smI<srs/>ti matiM cakAra</s>, he determined to see him, <ls>MBh. iii, 12335</ls>);
+<div n="to"/>to think of (<ab>acc.</ab>), <ls>R. i, 21, 14</ls>;
+<div n="to"/>to make, render (with two <ab>acc.</ab>, <ab>e.g.</ab> <s>AdityaM kAzWAm akurvata</s>, they made the sun their goal, <ls>AitBr. iv, 7</ls>), <ls>RV.</ls>; <ls>ŚBr.</ls> &c.;
+<div n="to"/>to procure for another, bestow, grant (with <ab>gen.</ab> or <ab>loc.</ab>), <ls>RV.</ls>; <ls>VS.</ls>; <ls>ŚBr.</ls> &c.;
+<div n="vp"/> <ab>Ā.</ab> to procure for one's self, appropriate, assume, <ls>ŚBr.</ls>; <ls>BṛĀrUp.</ls>; <ls>Mn. vii, 10</ls> &c.;
+<div n="to"/>to give aid, help any one to get anything (<ab>dat.</ab>), <ls>RV.</ls>; <ls>VS.</ls>;
+<div n="to"/>to make liable to (<ab>dat.</ab>), <ls>RV. iii, 41, 6</ls>; <ls>ŚBr. iv</ls>;
+<div n="to"/>to injure, violate (<ab>e.g.</ab> <s>kanyAM-√ kf</s>, to violate a maiden), <ls>Mn. viii, 367</ls> and <ls n="Mn. viii,">369</ls>;
+<div n="to"/>to appoint, institute, <ls>ChUp.</ls>; <ls>Mn.</ls>;
+<div n="to"/>to give an order, commission, <ls>Mn.</ls>; <ls>R. ii, 2, 8</ls>;
+<div n="to"/>to cause to get rid of, free from (<ab>abl.</ab> or <s>-tas</s>), <ls>Pāṇ. v, 4, 49</ls>, <ls>Kāś.</ls>;
+<div n="to"/>to begin (<ab>e.g.</ab> <s>cakre SoBayitum purIm</s>, they began to adorn the city), <ls>R. ii, 6, 10</ls>;
+<div n="to"/>to proceed, act, put in practice, <ls>VS.</ls>; <ls>ŚBr.</ls>; <ls>AitBr.</ls> &c.;
+<div n="to"/>to worship, sacrifice, <ls>RV.</ls>; <ls>ŚBr.</ls>; <ls>Mn. iii, 210</ls>;
+<div n="to"/>to make a sound (<s>svaram</s> or <s>Sabdam</s>, <ls>MBh. iii, 11718</ls>; <ls>Pāṇ. iv, 4, 34</ls>; <ls>Hit.</ls>), utter, pronounce (often <ab>ifc.</ab> with the sounds <s>Paw</s>, <s>Put</s>, <s>BAR</s>, <s>va/zaw</s>, <s>svaDA/</s>, <s>svA/hA</s>, <s>hiM</s>), pronounce any formula (<ls>Mn. ii, 74</ls> and <ls n="Mn.">xi, 33</ls>);
+<div n="to"/> (with numeral adverbs ending in <s>DA</s>) to divide, separate or break up into parts (<ab>e.g.</ab> <s>dviDA-√ kf</s>, to divide into two parts, <ab>ind.p.</ab> <s>dviDA kftvA</s> or <s>dviDA-kftya</s> or <s>-kAram</s>, <ls>Pāṇ. iii, 4, 62</ls>; <s>sahasraDA-√ kf</s>, to break into a thousand pieces);
+<div n="to"/> (with adverbs ending in <s>vat</s>) to make like or similar, consider equivalent (<ab>e.g.</ab> <s>rAjyaM tfRa-vat kftvA</s>, valuing the kingdom like a straw, <ls>Vet.</ls>);
+<div n="to"/> (with adverbs ending in <s>sAt</s>) to reduce anything to, cause to become, make subject (see <s>Atma-sAt</s>, <s>Basma-sAt</s>), <ls>Pāṇ. v, 4, 52 ff.</ls> The above senses of √ <s>kf</s> may be variously modified or almost infinitely extended according to the noun with which this root is connected, as in the following examples: <s>saKyaM-√ kf</s>, to contract friendship with;
+<div n="to"/> <s>pUjAM-√ kf</s>, to honour;
+<div n="to"/> <s>rAjyaM-√ kf</s>, to reign;
+<div n="to"/> <s>snehaM-√ kf</s>, to show affection;
+<div n="vp"/> <s>AjYAM</s> or <s>nideSaM</s> or <s>SAsanaM</s> or <s>kAmaM</s> or <s>yAcanAM</s> or <s>vacaH</s> or <s>vacanaM</s> or <s>vAkyaM-√ kf</s>, to perform any one's command or wish or request &c.;
+<div n="to"/> <s>DarmaM-√ kf</s>, to do one's duty, <ls>Mn. vii, 136</ls>;
+<div n="vp"/> <s>naKAni-√ kf</s>, ‘to clean one's nails’, see <s>kfta-naKa</s>;
+<div n="vp"/> <s>udakaM</s> [<ls>Mn.</ls>; <ls>Yājñ.</ls>; <ls>R.</ls>; <ls>Daś.</ls>] or <s>salilaM</s> [<ls>R. i, 44, 49</ls>] √ <s>kf</s>, to offer a libation of water to the dead;
+<div n="to"/>to perform ablutions;
+<div n="to"/> <s>astrARi-√ kf</s>, to practise the use of weapons, <ls>MBh. iii, 11824</ls>;
+<div n="to"/> <s>darduraM-√ kf</s>, to breathe the flute, <ls>Pāṇ. iv, 4, 34</ls>;
+<div n="to"/> <s>daRqaM-√ kf</s>, to inflict punishment &c., <ls>Vet.</ls>;
+<div n="to"/> <s>kAlaM-√ kf</s>, to bring one's time to an end <ab>i.e.</ab> to die;
+<div n="to"/> <s>ciraM-√ kf</s>, to be long in doing anything, delay;
+<div n="to"/> <s>manasA</s> (for <s>˚si</s> See above) √ <s>kf</s>, to place in one's mind, think of, meditate, <ls>MBh.</ls>;
+<div n="to"/> <s>SirasA-√ kf</s>, to place on the head;
+<div n="to"/> <s>mUrDnA-√ kf</s>, to place on one's head, obey, honour. Very rarely in <s1>Veda</s1> (<ls>AV. xviii, 2, 27</ls>), but commonly in the <s1>Brāhmaṇa</s1>s, <s1>Sūtra</s1>s, and especially in <lang>classical Sanskṛt</lang> the <ab>perf.</ab> forms <s>cakAra</s> and <s>cakre</s> auxiliarily used to form the periphrastical perfect of verbs, especially of causatives, <ab>e.g.</ab> <s>AsAM cakre</s>, ‘he sat down’;
+<div n="vp"/> <s>gamayA/M cakAra</s>, ‘he caused to go’
+[see, <ls>Pāṇ. iii, 1, 40</ls>; in <s1>Veda</s1> some other forms of √ <s>kf</s> are used in a similar way, <ab>viz.</ab> <ab>pr.</ab> <s>karoti</s>, <ls>ŚāṅkhŚr.</ls>; <ab>impf.</ab> <s>akar</s>, <ls>MaitrS.</ls> & <ls>Kāṭh.</ls>; 3. <ab>pl.</ab> <s>akran</s>, <ls>MaitrS.</ls> & <ls>TBr.</ls>; <ab>Prec.</ab> <s>kriyAt</s>, <ls>MaitrS.</ls> (see <ls>Pāṇ. iii, 1, 42</ls>); according to <ls>Pāṇ. iii, 1, 41</ls>, also <s>karotu</s> with √ <s>vid</s>].
+<div n="vp"/> <ab>Caus.</ab> <s>kArayati</s>, <s>˚te</s>, to cause to act or do, cause another to perform, have anything made or done by another (double <ab>acc.</ab>, <ab>instr.</ab> and <ab>acc.</ab> [see <ls>Pāṇ. i, 4, 53</ls>], <ab>e.g.</ab> <s>saBAM kAritavAn</s>, he caused an assembly to be made, <ls>Hit.</ls>; <s>rAja-darSanaM mAM kAraya</s>, cause me to have an audience of the king; <s>vARijyaM kArayed vESyam</s>, he ought to cause the <s1>Vaiśya</s1> to engage in trade, <ls>Mn. viii, 410</ls>; <s>na SakzyAmi kiMcit kArayituM tvayA</s>, I shall not be able to have anything done by thee, <ls>MBh. ii, 6</ls>);
+<div n="to"/>to cause to manufacture or form or cultivate, <ls>Lāṭy.</ls>; <ls>Yājñ. ii, 158</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to cause to place or put, have anything placed, put upon, &c. (<ab>e.g.</ab> <s>taM citrapawaM vAsa-gfhe BittAv akArayat</s>, he had the picture placed on the wall in his house, <ls>Kathās. v, 30</ls>), <ls>Mn. viii, 251</ls>. Sometimes the <ab>Caus.</ab> of √ <s>kf</s> is used for the simple verb or without a causal signification (<ab>e.g.</ab> <s>padaM kArayati</s>, he pronounces a word, <ls>Pāṇ. i, 3, 71</ls>, <ls>Kāś.</ls> <pb n="301,3"/>; <s>miTyA k˚</s>, he pronounces wrongly, <ls>ib.</ls>; <s>kEkeyIm anu rAjAnaM kAraya</s>, treat or deal with <s1>Kaikeyī</s1> as the king does, <ls>R. ii, 58, 16</ls>) :
+<div n="vp"/><ab>Desid.</ab> <s>ci/kIrzati</s> (<ab>aor.</ab> 2. <ab>sg.</ab> <s>acikIrzIs</s>, <ls>ŚBr. iii</ls>), <lang>ep.</lang> also <s>˚te</s>, to wish to make or do, intend to do, design, intend, begin, strive after, <ls>AV. xii, 4, 19</ls>; <ls>ŚBr.</ls>; <ls>KātyŚr.</ls>; <ls>Mn.</ls> &c.;
+<div n="to"/>to wish to sacrifice or worship, <ls>AV. v, 8, 3</ls> :
+<div n="vp"/><ab>Intens.</ab> 3. <ab>pl.</ab> <s>karikrati</s> (<ab>pr. p.</ab> <s>ka/rikrat</s> See <ls>Naigh. ii, 1</ls> and <ls>Pāṇ. vii, 4, 65</ls>),
+<div n="to"/>to do repeatedly, <ls>RV.</ls>; <ls>AV.</ls>; <ls>TS.</ls>;
+<lang>Class.</lang> <s>carkarti</s> or <s>carikarti</s> or <s>carIkarti</s> [<ls>Pāṇ. vii, 4, 92</ls>, <ls>Kāś.</ls>], also <s>carkarIti</s> or <s>carikarIti</s> or <s>carIkarIti</s> or <s>cekrIyate</s> [<ab>ib.</ab>, <ab>Sch.</ab>; <ls>Vop.</ls>];
+<info whitneyroots="kf1,21"/><info verb="genuineroot" cp="2P,2Ā,1P,1Ā,5P,5Ā,8P,8Ā"/>
+<LEND>
+<L>54148.1<pc>300,3<k1>kf<k2>kf<e>1E
+<s>kf</s> ¦ [<ab>cf.</ab> <lang>Hib.</lang> <etym>caraim</etym>, ‘I perform, execute’; <etym>ceard</etym>, ‘an art, trade, business, function’; <etym>sucridh</etym>, ‘easy’; <lang>Old Germ.</lang> <etym>karawan</etym>, ‘to prepare’; <lang>Mod. Germ.</lang> <etym>gar</etym>, ‘prepared (as food)’; <lang>Lat.</lang> <etym>creo</etym>, <etym>ceremonia</etym>; <gk>κραίνω</gk>, <gk>κρόνος</gk>.]
+<LEND>
+<L>54683<pc>304,1<k1>kf<k2>kf<h>2<e>1
+<hom>2.</hom> <s>kf</s> ¦ <ab>cl.</ab> 3. <ab>P.</ab> <ab>p.</ab> <s>cakra/t</s> (<ab>Pot.</ab> 2. <ab>sg.</ab> <s>cakriyAs</s>; <ab>aor.</ab> 1. <ab>sg.</ab> <s>akArzam</s> [<ls>AV. vii, 7, 1</ls>] or <s>akArizam</s> [<ls>RV. iv, 39, 6</ls>]),
+<div n="to"/>to make mention of, praise, speak highly of (<ab>gen.</ab>), <ls>RV.</ls>; <ls>AV.</ls> :
+<div n="vp"/><ab>Intens.</ab> (1. <ab>sg.</ab> <s>carkarmi</s>, 1. <ab>pl.</ab> <s>carkirAma</s>, 3. <ab>pl.</ab> <s>carkiran</s>; <ab>Impv.</ab> 2. <ab>sg.</ab> <s>carkftA/t</s> and <s>carkfDi</s>; <ab>aor.</ab> 3. <ab>sg.</ab> <ab>Ā.</ab> <s>ca/rkfze</s>) <ab>id.</ab>, <ls>RV.</ls>; <ls>AV.</ls> (<ab>cf.</ab> <s>kAru/</s>, <s>kIri/</s>, <s>kIrti/</s>.)<info whitneyroots="kf3,22"/><info verb="genuineroot" cp="3P,3Ā"/>
+<LEND>
+<L>54684<pc>304,1<k1>kf<k2>kf<h>3<e>1
+<hom>3.</hom> <s>kf</s> ¦ to injure, &c. See √ <hom>2.</hom> <s>kF</s>.<info verb="root" cp="0"/>
+<LEND>
+<L>55568.1<pc>308,2<k1>kf<k2>kf<e>1
+{{Lbody=55568}}
+<LEND>
+<L>63409<pc>346,3<k1>gam<k2>gam<h>1<e>1
+<hom>1.</hom> <s>gam</s> ¦ <lang>Ved.</lang> <ab>cl.</ab> 1. <ab>P.</ab> <s>ga/mati</s> (<ls>Naigh.</ls>; <ab>Subj.</ab> <s>gamam</s>, <s>ga/mat</s> [<s>gamAtas</s>, <s>gamATa</s>, <ls>AV.</ls>], <s>gamAma</s>, <s>gaman</s>, <ls>RV.</ls>; <ab>Pot.</ab> <s>game/ma</s>, <ls>RV.</ls>; <ab>inf.</ab> <s>ga/maDyE</s>, <ls>RV. i, 154, 6</ls>);
+<ab>cl.</ab> 2. <ab>P.</ab> <s>ga/nti</s>
+(<ls>Naigh.</ls>;
+<ab>Impv.</ab> 3. <ab>sg.</ab> <s>gantu</s>, [2. <ab>sg.</ab> <s>gaDi</s> See <s>A-</s>, or <s>gahi</s> See <s>aDi-</s>, <s>aBy-A-</s>, <s>A-</s>, <s>upA<srs/>-</s>], 2. <ab>pl.</ab> <s>ga/ntA</s> or <s>gantana</s>, <ls>RV.</ls>;
+<ab>impf.</ab> 2. and 3. <ab>sg.</ab> <s>a/gan</s> [<ls>RV.</ls>; <ls>AV.</ls>], 1. <ab>pl.</ab> <s>a/ganma</s> [<ls>RV.</ls>; <ls>AV.</ls>; <ab>cf.</ab> <ls>Pāṇ. viii, 2, 65</ls>],
+ 3. <ab>pl.</ab> <s>a/gman</s>, <ls>RV.</ls>;
+<ab>Subj.</ab> [or <ab>aor.</ab> <ab>Subj.</ab> <ab>cf.</ab> <ls>Pāṇ. ii, 4, 80</ls>, <ls>Kāś.</ls>] 1. <ab>pl.</ab> <s>ganma</s>, 3. <ab>pl.</ab> <s>gma/n</s>, <ls>RV.</ls>;
+<ab>Pot.</ab> 2. <ab>sg.</ab> <s>gamyAs</s>, <ls>RV. i, 187, 7</ls>;
+<ab>Prec.</ab> 3. <ab>sg.</ab> <s>gamyA/s</s>, <ls>RV.</ls>;
+<ab>pr. p.</ab> <s>gma/t</s>, <ls n="RV.">x, 22, 6</ls>) :
+<ab>cl.</ab> 3. <ab>P.</ab> <s>jaganti</s> (<ls>Naigh. ii, 14</ls>; <ab>Pot.</ab> <s>jagamyAm</s>, <s>˚yAt</s>, <ls>RV.</ls>; <ls>Hir. i, 8, 4</ls>; <ab>impf.</ab> 2. and 3. <ab>sg.</ab> <s>ajagan</s>, 2. <ab>pl.</ab> <s>ajaganta</s> or <s>˚tana</s>, <ls>RV.</ls>) :
+<lang>Ved.</lang> and <lang>Class.</lang> <ab>cl.</ab> 1. <ab>P.</ab> (also <ab>Ā.</ab> <ls>MBh.</ls> &c.), with substitution of <s>gacC</s> [= <gk>βάσκ-ω</gk>] for <s>gam</s>, <s>ga/cCati</s>
+(<ab>cf.</ab> <ls>Pāṇ. vii, 3, 77</ls>; <ab>Subj.</ab> <s>ga<srs/>cCAti</s>, <ls>RV. x, 16, 2</ls>; 2. <ab>sg.</ab> <s>gacCAs</s> [<ls>RV. vi, 35, 3</ls>] or <s>gacCAsi</s> [<ls>AV. v, 5, 6</ls>]; 2. <ab>pl.</ab> <s>gacCAta</s>, <ls>RV. viii, 7, 30</ls>; 3. <ab>pl.</ab> <s>ga/cCAn</s>, <ls>RV. viii, 79, 5</ls>; <ab>impf.</ab> <s>a/gacCat</s>; <ab>Pot.</ab> <s>gacCet</s>; <ab>pr. p.</ab> <s>ga/cCat</s>, <ls>RV.</ls> &c.; <ab>aor.</ab> <s>agamat</s>, <ls>Pāṇ. iii, 1, 55</ls>; <ls n="Pāṇ.">vi, 4, 98</ls>, <ls>Kāś.</ls>;
+for <ab>Ā.</ab> with prepositions, <ab>cf.</ab> <ls>Pāṇ. i, 2, 13</ls>; 2nd <ab>fut.</ab> <s>gamizyati</s>, <ls>AV.</ls> &c.; 1st <ab>fut.</ab> <s>ga/ntA</s> [<ls>Pāṇ. vii, 2, 58</ls>] <ls>RV.</ls> &c.; <ab>perf.</ab> 1. <ab>sg.</ab> <s>jagamA</s> [<ls>RV.</ls>], 3. <ab>sg.</ab> <s>jagAma</s>, 2. <ab>du.</ab> <s>jagmaTur</s>, 3. <ab>pl.</ab> <s>jagmu/r</s>, <ls>RV.</ls> &c.; <ab>p.</ab> <s>jaganva/s</s> [<ls>RV.</ls> &c.] or <s>jagmivas</s>, <ls>Pāṇ. vii, 2, 68</ls> <lex type="part">f.</lex> <s>jagmu/zI</s>, <ls>RV.</ls> &c. <pb n="347,1"/>; <lang>Ved.</lang> <ab>inf.</ab> <s>ga/ntave</s>, <s>ga/ntavE/</s>; <lang>Class.</lang> <ab>inf.</ab> <s>gantum</s>: <lang>Ved.</lang> <ab>ind.p.</ab> <s>gatvAya</s>, <s>gatvI/</s>; <lang>Class.</lang> <ab>ind.p.</ab> <s>gatvA/</s> [<ls>AV.</ls> &c.], with prepositions <s>-gamya</s> or <s>-gatya</s>, <ls>Pāṇ. vi, 4, 38</ls>)
+<div n="to"/>to go, move, go away, set out, come, <ls>RV.</ls> &c.;
+<div n="to"/>to go to or towards, approach (with <ab>acc.</ab> or <ab>loc.</ab> or <ab>dat.</ab> [<ls>MBh.</ls>; <ls>Ragh. ii, 15</ls>; <ls n="Ragh.">xii, 7</ls>; <ab>cf.</ab> <ls>Pāṇ. ii, 3, 12</ls>] or <s>prati</s> [<ls>MBh.</ls>; <ls>R.</ls>]), <ls>RV.</ls> &c.;
+<div n="to"/>to go or pass (as time, <ab>e.g.</ab> <s>kAle gacCati</s>, time going on, in the course of time), <ls>R.</ls>; <ls>Ragh.</ls>; <ls>Megh.</ls>; <ls>Naiṣ.</ls>; <ls>Hit.</ls>;
+<div n="to"/>to fall to the share of (<ab>acc.</ab>), <ls>Mn.</ls> &c.;
+<div n="to"/>to go against with hostile intentions, attack, <ls>L.</ls>;
+<div n="to"/>to decease, die, <ls>Cāṇ.</ls>;
+<div n="to"/>to approach carnally, have sexual intercourse with (<ab>acc.</ab>), <ls>ĀśvGṛ. iii, 6</ls>; <ls>Mn.</ls> &c.;
+<div n="to"/>to go to any state or condition, undergo, partake of, participate in, receive, obtain (<ab>e.g.</ab> <s>mitratAM gacCati</s>, ‘he goes to friendship’ <ab>i.e.</ab> he becomes friendly), <ls>RV.</ls>; <ls>AV.</ls> &c.;
+<div n="vp"/> <s>jAnuByAm avanIM-√ gam</s>, ‘to go to the earth with the knees’, kneel down, <ls>MBh. xiii, 935</ls>; <ls>Pañcat. v, 1, 10/11</ls>;
+<div n="vp"/> <s>DaraRIM mUrDnA-√ gam</s>, ‘to go to the earth with the head’, make a bow, <ls>R. iii, 11, 6</ls>;
+<div n="to"/> <s>ma/nasA-√ gam</s>, to go with the mind, observe, perceive, <ls>RV. iii, 38, 6</ls>; <ls>VS.</ls>; <ls>Nal.</ls>; <ls>R.</ls>;
+<div n="to"/> (without <s>ma/nasA</s>) to observe, understand, guess, <ls>MBh. iii, 2108</ls>;
+<div n="vp"/> (especially <ab>Pass.</ab> <s>gamyate</s>, ‘to be understood or meant’), <ls>Pāṇ.</ls>, <ls>Kāś.</ls> & <ls>L.</ls>, <ab>Sch.</ab>;
+<div n="to"/> <s>dozeRa</s> or <s>dozato-√ gam</s>, to approach with an accusation, ascribe guilt to a person (<ab>acc.</ab>), <ls>MBh. i, 4322</ls> and <ls n="MBh. i,">7455</ls>; <ls>R. iv, 21, 3</ls> :
+<div n="vp"/><ab>Caus.</ab> <s>gamayati</s> (<ls>Pāṇ. ii, 4, 46</ls>; <ab>Impv.</ab> 2. <ab>sg.</ab> <lang>Ved.</lang> <s>gamayA</s> or <s>gAmaya</s> [<ls>RV. v, 5, 10</ls>], 3. <ab>sg.</ab> <s>gamayatAt</s>, <ls>AitBr. ii, 6</ls>; <ab>perf.</ab> <s>gamayA/M cakAra</s>, <ls>AV.</ls> &c.)
+<div n="to"/>to cause to go (<ls>Pāṇ. viii, 1, 60</ls>, <ls>Kāś.</ls>) or come, lead or conduct towards, send to (<ab>dat.</ab> <ls>AV.</ls>), bring to a place (<ab>acc.</ab> [<ls>Pāṇ. i, 4, 52</ls>] or <ab>loc.</ab>), <ls>RV.</ls> &c.;
+<div n="to"/>to cause to go to any condition, cause to become, <ls>TS.</ls>; <ls>ŚBr.</ls> &c.;
+<div n="to"/>to impart, grant, <ls>MBh. xiv, 179</ls>;
+<div n="to"/>to send away, <ls>Pāṇ. i, 4, 52</ls>, <ls>Kāś.</ls>;
+<div n="vp"/> ‘to let go’, not care about, <ls>Bālar. v, 10</ls>;
+<div n="to"/>to excel, <ls>Prasannar. i, 14</ls>;
+<div n="to"/>to spend time, <ls>Śak.</ls>; <ls>Megh.</ls>; <ls>Ragh.</ls> &c.;
+<div n="to"/>to cause to understand, make clear or intelligible, explain, <ls>MBh. iii, 11290</ls>; <ls>VarBṛS.</ls>; <ls>L.</ls>, <ab>Sch.</ab>;
+<div n="to"/>to convey an idea or meaning, denote, <ls>Pāṇ. iii, 2, 10</ls>, <ls>Kāś.</ls>;
+<div n="to"/> (causal of the causal) to cause a person (<ab>acc.</ab>)
+<div n="to"/>to go by means of another, <ls>Pāṇ. i, 4, 52</ls>, <ls>Kāś.</ls> :
+<div n="vp"/><ab>Desid.</ab> <s>ji/gamizati</s> (<ls>Pāṇ.</ls>, or <s>jigAMsate</s>, <ls>Pāṇ. vi, 4, 16</ls>; <ls>Siddh.</ls>; <ab>impf.</ab> <s>ajigAMsat</s>, <ls>ŚBr. x</ls>)
+<div n="to"/>to wish to go, be going, <ls>Lāṭy.</ls>; <ls>MBh. xvi, 63</ls>;
+<div n="to"/>to strive to obtain, <ls>ŚBr. x</ls>; <ls>ChUp.</ls>;
+<div n="to"/>to wish to bring (to light, <s>prakA/Sam</s>), <ls>TS. i</ls> :
+<div n="vp"/><ab>Intens.</ab> <s>ja/Nganti</s> (<ls>Naigh.</ls>), <s>jaNgamIti</s> or <s>jaNgamyate</s> (<ls>Pāṇ. vii, 4, 85</ls>, <ls>Kāś.</ls>),
+<div n="to"/>to visit, <ls>RV. x, 41, 1</ls> (<ab>p.</ab> <s>ga/nigmat</s>), <ls>VS. xxiii, 7</ls> (<ab>impf.</ab> <s>aganIgan</s>);
+<div n="vp"/> <info whitneyroots="gam,34"/><info verb="genuineroot" cp="1P,2P,3P,1Ā"/>
+<LEND>
+<L>63409.1<pc>346,3<k1>gam<k2>gam<e>1E
+<s>gam</s> ¦ [<ab>cf.</ab> <gk>βαίνω</gk>; <lang>Goth.</lang> <etym>qvam</etym>; <lang>Eng.</lang> <etym>come</etym>; <lang>Lat.</lang> <etym>venio</etym> for <etym>gvemio</etym>.]
+<LEND>
+<L>63411<pc>347,1<k1>gata<k2>gata/<e>2
+<s>gata/</s> ¦ <lex>mfn.</lex> gone, gone away, departed, departed from the world, deceased, dead, <ls>RV. i, 119, 4</ls>; <ls>AV.</ls> &c.<info lex="m:f:n"/>
+<LEND>
+<L>63412<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ past (as time), gone by, <ls>Mn. viii, 402</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63413<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ disappeared (often in <ab>comp.</ab>), <ls>Mn. vii, 225</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63414<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ come, come forth from (in <ab>comp.</ab> or <ab>abl.</ab>), <ls>R. iv, 56, 10</ls>; <ls>Kathās. ii, 11</ls><info lex="inh"/>
+<LEND>
+<L>63415<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ come to, approached, arrived at, being in, situated in, contained in (<ab>acc.</ab> or <ab>loc.</ab> or in <ab>comp.</ab>, <ab>e.g.</ab> <s>saBAM g˚</s>, ‘come to an assembly’, <ls>Mn. viii, 95</ls>; <s>kAnyakubje g˚</s>, gone to <s1>Kānyakubja</s1>, <ls>Pañcat. v</ls>; <s>raTa-g˚</s>, sitting or standing in a carriage, <ls>R. iii</ls>; <s>Adya-g˚</s>, <s>turya-g˚</s>, <s>antya-g˚</s>, taking the first, fourth, last place; <s>sarva-g˚</s>, spread everywhere, <ls>Nal. ii, 14</ls>), <ls>RV. i, 105, 4</ls>; <ls>AV. x, 10, 32</ls>; <ls>ŚBr.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63416<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ having walked (a path <ab>acc.</ab>)<info lex="inh"/>
+<LEND>
+<L>63417<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ gone to any state or condition, fallen into (<ab>acc.</ab> or <ab>loc.</ab> or in <ab>comp.</ab>, <ab>e.g.</ab> <s>kzayaM</s> or <s>kzaye gata</s>, gone to destruction; <s>Apad-g˚</s>, fallen into misfortune, <ls>Mn. ix, 283</ls>), <ls>TUp.</ls>; <ls>Mn.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63418<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ relating to, referring to, connected with (<ab>e.g.</ab> <s>putra-gata sneha</s>, love directed towards the son, <ls>R. i</ls>; <s>tvad-gata</s>, belonging to thee)<info lex="inh"/>
+<LEND>
+<L>63419<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ walked (a path), frequented, visited, <ls>RV. vii, 57, 3</ls>; <ls>R.</ls>; <ls>Kum.</ls><info lex="inh"/>
+<LEND>
+<L>63420<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ spread abroad, celebrated, <ls>MBh. iii</ls><info lex="inh"/>
+<LEND>
+<L>63421<pc>347,1<k1>gata<k2>gata/<e>2A
+¦ ‘known, understood’, having the meaning of (<ab>loc.</ab>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>63422<pc>347,1<k1>gata<k2>gata/<e>2B
+<s>gata/</s> ¦ <lex>n.</lex> going, motion, manner of going, <ls>MBh. iv, 297</ls>; <ls>R.</ls>; <ls>Śak. vii, 7</ls>; <ls>Vikr.</ls> &c.<info lex="n"/>
+<LEND>
+<L>63423<pc>347,1<k1>gata<k2>gata/<e>2B
+¦ the being gone or having disappeared, <ls>Cāṇ.</ls><info lex="inh"/>
+<LEND>
+<L>63424<pc>347,1<k1>gata<k2>gata/<e>2B
+¦ the place where any one has gone, <ls>Pāṇ.</ls>, <ls>Kāś.</ls><info lex="inh"/>
+<LEND>
+<L>63425<pc>347,1<k1>gata<k2>gata/<e>2B
+¦ anything past or done, event, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>63426<pc>347,1<k1>gata<k2>gata/<e>2B
+¦ diffusion, extension, celebration, <ls>ChUp. vii, 1, 5</ls><info lex="inh"/>
+<LEND>
+<L>63427<pc>347,1<k1>gata<k2>gata/<e>2B
+¦ manner, <ls>Pāṇ. i, 3, 21</ls>, <ab>Vārtt.</ab> 5.<info lex="inh"/>
+<LEND>
+<L>63526<pc>347,3<k1>gati<k2>ga/ti<e>2
+<s>ga/ti</s> ¦ <lex>f.</lex> going, moving, gait, deportment, motion in general, <ls>RV. v, 64, 3</ls>; <ls>VS.</ls>; <ls>TS.</ls> &c.<info lex="f"/>
+<LEND>
+<L>63527<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ manner or power of going<info lex="inh"/>
+<LEND>
+<L>63528<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ going away, <ls>Yājñ. iii, 170</ls><info lex="inh"/>
+<LEND>
+<L>63529<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ procession, march, passage, procedure, progress, movement (<ab>e.g.</ab> <s>astra-g˚</s>, the going or flying of missile weapons, <ls>R. v</ls>; <s>parAM gatiM-√ gam</s>, ‘to go the last way’, to die; <s>dEva-g˚</s>, the course of fate, <ls>R. vi</ls>; <ls>Megh. 93</ls>; <s>kAvyasya g˚</s>, the progress or course of a poem, <ls>R. i, 3, 2</ls>)<info lex="inh"/>
+<LEND>
+<L>63530<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ arriving at, obtaining (with <ab>gen.</ab> <ab>loc.</ab>, or <ab>ifc.</ab>), <ls>ŚBr. ix</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63531<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ acting accordingly, obeisance towards (<ab>loc.</ab>), <ls>Āp. i, 13 f.</ls><info lex="inh"/>
+<LEND>
+<L>63532<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ path, way, course (<ab>e.g.</ab> <s>anyatarAM gatiM-√ gam</s>, ‘to go either way’, to recover or die, <ls>ĀśvŚr.</ls>), <ls>R.</ls>; <ls>Bhag.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63533<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ a certain division of the moon's path and the position of the planet in it (the diurnal motion of a planet in its orbit?), <ls>VarBṛS.</ls><info lex="inh"/>
+<LEND>
+<L>63534<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ issue, <ls>Bhag. iv, 29</ls><info lex="inh"/>
+<LEND>
+<L>63535<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ running wound or sore, <ls>Suśr.</ls><info lex="inh"/>
+<LEND>
+<L>63536<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ place of issue, origin, reason, <ls>ChUp. i, 8, 4 f.</ls>; <ls>Mn. i, 110</ls>; <ls>R.</ls>; <ls>Mudr.</ls><info lex="inh"/>
+<LEND>
+<L>63537<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ possibility, expedient, means, <ls>Yājñ. i, 345</ls>; <ls>R. i</ls>; <ls>Mālav.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63538<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ a means of success<info lex="inh"/>
+<LEND>
+<L>63539<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ way or art, method of acting, stratagem, <ls>R. iii</ls>, <ls n="R.">vi</ls><info lex="inh"/>
+<LEND>
+<L>63540<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ refuge, resource, <ls>Mn. viii, 84</ls>; <ls>R.</ls>; <ls>Kathās.</ls>; <ls>Vet. iv, 20</ls><info lex="inh"/>
+<LEND>
+<L>63541<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ <ab>cf.</ab> <ls>RTL. p. 260</ls><info lex="inh"/>
+<LEND>
+<L>63542<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ the position (of a child at birth), <ls>Suśr.</ls><info lex="inh"/>
+<LEND>
+<L>63543<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ state, condition, situation, proportion, mode of existence, <ls>KaṭhUp. iii, 11</ls>; <ls>Bhag.</ls>; <ls>Pañcat.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63544<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ a happy issue<info lex="inh"/>
+<LEND>
+<L>63545<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ happiness, <ls>MBh. iii, 17398</ls><info lex="inh"/>
+<LEND>
+<L>63546<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ the course of the soul through numerous forms of life, metempsychosis, condition of a person undergoing this migration, <ls>Mn.</ls>; <ls>Yājñ.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>63547<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ manner, <ls>ĀśvGṛ. i</ls>, <ab>Sch.</ab><info lex="inh"/>
+<LEND>
+<L>63548<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ the being understood or meant, <ls>Pat.</ls><info lex="inh"/>
+<LEND>
+<L>63549<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ (in <ab>gram.</ab>) a term for prepositions and some other adverbial prefixes (such as <s>alam</s> &c.) when immediately connected with the tenses of a verb or with verbal derivatives (<ab>cf.</ab> <s>karmapravacanIya</s>), <ls>Pāṇ. i, 4, 60 ff.</ls>; <ls n="Pāṇ.">vi, 2, 49 ff.</ls> and <ls n="Pāṇ. vi, 2">139</ls>; <ls n="Pāṇ.">viii, 1, 70 f.</ls><info lex="inh"/>
+<LEND>
+<L>63550<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ a kind of rhetorical figure, <ls>Sarasv. ii, 2</ls><info lex="inh"/>
+<LEND>
+<L>63551<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ a particular high number, <ls>Buddh.</ls><info lex="inh"/>
+<LEND>
+<L>63552<pc>347,3<k1>gati<k2>ga/ti<e>2A
+¦ ‘Motion’ (personified as a daughter of <s1>Kardama</s1> and wife of <s1>Pulaha</s1>), <ls>BhP. iv, 1</ls>;<info lex="inh"/>
+<LEND>
+<L>63553<pc>347,3<k1>gati<k2>ga/ti<e>2B
+<s>ga/ti</s> ¦ <lex>m.</lex> <ab>N.</ab> of a son of <s1>Anala</s1>, <ls>Hariv. i, 3, 43.</ls><info lex="m"/>
+<LEND>
+<L>63672<pc>348,1<k1>gam<k2>gam<h>2<e>1
+<hom>2.</hom> <s>gam</s> ¦ <ab>gen.</ab> <ab>abl.</ab> <s>gma/s</s> See <hom>2.</hom> <s>kza/m</s>.
+<LEND>
+<L>81989<pc>433,3<k1>taTA<k2>ta/-TA<e>2
+<s>ta/-TA</s> ¦ <lex>ind.</lex> (<s>ta/-TA</s>, correlative of <s>ya/-TA</s>, <ls>Pāṇ. v, 3, 26</ls>; <ab>g.</ab> <s>cA<srs/>di</s>, <ls>Kāś.</ls> & <ls>Gaṇar.</ls>) in that manner, so, thus (the correlative standing in the preceding or in the subsequent clause, <ab>e.g.</ab> <s>yaTA priyaM</s>, <s>taTA<srs/>stu</s>, ‘as is agreeable, so let it be’; <s>taTA prayatnam AtizWed yaTA<srs/>tmAnaM na pIqayet</s>, ‘he should so make effort as that he may not injure himself’, <ls>Mn. vii, 68</ls>; <s>taTA taTA-yaTA</s>, so much that, <ls>VP. iv</ls>; also correlative of <s>iva</s>, <ls>Mn. iii, 181</ls>; <ls>R. i, 4, 12</ls>; of <s>yena</s>, <ls>Kathās. iii, 18</ls>; of <s>yAdfSa</s>, <ls>Mn. i, 42</ls>; used in forms of adjuration, <ab>e.g.</ab> <s>yaTA<srs/>ham anyaM na cintaye taTA<srs/>yam patatAM kzudraH parA<srs/>suH</s>, ‘as surely as I do not think on any other man, so surely let this wretch fall dead’, <ls>Nal. xi, 36</ls>), <ls>RV.</ls> &c.<info lex="ind"/>
+<LEND>
+<L>81989.1<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ yes, so be it, so it shall be (particle of assent, agreement, or promise; generally followed by <s>iti</s>), <ls>AV. iii, 4, 5</ls>; <ls>ŚBr.</ls>; <ls>AitBr.</ls> &c. (<s>taTe<srs/>ty uktvA</s>, having said ‘so be it’ or ‘yes’, <ls>Nal.</ls> &c.)<info lex="inh"/>
+<LEND>
+<L>81989.2<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ so also, in like manner (<ab>e.g.</ab> <s>suKaM seved duHKaM taTA</s>, ‘let him make use of prosperity and also adversity’), <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>81989.3<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ = <s>taTA hi</s>, <ls>Nal. xix, 25</ls><info lex="inh"/>
+<LEND>
+<L>81990<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>ta/˚TA ca</s> and likewise, accordingly (introducing quotations), <ls>Mn. ix, 19</ls> and <ls n="Mn. ix,">45</ls>; <ls>Dhūrtas.</ls>; <ls>Hit.</ls><info lex="inh"/>
+<LEND>
+<L>81991<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>ta/˚TA<srs/>pi</s> even thus, even so, nevertheless, yet, still, notwithstanding (correlative of <s>yady api</s> [<ls>R. iii, 3, 3</ls>; <ls>Dhūrtas.</ls> &c.], <s>api</s> [<ls>Amar.</ls>], <s>api yadi</s> [<ls>Prab.</ls>], <s>kAmam</s> [<ls>Śak.</ls>], <s>varam</s>), <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>81991.1<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>taTA<srs/>pi tu</s> <ab>id.</ab>, <ls>Śak.</ls><info lex="inh"/>
+<LEND>
+<L>81992<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>ta/˚TA hi</s> (<ab>g.</ab> <s>svar-Adi</s>) for so, for thus (it has been said), for instance, <ls>Ragh.</ls>; <ls>Śak.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>81993<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>ta/˚TEva</s> exactly so, in like manner, <ls>Mn.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>81993.1<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>ta/˚TEva</s> (with <s>ca</s> or <s>api</s> following) likewise, <ls>Mn.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>81994<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>aTo taTA</s> <ab>id.</ab>, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>81995<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>yaTA taTA</s> in whatever way, in any way, by all means, <ls n="Mn.">iv, 17</ls>; <ls>MBh. i, 45, 17</ls>; <ls n="MBh.">vii, 6332</ls>; <ls>Nal.</ls>; <ls>Naiṣ. ix, 29</ls><info lex="inh"/>
+<LEND>
+<L>81996<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>yaTA yaTA — taTA taTA</s> in whatever manner or degree-in that manner or degree the more-the more, <ls>Mn.</ls>; <ls>MBh.</ls> (<ls>Nal. viii, 14</ls>), <ls>VarBṛS. xi</ls>; <ls>Vet.</ls><info lex="inh"/>
+<LEND>
+<L>81996.1<pc>433,3<k1>taTA<k2>ta/-TA<e>2A
+¦ <s>yaTA yaTA — taTA taTA</s> <ab>cf.</ab> <s>yaTA-taTam</s>, <s>a-</s> and <s>vi-taTa</s>.<info lex="inh"/>
+<LEND>
+<L>82002<pc>433,3<k1>taTAgata<k2>taTA—gata<e>3
+<s>taTA—gata</s> ¦ <lex>mfn.</lex> being in such a state or condition, of such a quality or nature, <ls>RPrāt. iii, 5</ls>; <ls>MBh.</ls>; <ls>Mālav. v, 9/10</ls><info lex="m:f:n"/>
+<LEND>
+<L>82003<pc>433,3<k1>taTAgata<k2>taTA—gata<e>3A
+¦ ‘he who comes and goes in the same way [as the <s1>Buddha</s1>s who preceded him]’, <s1>Gautama</s1> <s1>Buddha</s1>, <ls>Buddh.</ls>; <ls>Sarvad.</ls><info lex="inh"/>
+<LEND>
+<L>82004<pc>433,3<k1>taTAgata<k2>taTA—gata<e>3A
+¦ a <ns>Buddhist</ns>, <ls>SŚaṃkar. i, 70</ls>; <ls n="SŚaṃkar.">x</ls><info lex="inh"/>
+<LEND>
+<L>82046<pc>434,1<k1>tad<k2>ta/d<e>2
+<s>ta/d</s> ¦ (<ab>nom.</ab> and <ab>acc.</ab> <ab>sg.</ab> <lex type="hwinfo">n.</lex> of and base in <ab>comp.</ab> for <hom>2.</hom> <s>ta/</s> from which latter all the cases of this <ab>pron.</ab> are formed except <ab>nom.</ab> <ab>sg.</ab> <lex type="hwinfo">m.</lex> <s>sa/s</s> or <s>sa/</s> & <lex type="hwinfo">f.</lex> <s>sA/</s>;
+<ab>instr.</ab> <ab>pl.</ab> <s>tE/s</s>, <ls>AV.</ls> &c.;
+<lang>Ved.</lang> <s>te/Bis</s>, <ls>RV.</ls>;
+<ls>AV.</ls> &c.) <lex type="hwinfo">m.</lex> he <lex type="hwinfo">f.</lex> she <lex type="hwinfo">n.</lex> it, that, this (often correlative of <s>ya/</s> generally standing in the preceding clause, <ab>e.g.</ab> <s>yasya budDiH sa balavAn</s>, ‘of whom there is intellect he is strong’;
+sometimes, for the sake of emphasis, connected with the 1st and 2nd personal pronouns, with other demonstratives and with relatives, <ab>e.g.</ab> <s>so 'ham</s>, ‘I that very person, I myself’ [<s>tasya</s> = <s>mama</s>, <ls>Nal. xv, 10</ls>];
+<s>tAv imO</s>, ‘those very two’;
+<s>tad etad AKyAnam</s>, ‘that very tale’, <ls>AitBr. vii, 18</ls>;
+<s>yat tat kAraRam</s>, ‘that very reason which’, <ls>Mn. i, 11</ls>;
+<s>yA sA SrI</s>, ‘that very fortune which’, <ls>MBh. vii, 427</ls>), <ls>RV.</ls> &c.<info lexcat="LEXID=pron,STEM=tad"/>
+<LEND>
+<L>82046.05<pc>434,1<k1>tad<k2>ta/d<e>2B
+<s>ta/d</s> ¦ (<s>tad</s>) <lex>n.</lex> this world (<ab>cf.</ab> <s>idam</s>), <ls>R. vi, 102, 25</ls><info lex="n"/>
+<LEND>
+<L>82046.10<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ = <s1>Brahma</s1> See <s>tat-tva</s><info lex="inh"/>
+<LEND>
+<L>82046.15<pc>434,1<k1>tad<k2>ta/d<e>2B
+<s>ta/d</s> ¦ (<s>ta/d</s>) <lex>ind.</lex> there, in that place, thither, to that spot (correlative of <s>ya/tra</s> or <s>ya/tas</s>), <ls>AV.</ls>; <ls>AitBr. ii, 11</ls>; <ls>ŚBr. i</ls>, <ls n="ŚBr.">x</ls>, <ls n="ŚBr.">xiv</ls>; <ls>ChUp.</ls><info lex="ind"/>
+<LEND>
+<L>82046.20<pc>434,1<k1>tad<k2>ta/d<e>2B
+<s>ta/d</s> ¦ <lex>ind.</lex> then, at that time, in that case (correlative of <s>yadA/</s>, <s>ya/d</s>, <ls>AV.</ls>; of <s>ya/tra</s>, <ls>ŚBr. xiv</ls>; of <s>yadi</s>, <ls>Nal.</ls>; <ls>Bhag.</ls> &c.; of <s>ce<srs/>d</s>, <ls>Śak.</ls> &c.), <ls>RV. iv, 28, 1</ls>; <ls>AV.</ls> &c.<info lex="ind"/>
+<LEND>
+<L>82046.25<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ thus, in this manner, with regard to that, <ls n="AV.">ix</ls>, <ls n="AV.">xiii</ls>; <ls>ŚBr.</ls>; <ls>AitBr.</ls><info lex="inh"/>
+<LEND>
+<L>82046.30<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ (<s>tad etO SlokO BavataH</s>, ‘with reference to that there are these two verses’), <ls>PraśnUp.</ls><info lex="inh"/>
+<LEND>
+<L>82046.35<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ on that account, for that reason, therefore, consequently (sometimes correlative of <s>yatas</s>, <s>yad</s>, <s>yena</s>, ‘because’, <ls>Daś.</ls>; <ls>Pañcat.</ls>; <ls>Kathās.</ls> &c.), <ls>Mn. ix, 41</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>82046.40<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ now (clause-connecting particle), <ls>AV. xv</ls>; <ls>ŚBr.</ls>; <ls>AitBr.</ls><info lex="inh"/>
+<LEND>
+<L>82046.45<pc>434,1<k1>tad<k2>ta/d<e>2B
+¦ so also, equally, and <ls>AV. xi</ls>, <ls n="AV.">xv</ls><info lex="inh"/>
+<LEND>
+<L>82047<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>tad tad</s> this and that, various, different (<ab>e.g.</ab> <s>taM taM deSaM jagAma</s>, ‘he went to this and that place’; <s>tAsu tAsu yonizu</s>, ‘in different or various birth-places’, <ls>Mn. xii, 74</ls>)
+<LEND>
+<L>82047.1<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>tad tad</s> respective, <ls>BṛNārP. xiii, 88</ls>
+<LEND>
+<L>82047.2<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>tenEva tenEva paTA</s>, on quite the same path, <ls>R. iii, 50, 28</ls>
+<LEND>
+<L>82048<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>yad tad</s> whosoever, whichsoever, any, every (also with <s>vA</s>, <ls>Mn. xii, 68</ls> [<s>yad vA tad vA</s>, ‘this or that, any’] <ls>Hariv. 5940</ls>; <ls>Dhūrtas.</ls>; <ls>Śak.</ls>, <ab>Sch.</ab>; often both pronouns repeated or the interrogative <ab>pron.</ab> with <s>cid</s> added after the relative, <ab>e.g.</ab> <s>yad-yat para-vaSaM karma tat-tad varjayet</s>, ‘whatever action depends on another, that he should avoid’, <ls>Mn. iv, 159</ls>; <s>yat kiM-cid-tad</s>, ‘whatever-that’, <ls>Mn.</ls>)
+<LEND>
+<L>82049<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>tan na</s>. See <ab>s.v.</ab> <s>ce<srs/>d</s>
+<LEND>
+<L>82051<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ <s>tad</s> <lex type="hwinfo">ind.</lex> <s>api</s> ‘even then’, nevertheless, notwithstanding, <ls>Śak.</ls> (<ab>v.l.</ab>), <ls>Bhartṛ.</ls>; <ls>Prab.</ls>; <ls>Siṃhās.</ls>
+<LEND>
+<L>82052<pc>434,1<k1>tad<k2>tad<e>2B
+<s>tad</s> ¦ (<lex type="hwinfo">ind.</lex>) <s>yaTA</s>, ‘in such a manner as follows’, namely, <ab>viz.</ab> <ls>Buddh.</ls> (<ab>cf.</ab> <lang>Pāli</lang> <i>seyyathā</i>; <s>sa/ ya/TA-</s>, <ls>ŚBr.</ls>); <ls>Jain.</ls> (in <lang>Prākṛt</lang> <i>taṃ jahā</i>; <ab>cf.</ab> <i>sejjahā</i>), <ls>Pat.</ls>; <ls>Śak.</ls>
+<LEND>
+<L>82052.55<pc>434,1<k1>tad<k2>tad<e>2E
+<s>tad</s> ¦ [<ab>cf.</ab> <gk>ὁ</gk>, <gk>ἡ</gk>, <gk>τό</gk>; <lang>Goth.</lang> <etym>sa</etym>, <etym>sō</etym>, <etym>that-a</etym>; <lang>Lat.</lang> <etym>(is-)te</etym>, <etym>(is-)ta</etym>, <etym>(is-)tud</etym>, <etym>tam</etym>, <etym>tum</etym>, <etym>tunc</etym>.]
+<LEND>
+<L>87449<pc>457,1<k1>traya<k2>traya/<e>1
+<s>traya/</s> ¦ <lex>mf(<s>I/</s>)n.</lex> (<ab>fr.</ab> <s>tri/</s>, <ls>Pāṇ. v, 2, 43</ls>) triple, threefold, consisting of 3, of 3 kinds, <ls>RV. x, 45, 2</ls>; <ls>AV. iv, 11, 2</ls>; <ls>VS.</ls> &c. (<s>˚yI/ vidyA/</s>), ‘the triple sacred science’, reciting hymns, performing sacrifices, and chanting [<ab>RV.</ab>, <ab>YV.</ab>, and <ab>SV.</ab>], <ls>ŚBr.</ls>; <ls>AitBr.</ls> &c.<info lex="m:f#I:n"/>
+<LEND>
+<L>87450<pc>457,2<k1>traya<k2>traya/<e>1B
+<s>traya/</s> ¦ <lex>n.</lex> a triad (chiefly <ab>ifc.</ab>), <ls>ChUp.</ls>; <ls>KaṭhUp.</ls>; <ls>Mn.</ls> &c.<info lex="n"/>
+<LEND>
+<L>99748<pc>510,1<k1>Dara<k2>Dara<e>1
+<s>Dara</s> ¦ <lex>mf(<s>A</s>)n.</lex> (√ <s>Df</s>) bearing, supporting (<ab>scil.</ab> the world, said of <s1>Kṛṣṇa</s1> and <s1>Śiva</s1>), <ls>MBh.</ls><info lex="m:f#A:n"/>
+<LEND>
+<L>99749<pc>510,1<k1>Dara<k2>Dara<e>1A
+¦ <ab>ifc.</ab> holding, bearing, carrying, wearing, possessing, having, keeping (also in memory), sustaining, preserving, observing (<ab>cf.</ab> <s>aMSu-</s>, <s>akza-</s>, <s>kulaM-</s> &c.), <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>99750<pc>510,1<k1>Dara<k2>Dara<e>1B
+<s>Dara</s> ¦ <lex>m.</lex> a mountain, <ls>Kir. xv, 12</ls> (<ab>cf.</ab> <s>kziti-</s>, <s>BU-</s> &c.)<info lex="m"/>
+<LEND>
+<L>99751<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ a flock of cotton, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>99752<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ a frivolous or dissolute man (= <s>viwa</s>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>99753<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ a sword, <ls>Gal.</ls><info lex="inh"/>
+<LEND>
+<L>99754<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ <ab>N.</ab> of a <s1>Vasu</s1>, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>99755<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ of a follower of the <s1>Pāṇḍava</s1>s, <ls>ib.</ls> of the king of the tortoises, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>99756<pc>510,1<k1>Dara<k2>Dara<e>1B
+¦ of the father of <s1>Padma-prabha</s1> (6th <s1>Arhat</s1> of <ab>pres.</ab> <s1>Ava-sarpiṇī</s1>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>99764<pc>510,1<k1>Dara<k2>Dara<e>1B
+<s>Dara</s> ¦ <lex>n.</lex> poison, <ls>L.</ls> (<ab>v.l.</ab> <s>dara</s>)<info lex="n"/>
+<LEND>
+<L>101815<pc>519,1<k1>Df<k2>Df<e>1
+<s>Df</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> <ab>Ā.</ab> <s>Darati</s>, <s>˚te</s> (<ls>Dhātup. xxii, 3</ls>; <ab>Ā.</ab> <ab>Pot.</ab> <s>Dareran</s>, <ls>ĀpŚr.</ls>), but more commonly in the same sense the <ab>Caus.</ab> form <s>DArayati</s>, <s>˚te</s> (<ab>perf.</ab> <ab>P.</ab> <s>dADA/ra</s> or <s>daDA/ra</s>, <s>˚Da/rTa</s> [<ab>Impv.</ab> <s>daDartu</s>, <ls>AV.Paipp.</ls>]; <ab>Ā.</ab> <s>daDre/</s>, 3. <ab>pl.</ab> <s>˚Drire/</s>, <ls>RV.</ls> &c. &c.; <ab>aor.</ab> <s>aDAram</s>, <ls>R.</ls>; <s>aDfta</s>, <s>DfTAs</s>, <ls>AV.</ls>; <s>a/dIDarat</s>, <ls>RV.</ls> &c. &c. [<s>dIDar</s>, <s>diDftam</s>, <s>˚ta</s>, <ls>RV.</ls>; 3. <ab>pl.</ab> <s>˚rata</s>, <ls>ŚBr.</ls>]; <s>aDArzIt</s> <ab>Gr.</ab>; <ab>fut.</ab> <s>Darizyati</s>, <ls>MBh.</ls>; <s>˚zye/</s>, <ls>AV.</ls>; <s>DartA</s>, <ls>BhP.</ls>; <ab>inf.</ab> <s>Dartum</s>, <ls>Kāv.</ls>, <s>˚tavE</s>, <ls>Br.</ls> [<s>Darta/ri</s> See under <s>˚tf</s>]; <ab>ind.p.</ab> <s>DftvA</s>, <s>-Dftya</s>, <ls>Br.</ls>)
+<div n="to"/>to hold, bear (also bring forth), carry, maintain, preserve, keep, possess, have, use, employ, practise, undergo, <ls>RV.</ls> &c. &c.;
+<div n="vp"/> (with or <ab>scil.</ab> <s>AtmAnam</s>, <s>jIvitam</s>, <s>prARAn</s>, <s>deham</s>, <s>SarIram</s> &c.) to preserve soul or body, continue living, survive, <ls>MBh.</ls>; <ls>Kāv.</ls> &c. (<ab>esp.</ab> <ab>fut.</ab> <s>Darizyati</s>; <ab>cf.</ab> <ab>Pass.</ab> below);
+<div n="to"/>to hold back, keep down, stop, restrain, suppress, resist, <ls>Br.</ls>; <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+<div n="to"/>to place or fix in, bestow or confer on (<ab>loc.</ab>), <ls>RV.</ls>; <ls>AV.</ls>; <ls>Br.</ls> &c.;
+<div n="to"/>to destine for (<ab>dat.</ab>; <ab>Ā.</ab> also to be destined for or belong to), <ls>RV.</ls>;
+<div n="to"/>to present to (<ab>gen.</ab>), <ls>Kāraṇḍ.</ls>;
+<div n="to"/>to direct or turn (attention, mind, &c.) towards, fix or resolve upon (<ab>loc.</ab> or <ab>dat.</ab>), <ls>Up.</ls>; <ls>Yājñ.</ls>; <ls>MBh.</ls>;
+<div n="vp"/> <ab>Ā.</ab> to be ready or prepared for, <ls>ŚBr.</ls>;
+<div n="to"/> <ab>P.</ab> <ab>Ā.</ab> to owe anything (<ab>acc.</ab>)
+<div n="to"/>to (<ab>dat.</ab> or <ab>gen.</ab>), <ls>MBh.</ls> (<ab>cf.</ab> <ls>Pāṇ. i, 4, 35</ls>);
+<div n="to"/>to prolong (in pronunciation), <ls>AitBr.</ls>; <ls>RPrāt.</ls>;
+<div n="to"/>to quote, cite, <ls>L.</ls>;
+<div n="to"/> (with <s>garBam</s>) to conceive, be pregnant (older <s>˚Bam-√ Bf</s>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+<div n="to"/> (with <s>daRqam</s>) to inflict punishment on (<ab>loc.</ab>), <ls>MBh.</ls>; <ls>R.</ls>; <ls>BhP.</ls> (also <s>damam</s>);
+<div n="to"/> (with <s>keSAn</s>, or <s>SmaSru</s>) to let the hair or beard grow, <ls>MBh.</ls>;
+<div n="to"/> (with <s>raSmIn</s> [<ls>ib.</ls>] or <s>praharAn</s> [<ls>Śak.</ls>]) to draw the reins tight;
+<div n="to"/> (with <s>Daramam</s>) to fulfil a duty, <ls>R.</ls>;
+<div n="to"/> (with <s>vrata/m</s>) to observe or keep a vow, <ls>RV.</ls> &c. &c.;
+<div n="to"/> (with <s>DAraRAm</s>) to practise self-control, <ls>Yājñ.</ls>;
+<div n="to"/> (wit. <s>ipas</s>) to perform penance, <ls>BhP.</ls>;
+<div n="to"/> (with <s>mUrDnA</s> or <s>˚Dni</s>, <s>SirasA</s> or <s>˚si</s>) to bear on the head, honour highly, <ls>Kāv.</ls>;
+<div n="to"/> (with or <ab>scil.</ab> <s>tulayA</s>) to hold in a balance, weigh, measure, <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+<div n="to"/> (with or <ab>scil.</ab> <s>manasA</s>) to bear in mind, recollect, remember, <ls>ib.</ls>;
+<div n="to"/> (with <s>samaye</s>) to hold to an agreement, cause to make a compact, <ls>Pañc. i, 125/126</ls> (<ab>B.</ab> <s>dfzwvA</s> for <s>DftvA</s>) :
+<div n="vp"/><ab>Pass.</ab> <s>Driya/te</s> (<lang>ep.</lang> also <s>˚yati</s>; <ab>pf.</ab> <s>daDre/</s> &c. = <ab>Ā.</ab>; <ab>aor.</ab> <s>aDAri</s>)
+<div n="to"/>to be borne &c.;
+<div n="vp"/> to be firm, keep steady, <ls>RV.</ls> &c. &c.;
+<div n="vp"/> continue living, exist, remain, <ls>Br.</ls>; <ls>MBh.</ls>; <ls>Kāv.</ls> &c. (also <s>DAryate</s>, <ls>R.</ls>);
+<div n="to"/>to begin, resolve upon, undertake (<ab>dat.</ab>; <ab>acc.</ab> or <ab>inf.</ab>), <ls>AV.</ls>; <ls>ŚBr.</ls>; <ls>ChUp.</ls> :
+<div n="vp"/><ab>Caus.</ab> <s>DAra/yati</s>, <s>˚te</s> See above:
+<div n="vp"/><ab>Desid.</ab> <s>diDIrzati</s> (see <s>˚zA</s>), <s>diDarizate</s>, <ls>Pāṇ. vii, 2, 75</ls>;
+<div n="to"/> <s>diDArayizati</s>, to wish to keep up or preserve (<s>AtmAnam</s>), <ls>Gobh. iii, 5, 30</ls> :
+<div n="vp"/><ab>Intens.</ab> <s>da/rDarti</s> (<ls>RV.</ls>) and <s>dADarti</s> (3. <ab>pl.</ab> <s>˚Drati</s>, <ls>TS.</ls>; <ab>cf.</ab> <ls>Pāṇ. vii, 4, 65</ls>)
+<div n="to"/>to hold fast, bear firmly, fasten. <info westergaard="DfY,22.3,01.0629"/><info whitneyroots="Df,84"/><info verb="genuineroot" cp="1P,1Ā"/>
+<LEND>
+<L>101815.1<pc>519,2<k1>Df<k2>Df<e>1E
+<s>Df</s> ¦ [<ab>cf.</ab> <lang>Zd.</lang> <etym>dar</etym> <pb n="519,2"/>; <lang>Gk.</lang> <gk>θρόνος</gk>, <gk>θρᾶ-νος</gk>, <gk>θρή-σασθαι</gk>; <lang>Lat.</lang> <etym>frē-tus</etym>, <etym>frē-num</etym>.]
+<LEND>
+<L>103845<pc>528,1<k1>namas<k2>na/mas<e>2
+<s>na/mas</s> ¦ <lex>n.</lex> bow, obeisance, reverential salutation, adoration (by gesture or word; often with <ab>dat.</ab>, <ab>e.g.</ab> <s>rAmAya namaH</s>, salutation or glory to <s1>Rāma</s1>, often <lex type="hwalt">ind.</lex> [<ab>g.</ab> <s>svar-Adi</s>]; <s>namas-√ kf</s>, to utter a salutation, do homage; <ab>ind.p.</ab> <s>˚mas-kf/tya</s> [<ls>AV.</ls>; <ls>TS.</ls> &c.] or <s>˚mas-kftvA</s> [<ls>MBh.</ls>; <ls>BhP.</ls>]; <s>na/mas-kfta</s>, worshipped, adored), <ls>RV.</ls> &c. &c.<info lex="n:ind"/>
+<LEND>
+<L>103846<pc>528,1<k1>namas<k2>na/mas<e>2A
+¦ food, <ls>Naigh. ii, 7</ls><info lex="inh"/>
+<LEND>
+<L>103847<pc>528,1<k1>namas<k2>na/mas<e>2A
+¦ a thunderbolt, <ls n="Naigh.">ii, 20</ls><info lex="inh"/>
+<LEND>
+<L>103848<pc>528,1<k1>namas<k2>na/mas<e>2A
+¦ gift, donation, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>103849<pc>528,1<k1>namas<k2>na/mas<e>2B
+<s>na/mas</s> ¦ <lex>m.</lex> (?) an inarticulate cry, <ls>L.</ls><info lex="m"/>
+<LEND>
+<L>115507<pc>584,2<k1>padma<k2>padma<e>1
+<s>padma</s> ¦ <lex>m.</lex> <lex>n.</lex> (<hom>2.</hom> or <hom>3.</hom> <s>pad</s>?) a lotus (<ab>esp.</ab> the flower of the lotus-plant <bot>Nelumbium Speciosum</bot> which closes towards evening; often confounded with the water-lily or <bot>Nymphaea Alba</bot>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c. (<ab>ifc.</ab> <lex type="hwifc">f(<s>A</s>). </lex>)<info lex="m:f#A:n"/>
+<LEND>
+<L>115508<pc>584,2<k1>padma<k2>padma<e>1A
+¦ the form or figure of a lotus, <ls>R.</ls>; <ls>MārkP.</ls> (a <ab>N.</ab> given by the <s1>Tāntrika</s1>s to the 6 divisions of the upper part of the body called <s1>Cakra</s1>s <ab>q.v.</ab>)<info lex="inh"/>
+<LEND>
+<L>115509<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> mark or mole on the human body, <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>115510<pc>584,2<k1>padma<k2>padma<e>1A
+¦ red or coloured marks on the face or trunk of an elephant, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115511<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> part of a column or pillar, <ls>Var.</ls><info lex="inh"/>
+<LEND>
+<L>115512<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a kind of temple, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>115513<pc>584,2<k1>padma<k2>padma<e>1A
+¦ an army arrayed in the form of a lotus, <ls>Mn.</ls>; <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>115514<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> posture of the body in religious meditation, <ls>Vedānt.</ls> (<ab>cf.</ab> <s>padmA<srs/>sana</s>)<info lex="inh"/>
+<LEND>
+<L>115515<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a kind of coitus, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115516<pc>584,2<k1>padma<k2>padma<e>1A
+¦ one of the 9 treasures of <s1>Kubera</s1> (also personified), <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>115517<pc>584,2<k1>padma<k2>padma<e>1A
+¦ one of the 8 treasures connected with the magical art called <s1>Padminī</s1>, <ls>MBh.</ls>; <ls>Hariv.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>115518<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> high number (1000 millions or billions), <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>115519<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> constellation, <ls>Var.</ls><info lex="inh"/>
+<LEND>
+<L>115520<pc>584,2<k1>padma<k2>padma<e>1A
+¦ <ab>N.</ab> of a <ab>partic.</ab> cold hell, <ls>Buddh.</ls><info lex="inh"/>
+<LEND>
+<L>115521<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a <ab>partic.</ab> fragrant substance, <ls>MBh.</ls> (<ab>v.l.</ab> <s>˚maka</s>)<info lex="inh"/>
+<LEND>
+<L>115522<pc>584,2<k1>padma<k2>padma<e>1A
+¦ the root of <bot>Nelumbium Speciosum</bot>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115523<pc>584,2<k1>padma<k2>padma<e>1A
+¦ a species of bdellium, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115524<pc>584,2<k1>padma<k2>padma<e>1A
+¦ lead, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115525<pc>584,2<k1>padma<k2>padma<e>1B
+<s>padma</s> ¦ <lex>m.</lex> a species of plant, <ls>L.</ls><info lex="m"/>
+<LEND>
+<L>115526<pc>584,2<k1>padma<k2>padma<e>1B
+¦ an elephant, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>115527<pc>584,2<k1>padma<k2>padma<e>1B
+¦ a species of serpent, <ls>Suśr.</ls><info lex="inh"/>
+<LEND>
+<L>115528<pc>584,2<k1>padma<k2>padma<e>1B
+¦ <ab>N.</ab> of <s1>Rāma</s1> (son of <s1>Daśa-ratha</s1>), <ls>Śatr.</ls><info lex="inh"/>
+<LEND>
+<L>115529<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of two serpent-demons, <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>115530<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of one of the attendants of <s1>Skanda</s1>, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>115531<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a mythical <s1>Buddha</s1>, <ls>MWB. 136 n. 1.</ls><info lex="inh"/>
+<LEND>
+<L>115532<pc>584,2<k1>padma<k2>padma<e>1B
+¦ (with <s1>Jaina</s1>s) <ab>N.</ab> of the 9th <s1>Cakra-vartin</s1> in <s1>Bhārata</s1> and of one of the 9 white <s1>Bala</s1>s<info lex="inh"/>
+<LEND>
+<L>115533<pc>584,2<k1>padma<k2>padma<e>1B
+¦ <ab>N.</ab> of a king, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>115534<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a prince of <s1>Kaśmīra</s1> (founder of <s1>Padma-pura</s1> and of a temple; see <s>padma-svAmin</s>), <ls>Rājat.</ls><info lex="inh"/>
+<LEND>
+<L>115535<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of another man, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>115536<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a <ns>Brāhman</ns>, <ls>Lalit.</ls><info lex="inh"/>
+<LEND>
+<L>115537<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a mythical elephant, <ls>R.</ls> (<ab>cf.</ab> <s>mahA-padma</s>)<info lex="inh"/>
+<LEND>
+<L>115538<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a monkey, <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>115539<pc>584,2<k1>padma<k2>padma<e>1B
+¦ of a mountain, <ls>Var.</ls><info lex="inh"/>
+<LEND>
+<L>115547<pc>584,2<k1>padma<k2>padma<e>1B
+<s>padma</s> ¦ <lex>mfn.</lex> lotus-hued, being of the colour of a lotus, <ls>ṢaḍvBr.</ls><info lex="m:f:n"/>
+<LEND>
+<L>122388<pc>619,2<k1>pAra<k2>pAra/<h>1<e>1
+<hom>1.</hom> <s>pAra/</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> √ <s>pf</s>; in some meanings also <ab>fr.</ab> √ <s>pF</s>) bringing across, <ls>RV. v, 31, 8</ls><info lex="m:f:n"/>
+<LEND>
+<L>122389<pc>619,2<k1>pAra<k2>pAra/<e>1B
+<s>pAra/</s> ¦ <lex>n.</lex> (rarely <lex type="hwalt">m.</lex>) the further bank or shore or boundary, any bank or shore, the opposite side, the end or limit of anything, the utmost reach or fullest extent, <ls>RV.</ls> &c. &c. (<s>dUre/ pAre/</s>, at the farthest ends, <ls>RV.</ls>; <s>pAraM-√ gam</s> &c. with <ab>gen.</ab> or <ab>loc.</ab>, to reach the end, go through, fulfil, carry out [as a promise], study or learn thoroughly [as a science] <ls>MBh.</ls>; <ls>R.</ls> &c.; <s>pAraM-√ nI</s>, to bring to a close, <ls>Yājñ.</ls>)<info lex="m:n"/>
+<LEND>
+<L>122390<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ a kind of <s1>Tuṣṭi</s1> (<ab>s.v.</ab>), <s1>Sāṃkhya</s1>s. <ab>Sch.</ab><info lex="inh"/>
+<LEND>
+<L>122391<pc>619,2<k1>pAra<k2>pAra/<e>1B
+<s>pAra/</s> ¦ <lex>m.</lex> crossing (see <s>duz-</s> and <s>su-</s>)<info lex="m"/>
+<LEND>
+<L>122392<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ quicksilver, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>122393<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ a <ab>partic.</ab> personification, <ls>SāmavBr.</ls>; <ls>Gaut.</ls><info lex="inh"/>
+<LEND>
+<L>122394<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ <ab>N.</ab> of a sage, <ls>MārkP.</ls><info lex="inh"/>
+<LEND>
+<L>122395<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ of a son of <s1>Pṛthu-ṣeṇa</s1> (<s1>Rucirāśva</s1>) and father of <s1>Nīpa</s1>, <ls>Hariv.</ls><info lex="inh"/>
+<LEND>
+<L>122396<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ of a <ab n="son">s˚</ab> of <s1>Samara</s1> and <ab n="father">f˚</ab> of <s1>Pṛthu</s1>, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>122397<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ of a son of <s1>Aṅga</s1>, and <ab n="father">f˚</ab> of <s1>Divi-ratha</s1>, <ls>VP.</ls><info lex="inh"/>
+<LEND>
+<L>122398<pc>619,2<k1>pAra<k2>pAra/<e>1B
+¦ (<ab>pl.</ab>) of a class of deities under the 9th <s1>Manu</s1>, <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>122411<pc>619,2<k1>pAragata<k2>pAra—gata<e>3
+<s>pAra—gata</s> ¦ <lex>mfn.</lex> one who has reached the opposite shore of (<ab>gen.</ab>), passed over in safety, <ls>Bhartṛ.</ls><info lex="m:f:n"/>
+<LEND>
+<L>122412<pc>619,2<k1>pAragata<k2>pAra—gata<e>3A
+¦ pure, holy, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>122413<pc>619,2<k1>pAragata<k2>pAra—gata<e>3B
+<s>pAra—gata</s> ¦ <lex>m.</lex> (with <s1>Jaina</s1>s) an <s1>Arhat</s1> or deified saint or teacher.<info lex="m"/>
+<LEND>
+<L>122499<pc>620,1<k1>pAra<k2>pAra<h>2<e>1
+<hom>2.</hom> <s>pAra</s> ¦ (for <hom>1.</hom> See <ab>p.</ab> 619), <s1>Vṛddhi</s1> form of <s>para</s> in <ab>comp.</ab>
+<LEND>
+<L>122551<pc>620,1<k1>pAra<k2>pAra<h>3<e>1
+<hom>3.</hom> <s>pAra</s> ¦ <lex>m.</lex> = <s>pAla</s>, a guardian, keeper (see <s>brahma-dvAra-p˚</s>). <info lex="m"/>
+<LEND>
+<L>141615<pc>716,1<k1>Paw<k2>Pa/w<e>1
+<s>Pa/w</s> ¦ <lex>ind.</lex> (<ab>onom.</ab>) crack! <ls>VS.</ls>; <ls>AV.</ls>; <ls>TĀr.</ls> (also a mystical syllable used in incantation). <info lex="ind"/>
+<LEND>
+<L>145569<pc>733,1<k1>buD<k2>buD<h>1<e>1
+<hom>1.</hom> <s>buD</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> <ab>Ā.</ab> (<ls>Dhātup. xxi, 11</ls>) <s>bo<srs/>Dati</s>, <s>˚te</s>;
+<div n="vp"/> <ab>cl.</ab> 4. <ab>Ā.</ab> <ls n="Dhātup.">xxvi, 63</ls> <s>bu/Dyate</s> (<lang>ep.</lang> also <ab>P.</ab> <s>˚ti</s>; <ab>pf.</ab> <ab>P.</ab> <s>buboDa</s>, <ls>MBh.</ls>; <ab>Subj.</ab> <s>bu/boDati</s>, <ls>RV.</ls>; <ab>Ā.</ab> <s>bubuDe/</s>, <ab>p.</ab> <s>bubuDAna/</s>, <ls>ib.</ls>; <ab>aor.</ab> <ab>P.</ab> <ab>Subj.</ab> <s>boDizat</s>, <ls>ib.</ls> <pb n="733,2"/>; <ab>Impv.</ab> <s>boDi</s>, <ls>ib.</ls>; <ab>Ā.</ab> 3. <ab>pl.</ab> <s>abuDram</s>, <s>˚ran</s>; <ab>p.</ab> <s>buDAna/</s>, <ls>ib.</ls> <ab>Subj.</ab> <s>buDa/nta</s>, <ls>ib.</ls>; <s>aButsi</s>, <ls>ib.</ls>; <ab>Prec.</ab> <ab>Ā.</ab> <s>ButsIzwa</s>, <ls>Pāṇ. i, 2, 11</ls>, <ab>Sch.</ab>; <ab>fut.</ab> <s>Botsyati</s>, <s>˚te</s>, <ls>Br.</ls> &c.; <s>bodDA</s> <ab>Gr.</ab>; <ab>ind.p.</ab> <s>budDvA</s>, <ls>Yājñ.</ls>; <ls>MBh.</ls>; <s>-buDya</s>, <ls>Br.</ls> &c.; <ab>inf.</ab> <s>bu/De</s>, <ls>Br.</ls>; <s>buDi/</s>, <ls>RV.</ls>; <s>bodDum</s>, <ls>MBh.</ls> &c.),
+<div n="to"/>to wake, wake up, be awake, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to recover consciousness (after a swoon), <ls>Kāvyād.</ls>; <ls>Bhaṭṭ.</ls> (<ab>aor.</ab> <ab>Pass.</ab> <s>aboDi</s>);
+<div n="to"/>to observe, heed, attend to (with <ab>acc.</ab> or <ab>gen.</ab>), <ls>RV.</ls>;
+<div n="to"/>to perceive, notice, learn, understand, become or be aware of or acquainted with, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to think of <ab>i.e.</ab> present a person (‘with’ <ab>instr.</ab>), <ls>RV. iv, 15, 7</ls>; <ls n="RV.">vii, 21, 1</ls>;
+<div n="to"/>to know to be, recognize as (with two <ab>acc.</ab>), <ls>MBh.</ls>; <ls>R.</ls> &c.;
+<div n="to"/>to deem, consider or regard as (with two <ab>acc.</ab>), <ls>R.</ls>; <ls>Kathās.</ls> :
+<div n="vp"/><ab>Pass.</ab> <s>buDyate</s> (<ab>aor.</ab> <s>aboDi</s>), to be awakened or restored to consciousness;
+<div n="vp"/> See above:
+<div n="vp"/><ab>Caus.</ab> <s>boDa/yati</s>, <s>˚te</s> (<ab>aor.</ab> <s>abUbuDat</s>; <ab>Pass.</ab> <s>boDyate</s>),
+<div n="to"/>to wake up, arouse, restore to life or consciousness, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to revive the scent (of a perfume), <ls>VarBṛS.</ls>;
+<div n="to"/>to cause (a flower) to expand, <ls>Kāv.</ls>;
+<div n="to"/>to cause to observe or attend, admonish, advise, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to make a person acquainted with, remind or inform of, impart or communicate anything to (with two <ab>acc.</ab>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.:
+<div n="vp"/><ab>Desid.</ab> <s>buButsati</s>, <s>˚te</s> (<ab>Gr.</ab> also <s>buboDizati</s>, <s>˚te</s>, and <s>bubuDizati</s>, <s>˚te</s>), to wish to observe, desire to become acquainted with, <ls>Nyāyas.</ls>; <ls>BhP.</ls> :
+<div n="vp"/><ab>Desid.</ab> of <ab>Caus.</ab> See <s>biboDayizu</s> and <s>buboDayizu</s>:
+<div n="vp"/><ab>Intens.</ab> <s>bobuDIti</s> (<ab>Gr.</ab> also <s>bobuDyate</s>, <s>bobodDi</s>), to have an insight into, understand thoroughly (with <ab>acc.</ab>), <ls>Subh.</ls> <info westergaard="buDir,21.11,01.0604"/><info whitneyroots="buD,106"/><info verb="genuineroot" cp="1P,1Ā,4Ā,4P"/>
+<LEND>
+<L>145569.1<pc>733,2<k1>buD<k2>buD<e>1E
+<s>buD</s> ¦ [<ab>cf.</ab> <lang>Zd.</lang> <etym>bud</etym>; <lang>Gk.</lang> <gk>πυθ</gk> for <gk>(ϕυθ)</gk> in <gk>πυνθάνομαι</gk>, <gk>πυθέσθαι</gk>, <lang>Slav.</lang> <etym>bǔděti</etym>, <etym>bǔdrǔ</etym>; <lang>Lith.</lang> <etym>budė́ti</etym>, <etym>budrùs</etym>; <lang>Goth.</lang> <etym>biudan</etym>; <lang>Germ.</lang> <etym>biotan</etym>, <etym>bieten</etym>; <lang>Angl.Sax.</lang> <etym>béodan</etym>; <lang>Eng.</lang> <etym>bid</etym>.]
+<LEND>
+<L>145736<pc>734,1<k1>buD<k2>buD<h>2<e>2
+<hom>2.</hom> <s>buD</s> ¦ <lex>mfn.</lex> (<ab>nom.</ab> <s>But</s>) awaking (<ab>cf.</ab> <s>uzarbu/D</s>)<info lex="m:f:n"/>
+<LEND>
+<L>145737<pc>734,1<k1>buD<k2>buD<e>2A
+¦ intelligent, wise (<ab>cf.</ab> <s>a-buD</s>). <info lex="inh"/>
+<LEND>
+<L>145794<pc>734,2<k1>boDa<k2>boDa/<e>2
+<s>boDa/</s> ¦ <lex>mfn.</lex> knowing, understanding, <ls>AṣṭāvS.</ls> (<ab>cf.</ab> <ab>g.</ab> <s>jvalA<srs/>di</s>)<info lex="m:f:n"/>
+<LEND>
+<L>145795<pc>734,2<k1>boDa<k2>boDa/<e>2B
+<s>boDa/</s> ¦ <lex>m.</lex> waking, becoming or being awake, consciousness, <ls>AV.</ls>; <ls>MBh.</ls> &c.<info lex="m"/>
+<LEND>
+<L>145796<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ the opening of blossom, bloom, <ls>Cat.</ls><info lex="inh"/>
+<LEND>
+<L>145797<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ the taking effect (of spells; <ab>acc.</ab> with <s>pra-√ yA</s>, ‘to begin to take effect’), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>145798<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ exciting (a perfume), <ls>Var.</ls><info lex="inh"/>
+<LEND>
+<L>145799<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ perception, apprehension, thought, knowledge, understanding, intelligence, <ls>Kāv.</ls>; <ls>Rājat.</ls>; <ls>Pur.</ls><info lex="inh"/>
+<LEND>
+<L>145800<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ designation, <ls>Sāh.</ls>; <ls>Pāṇ.</ls>, <ab>Sch.</ab><info lex="inh"/>
+<LEND>
+<L>145801<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ awakening, arousing, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>145802<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ making known, informing, instructing, <ls>MW.</ls><info lex="inh"/>
+<LEND>
+<L>145803<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ Knowledge personified as a son of <s1>Buddhi</s1>, <ls>Pur.</ls><info lex="inh"/>
+<LEND>
+<L>145804<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ <ab>N.</ab> of a man, <ls>MārkP.</ls> (<ab>cf.</ab> <ls>Pāṇ. iv, 1, 107</ls>)<info lex="inh"/>
+<LEND>
+<L>145805<pc>734,2<k1>boDa<k2>boDa/<e>2B
+¦ <ab>pl.</ab> <ab>N.</ab> of a people, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>145872<pc>734,3<k1>boDi<k2>boDi<e>2
+<s>boDi</s> ¦ <lex>m.</lex> <lex>f.</lex> (with <ns>Buddhists</ns> or <s1>Jaina</s1>s) perfect knowledge or wisdom (by which a man becomes a <s1>Buddha</s1> or <s1>Jina</s1>), the illuminated or enlightened intellect (of a <ab n="Buddha">B˚</ab> or <s1 n="Jina">J˚</s1>), <ls>Kathās.</ls>; <ls>Rājat.</ls>; <ls>Śatr.</ls>; <ls>Lalit.</ls> (<ab>cf.</ab> <ls>MWB. 97, 188</ls> &c.)<info lex="m:f"/>
+<LEND>
+<L>145873<pc>734,3<k1>boDi<k2>boDi<e>2B
+<s>boDi</s> ¦ <lex>m.</lex> the tree of wisdom under which perfect <ab n="wisdom">w˚</ab> is attained or under which a man becomes a <s1>Buddha</s1>, the sacred fig-tree, (<bot>Ficus Religiosa</bot>), <ls>Hcat.</ls> (<ls>MWB. 35, 181</ls> &c.)<info lex="m"/>
+<LEND>
+<L>145874<pc>734,3<k1>boDi<k2>boDi<e>2B
+¦ ‘wakener’, a cock, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>145875<pc>734,3<k1>boDi<k2>boDi<e>2B
+¦ <ab>N.</ab> of a man (= <s1>Buddha</s1> in a former birth), <ls>Jātakam.</ls><info lex="inh"/>
+<LEND>
+<L>145876<pc>734,3<k1>boDi<k2>boDi<e>2B
+¦ of a mythical elephant, <ls>Lalit.</ls><info lex="inh"/>
+<LEND>
+<L>145877<pc>734,3<k1>boDi<k2>boDi<e>2B
+¦ of a place, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>145878<pc>734,3<k1>boDi<k2>boDi<e>2B
+¦ <ab>pl.</ab> <ab>N.</ab> of a people, <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>145879<pc>734,3<k1>boDi<k2>boDi<e>2B
+<s>boDi</s> ¦ <lex>mfn.</lex> learned, wise, <ls>Uṇ. iv, 117.</ls><info lex="m:f:n"/>
+<LEND>
+<L>145897<pc>734,3<k1>boDisattva<k2>boDi—sattva<e>3
+<s>boDi—sattva</s> ¦ <lex>m.</lex> ‘one whose essence is perfect knowledge’, one who is on the way to the attainment of <ab n="perfect">p˚</ab> <ab n="knowledge">k˚</ab> (<ab>i.e.</ab> a <ns>Buddhist</ns> saint when he has only one birth to undergo before obtaining the state of a supreme <s1>Buddha</s1> and then <s1>Nirvāṇa</s1>), <ls>Śiś.</ls>; <ls>Kathās.</ls>; <ls>Rājat.</ls>; <ls>Buddh.</ls> (the early doctrine had only one <s1>Bodhisattva</s1>, <ab>viz.</ab> <s1>Maitreya</s1>; the later reckoned many more, <ls>MWB. 134, 188, 189</ls>)<info lex="m"/>
+<LEND>
+<L>145898<pc>734,3<k1>boDisattva<k2>boDi—sattva<e>3A
+¦ <ab>N.</ab> of the principal <s1>Buddha</s1> of the present era (before he became a <s1>Buddha</s1>), <ls>Śiś.</ls>, <ab>Sch.</ab>; <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>145899<pc>734,3<k1>boDisattva<k2>boDi—sattva<e>3A
+¦ of a poet, <ls>Cat.</ls><info lex="inh"/>
+<LEND>
+<L>147586<pc>742,3<k1>Bagavat<k2>Ba/gavat<e>1
+<s>Ba/gavat</s> ¦ &c. See <pcol>p. 743, col. 3</pcol>.<info hui="a"/>
+<LEND>
+<L>147787<pc>743,3<k1>Bagavat<k2>Baga—vat<h>1<e>3
+<hom>1.</hom> <s>Baga—vat</s> ¦ <lex>ind.</lex> like a vulva, <ls>Viṣṇ.</ls>, <ab>Sch.</ab><info lex="ind"/>
+<LEND>
+<L>147788<pc>743,3<k1>Bagavat<k2>Baga—vat<e>3
+<s>Baga—vat</s> ¦ <lex>mfn.</lex> See below.<info lex="m:f:n"/><info hui="2a"/>
+<LEND>
+<L>147807<pc>743,3<k1>Bagavat<k2>Ba/gavat<h>2<e>2
+<hom>2.</hom><s>Ba/gavat</s> ¦ <lex>mfn.</lex> (for <hom>1.</hom> See under <s>Ba/ga</s>) possessing fortune, fortunate, prosperous, happy, <ls>RV.</ls>; <ls>AV.</ls>; <ls>GṛS.</ls>; <ls>BhP.</ls><info lex="m:f:n"/>
+<LEND>
+<L>147808<pc>743,3<k1>Bagavat<k2>Ba/gavat<e>2A
+¦ glorious, illustrious, divine, adorable, venerable, <ls>AV.</ls> &c. &c.<info lex="inh"/>
+<LEND>
+<L>147809<pc>743,3<k1>Bagavat<k2>Ba/gavat<e>2A
+¦ holy (applied to gods, demigods, and saints as a term of address, either in <ab>voc.</ab> <s>Bagavan</s>, <s>Bagavas</s>, <s>Bagos</s> [<ab>cf.</ab> <ls>Pāṇ. viii, 3, 1</ls>, <ab>Vārtt.</ab> 2, <ls>Pat.</ls> and <ls n="Pāṇ.">viii, 3, 17</ls>] <lex type="hwinfo">f.</lex> <s>BagavatI</s> <lex type="hwinfo">m.</lex> <ab>pl.</ab> <s>BagavantaH</s>; or in <ab>nom.</ab> with 3. <ab>sg.</ab> of the verb; with <ns>Buddhists</ns> often prefixed to the titles of their sacred writings)<info lex="inh"/>
+<LEND>
+<L>147810<pc>743,3<k1>Bagavat<k2>Ba/gavat<e>2B
+<s>Ba/gavat</s> ¦ <lex>m.</lex> ‘the divine or adorable one’, <ab>N.</ab> of <s1>Viṣṇu-Kṛṣṇa</s1>, <ls>Bhag.</ls>; <ls>BhP.</ls><info lex="m"/>
+<LEND>
+<L>147811<pc>743,3<k1>Bagavat<k2>Ba/gavat<e>2B
+¦ of <s1>Śiva</s1>, <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>147812<pc>743,3<k1>Bagavat<k2>Ba/gavat<e>2B
+¦ of a <s1>Buddha</s1> or a <s1>Bodhisattva</s1> or a <s1>Jina</s1>, <ls>Buddh.</ls> (<ab>cf.</ab> <ls>MWB. 23</ls>)<info lex="inh"/>
+<LEND>
+<L>148577<pc>747,1<k1>Baya<k2>Baya/<e>1
+<s>Baya/</s> ¦ <lex>n.</lex> (√ <s>BI</s>) fear, alarm, dread apprehension<info lex="n"/>
+<LEND>
+<L>148578<pc>747,1<k1>Baya<k2>Baya/<e>1A
+¦ fear of (<ab>abl.</ab> <ab>gen.</ab> or <ab>comp.</ab>) or for (<ab>comp.</ab>), <ls>RV.</ls> &c. &c. (<s>˚yAt</s> <lex type="phw">ind.</lex> ‘from fear’; <s>BayaM-√ kf</s> with <ab>abl.</ab> ‘to have fear of’; <s>BayaM-√ dA</s>, ‘to cause fear, terrify’)<info phwchild="148583.1"/><info lex="inh"/>
+<LEND>
+<L>148579<pc>747,1<k1>Baya<k2>Baya/<e>1A
+¦ <ab>sg.</ab> and <ab>pl.</ab> terror, dismay, danger, peril, distress<info lex="inh"/>
+<LEND>
+<L>148580<pc>747,1<k1>Baya<k2>Baya/<e>1A
+¦ danger from (<ab>abl.</ab> or <ab>comp.</ab>) or to, (<ab>comp.</ab>), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>148581<pc>747,1<k1>Baya<k2>Baya/<e>1A
+¦ the blossom of <bot>Trapa Bispinosa</bot>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>148582<pc>747,1<k1>Baya<k2>Baya/<e>1B
+<s>Baya/</s> ¦ <lex>m.</lex> sickness, disease, <ls>L.</ls><info lex="m"/>
+<LEND>
+<L>148583<pc>747,1<k1>Baya<k2>Baya/<e>1B
+<s>Baya/</s> ¦ <lex>m.</lex> Fear personified (as a <s1>Vasu</s1>, a son of <s1>Nir-ṛti</s1> or <s1>Ni-kṛti</s1>, a prince of the <s1>Yavana</s1>s and husband of the daughter of Time), <ls>Pur.</ls> (also <lex type="hwalt">n.</lex>; and <lex type="hwalt">f(<s>A</s>). </lex> as a daughter of <s1>Kāla</s1> or <s1>Vaivasvata</s1>, and wife of the <s1>Rākṣasa</s1> <s1>Heti</s1>). <info lex="m:f#A:n"/>
+<LEND>
+<L>151456<pc>760,1<k1>BU<k2>BU<h>1<e>1
+<hom>1.</hom> <s>BU</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> (<ls>Dhātup. i, 1</ls>) <s>Ba/vati</s>
+(rarely <ab>Ā.</ab> <s>˚te</s>;
+<ab>pf.</ab> <s>baBU/va</s>, 2. <ab>pers.</ab> <s>˚U/Ta</s> or <s>˚UviTa</s> <ab>cf.</ab> <ls>Pāṇ. vii, 2, 64</ls>;
+<s>baBUyAs</s>, <s>˚yA/r</s>, <s>baBUtu</s>, <ls>RV.</ls>;
+<ab>Ā.</ab> <s>baBUve</s> or <s>buBUve</s>, <ls>Vop.</ls>;
+<ab>cf.</ab> below;
+<ab>aor.</ab> <s>a/BUt</s>, <s>˚Uvan</s>;
+<ab>Impv.</ab> <s>boDi/</s> [<ab>cf.</ab> √ <s>buD</s>], <s>BUtu</s>, <ls>RV.</ls>;
+<ab>aor.</ab> or <ab>impf.</ab> <s>a/Buvat</s>, <s>Bu/vat</s>, <s>BuvAni</s>, <ls>ib.</ls>;
+<ab>Prec.</ab> <s>BUyAsam</s>, 2. 3. <ab>sg.</ab> <s>˚yAs</s>, <ls>ib.</ls> <pb n="760,2"/>;
+<s>BUyAt</s>, <ls>AV.</ls>;
+<s>BUyizWAs</s>, <ls>BhP.</ls>;
+<s>BavizAt</s> [?] <ls>AitBr.</ls>;
+<s>aBavizwa</s>, <s>BavizIzta</s>. <ab>Gr.</ab>;
+<ab>fut.</ab> <s>Bavizya/ti</s>, <lang>ep.</lang> also <s>˚te</s> and 2. <ab>pl.</ab> <s>˚zyaDvam</s>;
+<s>BavitA</s>, <ls>Br.</ls> &c.;
+<ab>inf.</ab> <s>Buve/</s>, <s>-Bve/</s>, <s>BUza/Ri</s>, <ls>RV.</ls>;
+<s>Bavitum</s>, <s>˚tos</s>, <ls>Br.</ls>;
+<ab>ind.p.</ab> <s>BUtvA/</s>;
+<s>BUtvI/</s>, <ls>RV.</ls>;
+<s>-BU/ya</s>, <ls>RV.</ls> &c.;
+<s>-BU/yam</s>, <s>-Ba/vam</s>, <ls>Br.</ls>),
+<div n="to"/>to become, be (with <ab>nom.</ab>, or <ab>adv.</ab> or <ab n="indeclinable">indecl.</ab> words ending in <s>I</s> or <s>U</s> <ab>cf.</ab> <s>kfzRI-√ BU</s> &c.), arise, come into being, exist, be found, live, stay, abide, happen, occur, <ls>RV.</ls> &c. &c.
+(often used with participles and other verbal nouns to make periphrastical verbal forms;
+with a <ab>fut.</ab> <ab>p.</ab> = to be going or about to, <ab>e.g.</ab> <s>anuvakzyan Bavati</s>, he is going to recite, <ls>ŚBr.</ls>;
+the <ab>fut.</ab> of √ <s>BU</s> with a <ab>pf.</ab> <ab>p.</ab> = a <ab>fut.</ab> <ab>pf.</ab>, <ab>e.g.</ab> <s>kftavAn Bavizyasi</s>, you will have done, <ls>MBh.</ls>;
+the <ab>pf.</ab> <ab>P.</ab> <s>baBUva</s> after the syllable <s>Am</s> is put for the <ab>pf.</ab> of verbs of the 10th class &c. [<ab>cf.</ab> √ <hom>1.</hom> <s>as</s> and √ <hom>1.</hom> <s>kf</s>];
+the <ab>Ā.</ab> appears in this meaning, <ls>Śiś. ix, 84</ls>; <ls>Kum. xiv, 46</ls>;
+observe also <s>Bavati</s> with a <ab>fut.</ab> tense, it is possible that, <ab>e.g.</ab> <s>Bavati BavAn yAjayizyati</s>, it is possible that you will cause a sacrifice to be performed, <ls>Pāṇ. iii, 3, 146</ls>, <ab>Sch.</ab>;
+<s>Bavet</s>, may be, granted, admitted, <ls>Kāś.</ls> on <ls>Pāṇ. iii, 2, 114</ls>;
+<s>Bavatu</s> <ab>id.</ab>, well, good, enough of this, <ls>Kāv.</ls>; <ls>Hit.</ls>;
+<s>iticed Bavet</s>, if this question should be asked, <ls>Mn. x, 66</ls>;
+<s>kva tad Bavati</s>, what is to become of this, it is quite useless, <ls>TBr.</ls>;
+with <s>na</s> = to cease to exist, perish, die, <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+with <s>iha na</s>, not to be born on earth, <ls>MBh.</ls>;
+with <s>Sata-DA</s>, to fall into a hundred pieces, <ls>MBh.</ls>;
+with <s>dUrataH</s>, to keep aloof, <ls>ŚārṅgP.</ls>;
+with <s>manasi</s> or <s>cetasi</s> and <ab>gen.</ab>, to occur to the mind of any one, <ls>Kād.</ls>;
+<ab>id.</ab> with <ab>gen.</ab> alone, <ls>Lalit.</ls>);
+<div n="to"/>to fall to the share or become the property of, belong to (<ab>cf.</ab> ‘esse alicujus’; with <ab>gen.</ab>, rarely <ab>dat.</ab> or <ab>loc.</ab> <ab>accord.</ab> to <ls>Vop.</ls> also with <s>pari</s> or <s>prati</s> and preceding <ab>acc.</ab>), <ls>RV.</ls> &c. &c.;
+<div n="to"/>to be on the side of, assist (with <ab>gen.</ab> or <s>-tas</s>), <ls>MBh. 1301</ls> (<ab>cf.</ab> <ls>Pāṇ. v, 4, 48</ls>, <ab>Sch.</ab>);
+<div n="to"/>to serve for, tend or conduce to (with <ab>dat.</ab> of thing), <ls>RV.</ls> &c. &c. (with <s>PalAya</s>. to bear fruit, <ls>Kām.</ls>);
+<div n="to"/>to be occupied with or engaged in, devote one's self to (with <ab>loc.</ab>), <ls>MBh.</ls>; <ls>Kāv.</ls>;
+<div n="to"/>to thrive or prosper in (<ab>instr.</ab>), turn out well, succeed, <ls>RV.</ls>; <ls>TS.</ls>; <ls>Br.</ls>;
+<div n="to"/>to be of consequence or useful, <ls>Mn. iii, 181</ls>;
+<div n="to"/> (also <ab>Ā.</ab> <ls>Dhātup. xxxiv, 37</ls>) to fall, or get into, attain to, obtain, <ls>Br.</ls>; <ls>MBh.</ls>;
+<div n="to"/> (with <s>ida/m</s>) to obtain it <ab>i.e.</ab> be successful or fortunate, <ls>TS.</ls> :
+<div n="vp"/><ab>Pass.</ab> <s>BUyate</s> (or <s>˚ti</s>, <ls>Up.</ls>; <ab>aor.</ab> <s>aBAvi</s>) sometimes used <ab>impers.</ab>, <ab>e.g.</ab> <s>yEr Bavizyate</s>, by whom it will be existed <ab>i.e.</ab> who will be, <ls>Rājat.</ls> :
+<div n="vp"/><ab>Caus.</ab> <s>BAvayati</s> (rarely <s>˚te</s>; <ab>aor.</ab> <s>abIBavat</s> <ab>Gr.</ab>; <ab>inf.</ab> <s>BAvitum</s>, <ls>R.</ls>; <ab>Pass.</ab> <s>BAvyate</s> &c., <ls>MBh.</ls>),
+<div n="to"/>to cause to be or become, call into existence or life, originate, produce, cause, create, <ls>Pur.</ls>; <ls>Sāh.</ls>;
+<div n="to"/>to cherish, foster, animate, enliven, refresh, encourage, promote, further, <ls>AitUp.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to addict or devote one's self to, practise (<ab>acc.</ab>), <ls>MBh.</ls>; <ls>HYog.</ls>;
+<div n="to"/>to subdue, control, <ls>R.</ls>;
+<div n="to"/> (also <ab>Ā.</ab> <ls>Dhātup. xxxiv, 37</ls>) to obtain, <ls>Jaim.</ls>, <ab>Sch.</ab>;
+<div n="to"/>to manifest, exhibit, show, betray, <ls>MBh.</ls>; <ls>Kām.</ls>; <ls>Daś.</ls>;
+<div n="to"/>to purify, <ls>BhP.</ls>;
+<div n="to"/>to present to the mind, think about, consider, know, recognize as or take for (two <ab>acc.</ab>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+<div n="to"/>to mingle, mix, saturate, soak, perfume, <ls>Kauś.</ls>; <ls>Suśr.</ls> (<ab>cf.</ab> <s>BAvita</s>, <pcol>p. 755, col. 1</pcol>) :
+<div n="vp"/><ab>Desid.</ab> of <ab>Caus.</ab> <s>biBAvayizati</s> (<ls>Pāṇ. vii, 4, 80</ls>, <ab>Sch.</ab>), to wish to cause to be &c., <ls>Br.</ls> :
+<div n="vp"/><ab>Desid.</ab> <s>bu/BUzati</s> (<s>˚te</s>), to wish or strive to become or be, <ls>RV.</ls> &c. &c.;
+<div n="to"/> (with <s>kzipram</s>), to strive to be quickly possessed, <ls>MBh.</ls>;
+<div n="to"/>to want to get on, strive to prosper or succeed, <ls>TS.</ls>; <ls>Br.</ls>; <ls>MBh.</ls>;
+<div n="to"/>to want to have, care for, strive after, esteem, honour, <ls>MBh.</ls>; <ls>Hariv.</ls>;
+<div n="to"/>to want to take revenge, <ls>BhP.</ls> : <ab>Intens.</ab> <s>bo/BavIti</s>, <s>boBavati</s>, <s>boBoti</s>, <s>boBUyate</s>, to be frequently, to be in the habit of <ls>BhP.</ls>; <ls>Bhaṭṭ.</ls>;
+<div n="to"/>to be transformed into (<ab>acc.</ab>), <ls>RV.</ls>; <ls>AV.</ls>;
+<div n="to"/> (with <s>tiraH</s>), to keep anything (<ab>instr.</ab>) secret, <ls>ŚBr.</ls> <info westergaard="BU,1.1,01.0001;BU,34.37,10.0235"/><info whitneyroots="BU,113"/><info verb="genuineroot" cp="1P,1Ā"/>
+<LEND>
+<L>151456.1<pc>760,2<k1>BU<k2>BU<e>1E
+<s>BU</s> ¦ [<ab>cf.</ab> <lang>Zd.</lang> <etym>bū</etym>; <lang>Gk.</lang> <gk>ϕύω</gk>, <gk>ἔϕυν</gk>; <lang>Lat.</lang> <etym>fuit</etym>, <etym>fuat</etym> &c.; <lang>Slav.</lang> <etym>byti</etym>; <lang>Lith.</lang> <etym>búti</etym>; <lang>Germ.</lang> <etym>bim</etym>, <etym>bin</etym>; <lang>Angl.Sax.</lang> <etym>beó</etym>; <lang>Eng.</lang> <etym>be</etym>.]
+<LEND>
+<L>151548<pc>760,3<k1>BU<k2>BU/<h>2<e>2
+<hom>2.</hom> <s>BU/</s> ¦ <lex>mfn.</lex> becoming, being, existing, springing, arising (<ab>ifc.</ab>; <ab>cf.</ab> <s>akzi-</s>, <s>giri-</s>, <s>citta-</s>, <s>padmaBU</s> &c.)<info lex="m:f:n"/><listinfo n="sup"/>
+<LEND>
+<L>151549<pc>760,3<k1>BU<k2>BU/<e>2B
+<s>BU/</s> ¦ <lex>m.</lex> <ab>N.</ab> of <s1>Viṣṇu</s1>, <ls>MBh. xii, 1509</ls> (<ls>Nīlak.</ls>)<info lex="m"/>
+<LEND>
+<L>151550<pc>760,3<k1>BU<k2>BU/<e>2B
+¦ of an <s1>Ekāha</s1>, <ls>ŚrS.</ls><info lex="inh"/>
+<LEND>
+<L>151551<pc>760,3<k1>BU<k2>BU/<e>2B
+<s>BU/</s> ¦ <lex>f.</lex> the act of becoming or arising, <ls>Pāṇ. i, 4, 31</ls><info lex="f"/>
+<LEND>
+<L>151552<pc>760,3<k1>BU<k2>BU/<e>2B
+¦ the place of being, space, world or universe (also <ab>pl.</ab>), <ls>RV.</ls>; <ls>AV.</ls><info lex="inh"/>
+<LEND>
+<L>151553<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ the earth (as constituting one of the 3 worlds, and therefore a symbolical <ab>N.</ab> for the number ‘one’), <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>151554<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ one of the three <s1>Vyāhṛti</s1>s (see <s>Bu/vas</s>, <s>BUr</s>, <ab>pp.</ab> 760 and 763)<info lex="inh"/>
+<LEND>
+<L>151555<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ earth (as a substance), ground, soil, land, landed property, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>151556<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ floor, pavement, <ls>Megh.</ls><info lex="inh"/>
+<LEND>
+<L>151557<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ a place, spot, piece of ground, <ls>RV.</ls> &c. &c.<info lex="inh"/>
+<LEND>
+<L>151558<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ the base of any geometrical figure, <ls>Āryabh.</ls><info lex="inh"/>
+<LEND>
+<L>151559<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ object, matter (see <s>vivAdasaMvAda-BU</s>)<info lex="inh"/>
+<LEND>
+<L>151560<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ a term for the letter <s>l</s>, <ls>RāmatUp.</ls><info lex="inh"/>
+<LEND>
+<L>151561<pc>761,1<k1>BU<k2>BU/<e>2B
+¦ a sacrificial fire, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>151561.1<pc>1331,2<k1>BU<k2>BU<e>2B
+¦ (also) a <ab>partic.</ab> land-measure, <ls>Inscr.</ls><info n="sup"/><info lex="inh"/>
+<LEND>
+<L>154592<pc>774,3<k1>maRi<k2>maRi/<e>1
+<s>maRi/</s> ¦ <lex>m.</lex> (<lex type="hwalt">f(<s>i</s>) </lex> only, <ls>L.</ls>; <lex type="hwalt">f(<s>I</s>). </lex>, <ls>Siṃhās.</ls>; <s>maRI<srs/>va</s> = <s>maRI</s> [<ab>du.</ab>] <s>iva</s>, <ls>Naiṣ.</ls>) a jewel, gem, pearl (also <ab>fig.</ab>), any ornament or amulet, globule, crystal, <ls>RV.</ls> &c. &c.<info lex="m:f#i:f#I"/>
+<LEND>
+<L>154593<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ a magnet, loadstone, <ls>Kap.</ls><info lex="inh"/>
+<LEND>
+<L>154594<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ glans penis, <ls>Suśr.</ls><info lex="inh"/>
+<LEND>
+<L>154595<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ <ab>N.</ab> of the jewel-lotus prayer, <ls>MWB. 372</ls><info lex="inh"/>
+<LEND>
+<L>154596<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ clitoris, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>154597<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ the hump (of a camel), <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>154598<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ the dependent fleshy excrescences on a goat's neck, <ls>VarBṛS.</ls><info lex="inh"/>
+<LEND>
+<L>154599<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ thyroid cartilage, <ls>L.</ls> (<ab>cf.</ab> <s>kaRWa-m˚</s>)<info lex="inh"/>
+<LEND>
+<L>154600<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ the wrist (= <s>maRi/-banDa</s>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>154601<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ a large water-jar, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>154602<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ <ab>N.</ab> of a <s1>Nāga</s1>, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>154603<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ of a companion of <s1>Skanda</s1> (associated with <s1>Su-maṇi</s1>), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>154604<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ of a sage, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>154605<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ of a son of <s1>Yuyudhāna</s1>, <ls>ib.</ls> (in <ls>Hariv.</ls> <ab>v.l.</ab> <s>tURi</s>)<info lex="inh"/>
+<LEND>
+<L>154606<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ of a king of the <s1>Kiṃnara</s1>s, <ls>Kāraṇḍ.</ls><info lex="inh"/>
+<LEND>
+<L>154607<pc>774,3<k1>maRi<k2>maRi/<e>1A
+¦ of various works and a collection of magical formulas (also abridged for <s1>Tattva-cintāmaṇi</s1> and <s1>Siddhānta-śiromaṇi</s1>). <info lex="inh"/>
+<LEND>
+<L>154607.1<pc>774,3<k1>maRi<k2>maRi<e>1E
+<s>maRi</s> ¦ [<ab>cf.</ab> <lang>Gk.</lang> <gk>μάννος</gk>, <gk>μόννος</gk>; <lang>Lat.</lang> <etym>monile</etym>; <lang>Germ.</lang> <etym>mane</etym>, <etym>Mähne</etym>; <lang>Eng.</lang> <etym>mane</etym>.]
+<LEND>
+<L>154682<pc>775,1<k1>maRipadma<k2>maRi—padma<e>3
+<s>maRi—padma</s> ¦ <lex>m.</lex> <ab>N.</ab> of a <s1>Bodhisattva</s1>, <ls>W.</ls><info lex="m"/>
+<LEND>
+<L>159162<pc>794,2<k1>mahA<k2>mahA<e>2B
+<s>mahA</s> ¦ (<s>A</s>), <lex>f.</lex> a cow, <ls>L.</ls><info lex="f"/><info hui="a"/>
+<LEND>
+<L>159163<pc>794,2<k1>mahA<k2>mahA<e>2B
+¦ <bot>Ichnocarpus Frutescens</bot>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>159193<pc>794,2<k1>mahat<k2>maha/t<e>2
+<s>maha/t</s> ¦ <lex>mfn.</lex> (<ab>orig.</ab> <ab>pr. p.</ab> of √ <hom>1.</hom> <s>mah</s>; strong form, <s>mahAnt</s> <lex type="hwinfo">f.</lex> <s>mahatI/</s>; in <lang>ep.</lang> often <s>mahat</s> for <s>mahAntam</s>; <ab>ibc.</ab> mostly <s>mahA</s>, <ab>q.v.</ab>) great (in space, time, quantity or degree) <ab>i.e.</ab> large, big, huge, ample, extensive, long, abundant, numerous, considerable, important, high, eminent, <ls>RV.</ls> &c. &c. (also <lex type="hwinfo">ind.</lex> in <s>mahad-√ BU</s>, to become great or full [said of the moon] <ls>Śiś.</ls>)<info lex="m:f:n"/><info hui="a"/>
+<LEND>
+<L>159194<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ abounding on rich in (<ab>instr.</ab>), <ls>ChUp.</ls><info lex="inh"/>
+<LEND>
+<L>159195<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ (<ab>ifc.</ab>) distinguished by, <ls>Śak.</ls><info lex="inh"/>
+<LEND>
+<L>159196<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ early (morning), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>159197<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ advanced (afternoon), <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>159198<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ violent (pain or emotion), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>159199<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ thick (as darkness), gross, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>159200<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ loud (as noise), <ls>Lāṭy.</ls><info lex="inh"/>
+<LEND>
+<L>159201<pc>794,2<k1>mahat<k2>maha/t<e>2A
+¦ many (people, with <s>jana</s> <ab>sg.</ab>), <ls>MBh.</ls> (with <s>ukTa</s> <lex type="nhw">n.</lex> a <ab>partic.</ab> <s1>Uktha</s1> of 720 verses; with <s>OkTya</s> <lex type="nhw">n.</lex> <ab>N.</ab> of a <s1>Sāman</s1>, <ls>MBh.</ls>; <s>mahAnti BUtAni</s>, the gross elements, <ls>Mn.</ls>; <ls>MBh.</ls>; <ab>cf.</ab> <s>mahABUta</s>)<info lex="inh"/>
+<LEND>
+<L>159202<pc>794,2<k1>mahat<k2>maha/t<e>2B
+<s>maha/t</s> ¦ <lex>m.</lex> a great or noble man (<ab>opp.</ab> to <s>nIca</s>, <s>alpa</s> or <s>dIna</s>), <ls>Kāv.</ls>; <ls>Kām.</ls>; <ls>Pañcat.</ls><info lex="m"/>
+<LEND>
+<L>159203<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ the leader of a sect or superior of a monastery, <ls>RTL. 87 n. 1</ls><info lex="inh"/>
+<LEND>
+<L>159204<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ a camel, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>159205<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ <ab>N.</ab> of <s1>Rudra</s1> or of a <ab>partic.</ab> <s1 n="Rudra">R˚</s1>, <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>159206<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ of a <s1>Dānava</s1>, <ls>Hariv.</ls><info lex="inh"/>
+<LEND>
+<L>159207<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ (<ab>scil.</ab> <s>gaRa</s>), a <ab>partic.</ab> class of deceased progenitors, <ls>MārkP.</ls><info lex="inh"/>
+<LEND>
+<L>159208<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ of two princes, <ls>VP.</ls><info lex="inh"/>
+<LEND>
+<L>159209<pc>794,2<k1>mahat<k2>maha/t<e>2B
+<s>maha/t</s> ¦ <lex>m.</lex> (rarely <lex type="hwalt">n.</lex> <ab>scil.</ab> <s>tattva</s>), ‘the great principle’, <ab>N.</ab> of <s1>Buddhi</s1>, ‘Intellect’, or the intellectual principle (according to the <s1>Sāṃkhya</s1> philosophy the second of the 23 principles produced from <s1>Prakṛti</s1> and so called as the <i>great</i> source of <s1>Ahaṃkāra</s1>, ‘self-consciousness’, and <s1>Manas</s1>, ‘the mind’; <ab>cf.</ab> <ls>IW. 83, 91</ls> &c.), <ls>MaitrUp.</ls>; <ls>Mn.</ls>; <ls>Sāṃkhyak.</ls>; <ls>MBh.</ls> &c.<info lex="m:n"/>
+<LEND>
+<L>159213<pc>794,2<k1>mahat<k2>maha/t<e>2B
+<s>maha/t</s> ¦ <lex>n.</lex> anything great or important, <ls>ChUp.</ls><info lex="n"/>
+<LEND>
+<L>159214<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ greatness, power, might, <ls>ŚBr.</ls>; <ls>ĀśvGṛ.</ls><info lex="inh"/>
+<LEND>
+<L>159215<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ dominion, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>159216<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ a great thing, important matter, the greater part, <ls>ĀśvGṛ.</ls><info lex="inh"/>
+<LEND>
+<L>159217<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ advanced state or time (<s>mahati/ rAtriyE</s> or <s>rAtryE</s>, in the middle of the night, <ls>TS.</ls>; <ls>Br.</ls>)<info lex="inh"/>
+<LEND>
+<L>159218<pc>794,2<k1>mahat<k2>maha/t<e>2B
+¦ sacred knowledge, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>159292<pc>794,3<k1>mahA<k2>mahA/<e>2
+<s>mahA/</s> ¦ in <ab>comp.</ab> for <s>mahat</s> (in <ls>RV. ii, 22, 1</ls> and <ls n="RV.">iii, 23</ls>; <ls n="RV. iii,">49, 1</ls> used for <s>mahat</s> as an independent word in <ab>acc.</ab> <ab>sg.</ab> <s>mahA/m</s> = <s>mahAntam</s>).<info hui="b"/>
+<LEND>
+<L>159362<pc>795,1<k1>mahAkAruRika<k2>mahA—kAruRika<e>3
+<s>mahA—kAruRika</s> ¦ <lex>mfn.</lex> exceedingly compassionate, <ls>Lalit.</ls><info lex="m:f:n"/>
+<LEND>
+<L>161026<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3
+<s>mahA—sat-tva</s> ¦ <lex>m.</lex> a <ab n="great">gr˚</ab> creature, large animal, <ls>MBh.</ls><info lex="m"/>
+<LEND>
+<L>161027<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+<s>mahA—sat-tva</s> ¦ <lex>n.</lex> = <s>-sat-tA</s> above, <ls>Up.</ls><info lex="n"/>
+<LEND>
+<L>161028<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+<s>mahA—sat-tva</s> ¦ <lex>mfn.</lex> steady, constant (see <s>-tA</s> below)<info lex="m:f:n"/>
+<LEND>
+<L>161029<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+<s>mahA—sat-tva</s> ¦ <lex>n.</lex> having a <ab n="great">gr˚</ab> or noble essence, noble, good (of persons; with <ns>Buddhists</ns>, <ab>N.</ab> of a <s1>Bodhisattva</s1>), <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="n"/>
+<LEND>
+<L>161030<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+¦ extremely courageous, <ls>MBh.</ls>; <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>161031<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+¦ containing large animals (see <s>-tA</s> below)<info lex="inh"/>
+<LEND>
+<L>161032<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+<s>mahA—sat-tva</s> ¦ <lex>m.</lex> a <s1>Buddha</s1>, <ls>L.</ls><info lex="m"/>
+<LEND>
+<L>161033<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+¦ <ab>N.</ab> of <s1>Kubera</s1>, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>161034<pc>801,2<k1>mahAsattva<k2>mahA—sat-tva<e>3B
+¦ of <s1>Gautama</s1> <s1>Buddha</s1> as heir to the throne, <ls>Buddh.</ls><info lex="inh"/>
+<LEND>
+<L>161627<pc>803,3<k1>mahat<k2>maha/t<e>1
+<s>maha/t</s> , ¦ <s>maha/n</s> &c. See <ab>p.</ab> 794, <ab>cols.</ab> 2, 3.<info hui="b"/>
+<LEND>
+<L>161640<pc>803,3<k1>mahA<k2>mahA<e>1
+<s>mahA</s> ¦ <s>mahA-kaNkara</s> &c. See <pcol>p. 794, col. 3</pcol>.<info hui="c"/>
+<LEND>
+<L>165081<pc>820,3<k1>muc<k2>muc<h>1<e>1
+<hom>1.</hom> <s>muc</s> ¦ <ab>cl.</ab> 1. <ab>Ā.</ab> <s>mocate</s>, to cheat, <ls>Dhātup. vi, 12</ls> (= √ <s>mac</s>, <ab>q.v.</ab>)<info westergaard="muci,6.12,01.0105"/><info verb="root" cp="1Ā"/>
+<LEND>
+<L>165082<pc>820,3<k1>muc<k2>muc<h>2<e>1
+<hom>2.</hom> <s>muc</s> ¦ <ab>cl.</ab> 6. <ab>P.</ab> <ab>Ā.</ab> (<ls>Dhātup. xxviii, 136</ls>) <s>muYca/ti</s>, <s>˚te</s> (<ls>RV.</ls> also, <s>muca/nti</s>, <s>mucasva</s>; <ab>p.</ab> <s>muYcAna</s>, <ls>MBh.</ls>; <ab>pf.</ab>, <s>mumo/ca</s>, <s>mumuce/</s>, <lang>Ved.</lang>, also, <s>mumo/cat</s>, <s>mu/mocati</s>, <s>mumucas</s>, <s>mumoktu</s>, <s>amumuktam</s>; <ab>aor.</ab> <s>a/mok</s>, <ls>AV.</ls>; <ab>Impv.</ab> <s>mogDi/</s>, <ls>TĀr.</ls>; <s>amOk</s>, <ls>Br.</ls>; <s>a/mucat</s>, <ls>AV.</ls>; <s>amukzi</s>, <s>mukzata</s>, <ls>RV.</ls>; <ls>AV.</ls>; <ab>Prec.</ab> <s>mucIzwa</s>, <ls>RV.</ls>; <s>mukzIya</s>, <ls>ib.</ls>; <ab>fut.</ab>, <s>moktA</s>, <ls>Kālid.</ls>; <s>mokzyati</s>, <s>˚te</s>, <ls>Br.</ls> &c.; <ab>inf.</ab> <s>moktum</s>, <ls>Br.</ls> &c.; <ab>ind.p.</ab> <s>muktvA/</s>, <ls>ib.</ls>, <s>-mu/cya</s>, <ls>RV.</ls>, <s>mo/kam</s>, <ls>Br.</ls>),
+<div n="to"/>to loose, let loose, free, let go, slacken, release, liberate (‘from’, <ab>abl.</ab> or <s>-tas</s>; <ab>Ā.</ab> and <ab>Pass.</ab> with <ab>abl.</ab> or <ab>instr.</ab>, rarely with <ab>gen.</ab> ‘to free one's self, get rid of, escape from’), <ls>RV.</ls> &c., &c. (with <s>kaRWam</s>, to relax the throat <ab>i.e.</ab> raise a cry; with <s>raSmIn</s>, to slacken the reins; with <s>prA<srs/>RAn</s>, to deprive of life, kill);
+<div n="to"/>to spare, let live, <ls>R.</ls>;
+<div n="to"/>to set free, allow to depart, dismiss, despatch (‘to’, <ab>loc.</ab> or <ab>dat.</ab>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.;
+<div n="to"/>to relinquish, abandon, leave, quit, give up, set aside, depose, <ls>ib.</ls> (with <s>kalevaram</s>, <s>deham</s>, <s>prA<srs/>RAn</s> or <s>jIvitam</s>, to quit the body or give up the ghost <ab>i.e.</ab> to die);
+<div n="to"/>to yield, grant, bestow, <ls>Rājat.</ls>; <ls>Campak.</ls>;
+<div n="to"/>to send forth, shed, emit, utter, discharge, throw, cast, hurl, shoot (‘at or upon’ <ab>loc.</ab> <ab>dat.</ab>, or <ab>acc.</ab> with or without <s>prati</s>; with <ab>abl.</ab> and <s>AtmAnam</s>, to throw one's self down from), <ls>Yājñ.</ls>; <ls>MBh.</ls>; <ls>R.</ls> &c.;
+<div n="to"/> (<ab>Ā.</ab>) to put on <ls>Bhaṭṭ.</ls> (<ab>Sch.</ab>) :
+<div n="vp"/><ab>Pass.</ab> <s>mucya/te</s> (or <s>mu/cyate</s>, <lang>ep.</lang> also <s>˚ti</s> and <ab>fut.</ab> <s>mokzyati</s>; <ab>aor.</ab> <s>a/moci</s>),
+<div n="to"/>to be loosed, to be set free or released, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to deliver one's self from, to get rid of, escape (<ab>esp.</ab> from sin or the bonds of existence), <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="vp"/> to abstain from (<ab>abl.</ab>), <ls>Pañcat.</ls>;
+<div n="to"/>to be deprived or destitute of (<ab>instr.</ab>), <ls>MBh.</ls> :
+<div n="vp"/><ab>Caus.</ab> <s>mocayati</s> (<ab>mc.</ab> also <s>˚te</s>; <ab>aor.</ab> <s>amUmucat</s>),
+<div n="to"/>to cause to loose or let go or give up or discharge or shed (with two <ab>acc.</ab>), <ls>Megh.</ls>; <ls>Bhaṭṭ.</ls>;
+<div n="to"/>to unloose, unyoke, unharness (horses), <ls>MBh.</ls>; <ls>R.</ls>;
+<div n="to"/>to set free, liberate, absolve from (<ab>abl.</ab>), <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to redeem (a pledge), <ls>Yājñ.</ls>;
+<div n="to"/>to open (a road), <ls>Prab.</ls>;
+<div n="to"/>to give away, spend, bestow, <ls>MārkP.</ls>;
+<div n="to"/>to gladden, delight, yield enjoyment, <ls>Dhātup. xxxiii, 69</ls> :
+<div n="vp"/><ab>Desid.</ab> of <ab>Caus.</ab> <s>mumocayizati</s>, to wish to deliver (from the bondage of existence), <ls>Śaṃk.</ls> (<ab>cf.</ab>, <s>mumocayizu</s>) :
+<div n="vp"/><ab>Desid.</ab> <s>mumukzati</s>, <s>˚te</s>, (<ab>P.</ab>) to wish or be about to set free, <ls>Pāṇ. vii, 4, 57</ls>, <ab>Sch.</ab>;
+<div n="to"/>to be about to give up or relinquish (life), <ls>Kathās.</ls>;
+<div n="to"/>to wish or intend to cast or hurl, <ls>Ragh.</ls>;
+<div n="to"/> (<ab>Ā.</ab>) to wish to free one's self, <ls>Pāṇ. vii, 4, 57</ls>, <ab>Sch.</ab>;
+<div n="to"/>to desire final liberation or beatitude, <ls>RV.</ls>; <ls>BhP.</ls> (<ab>cf.</ab> √ <s>mokz</s>) :
+<div n="vp"/><ab>Intens.</ab> <s>momucyate</s> or <s>momokti</s>, <ab>Gr.</ab> <info westergaard="mucx,28.136,06.0138;muca,33.69,10.0187"/><info whitneyroots="muc,122"/><info verb="genuineroot" cp="6P,6Ā"/>
+<LEND>
+<L>165082.1<pc>820,3<k1>muc<k2>muc<e>1E
+<s>muc</s> ¦ [<ab>cf.</ab> <lang>Gk.</lang> <gk>μύσσω</gk>, <gk>μῦκος</gk>, <gk>μυκτής</gk>; <lang>Lat.</lang> <etym>mungo</etym>, <etym>mucus</etym>.]
+<LEND>
+<L>165249<pc>821,2<k1>muc<k2>muc<h>3<e>2
+<hom>3.</hom> <s>muc</s> ¦ <lex>mfn.</lex> freeing or delivering from (see <s>aMho-m˚</s>)<info lex="m:f:n"/>
+<LEND>
+<L>165250<pc>821,2<k1>muc<k2>muc<e>2A
+¦ letting go or letting fall, dropping, discharging, shooting, sending (see <s>jala-</s>, <s>parRa-</s>, <s>sAyaka-m˚</s> &c.)<info lex="inh"/>
+<LEND>
+<L>165251<pc>821,2<k1>muc<k2>muc<e>2B
+<s>muc</s> ¦ <lex>f.</lex> deliverance (see <s>a-mu/c</s>). <info lex="f"/>
+<LEND>
+<L>165302<pc>821,3<k1>muYc<k2>muYc<e>1
+<s>muYc</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> <s>muYcati</s>, to go, move, <ls>Dhātup. vii, 16</ls> (<ls>Vop.</ls>);
+<div n="to"/> <ab>cl.</ab> 1. <ab>Ā.</ab> <s>muYcate</s>, to cheat, be wicked, <ls>Dhātup. vi, 12</ls> (<ab>cf.</ab> √ <s>mac</s> and √ <hom>1.</hom> <s>muc</s>). <info westergaard="muncu,7.16,01.0119;muci,6.12,01.0105"/><info verb="root" cp="1P,1Ā"/>
+<LEND>
+<L>169654<pc>841,2<k1>yaTA<k2>ya/TA<e>2
+<s>ya/TA</s> ¦ <lex>ind.</lex> (in <s1>Veda</s1> also unaccented; <ab>fr.</ab> <hom>3.</hom> <s>ya</s>, correlative of <s>ta/TA</s>) in which manner or way, according as, as, like (also with <s>cid</s>, <s>ha</s>, <s>ha vE</s>, <s>iva</s>, <s>ivA<srs/>Nga</s>, <s>iva ha</s>, <s>eva</s>, and followed by <ab>correl.</ab> <s>taTA</s>, <s>taTA taTA</s>, <s>tadvat</s>, <s>evam</s>, <lang>Ved.</lang> also <s>eva/</s>), <ls>RV.</ls> &c. &c. (<s>yaTE<srs/>tat</s> or <s>yaTE<srs/>vE<srs/>tat</s>, ‘as for that’ <pb n="841,3"/>; <s>yaTA-taTA</s> or <s>yaTA</s> — <s>tena satyena</s>, ‘as surely as’ — ‘so truly’)<info lex="ind"/><info hui="a"/>
+<LEND>
+<L>169654.1<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ as, for instance, namely (also <s>tad yaTA</s>, ‘as here follows’), <ls>Up.</ls>; <ls>GṛŚrS.</ls>; <ls>Nir.</ls><info lex="inh"/>
+<LEND>
+<L>169654.2<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ as it is or was (elliptically), <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>169654.3<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ that, so that, in order that (with <ab>Pot.</ab> or <ab>Subj.</ab>, later also with <ab>fut.</ab> <ab>pres.</ab>, <ab>impf.</ab> and <ab>aor.</ab>; in earlier language <s>yaTA</s> is often placed after the first word of a sentence; sometimes with ellipsis of <s>syAt</s> and <s>Bavet</s>), <ls>RV.</ls> &c. &c.<info lex="inh"/>
+<LEND>
+<L>169654.4<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ that (<ab>esp.</ab> after verbs of ‘knowing’, ‘believing’, ‘hearing’, ‘doubting’ &c.; either with or without <s>iti</s> at the end of the sentence), <ls>Up.</ls>; <ls>MBh.</ls>; <ls>Kāv.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>169654.5<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ as soon as, <ls>Megh.</ls><info lex="inh"/>
+<LEND>
+<L>169654.6<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ as, because, since (<s>yaTA</s> — <s>taTA</s>, ‘as’ — ‘therefore’), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>169654.7<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ as if (with <ab>Pot.</ab>), <ls>Daś.</ls>; <ls>Śak.</ls>; how (= <etym>quam</etym>, expressing ‘admiration’), <ls>Pāṇ. viii, 1, 37</ls>, <ab>Sch.</ab><info lex="inh"/>
+<LEND>
+<L>169654.8<pc>841,3<k1>yaTA<k2>ya/TA<e>2A
+¦ according to what is right, properly, correctly (= <s>yaTAvat</s>), <ls>BhP.</ls> (<s>ya/TA yaTA</s> — <s>ta/TA taTA</s> or <s>evE/<srs/>va</s>, ‘in whatever manner’, — ‘in that manner’, ‘according as’ or ‘in proportion as’, — ‘so’, ‘by how much the more’ — ‘by so much’, ‘the more’ — ‘the more’; <s>yaTA taTA</s>, ‘in whatever manner’, ‘in every way’, ‘anyhow’; with <s>na</s>, ‘in no way’, ‘really not’; <s>yaTA kaTaMcit</s>, ‘in any way’, ‘somehow or other’; <s>yaTE<srs/>va</s>, ‘just as’; <s>tad yaTA<srs/>pinAma</s>, ‘just as if’). <info lex="inh"/>
+<LEND>
+<L>170147<pc>844,2<k1>yaTA<k2>yaTA<e>1
+<s>yaTA</s> ¦ <s>yaTA<srs/>MSa-tas</s> &c. See <ab>p.</ab> 841, <ab>cols.</ab> 2 and 3 &c.<info hui="b"/>
+<LEND>
+<L>174228<pc>864,2<k1>ratna<k2>ra/tna<e>1
+<s>ra/tna</s> ¦ <lex>n.</lex> (√ <hom>1.</hom> <s>rA</s>) a gift, present, goods, wealth, riches, <ls>RV.</ls>; <ls>AV.</ls>; <ls>ŚBr.</ls><info lex="n"/>
+<LEND>
+<L>174229<pc>864,2<k1>ratna<k2>ra/tna<e>1A
+¦ a jewel, gem, treasure, precious stone (the nine <ab n="jewel">j˚</ab> are pearl, ruby, topaz, diamond, emerald, lapis lazuli, coral, sapphire, <s1>Gomeda</s1>; hence <s>ratna</s> is a <ab>N.</ab> for the number 9; but <ab>accord.</ab> to some 14), <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>174230<pc>864,2<k1>ratna<k2>ra/tna<e>1A
+¦ anything valuable or best of its kind (e. <ab>g.</ab> <s>putra-r˚</s>, an excellent son)<info lex="inh"/>
+<LEND>
+<L>174231<pc>864,2<k1>ratna<k2>ra/tna<e>1A
+¦ a magnet, loadstone, <ls>Kap.</ls>, <ab>Sch.</ab> (<ab>cf.</ab> <s>maRi</s>)<info lex="inh"/>
+<LEND>
+<L>174232<pc>864,2<k1>ratna<k2>ra/tna<e>1A
+¦ water, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>174233<pc>864,2<k1>ratna<k2>ra/tna<e>1A
+¦ = <s>ratna-havis</s>, <ls>ŚBr.</ls><info lex="inh"/>
+<LEND>
+<L>174234<pc>864,2<k1>ratna<k2>ra/tna<e>1B
+<s>ra/tna</s> ¦ <lex>m.</lex> (with <s>Bawwa</s>) <ab>N.</ab> of a man, <ls>Cat.</ls><info lex="m"/>
+<LEND>
+<L>174289<pc>864,3<k1>ratnatraya<k2>ratna—traya<e>3
+<s>ratna—traya</s> ¦ <lex>n.</lex> ‘<ab n="jewels">j˚</ab>-triad’, the three <ab n="jewels">j˚</ab> or excellent things (with <ns>Buddhists</ns>, <ab>viz.</ab> <s>budDa</s>, <s>Darma</s> and <s>saMGa</s>; or with <s1>Jaina</s1>s, <ab>viz.</ab> <s>samyag-darSana</s>, <s>samyag-jYAna</s> and <s>samyak-cAritra</s>)<info lex="n"/>
+<LEND>
+<L>228465<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2
+<s>sa/M-gata</s> ¦ <lex>mfn.</lex> come together, met, encountered, joined, united, <ls>AV.</ls> &c. &c.<info lex="m:f:n"/>
+<LEND>
+<L>228466<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2A
+¦ allied with, friendly to (<ab>instr.</ab> or <ab>comp.</ab>), <ls>Gaut.</ls>; <ls>Rājat.</ls><info lex="inh"/>
+<LEND>
+<L>228467<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2A
+¦ fitted together, apposite, proper, suitable, according with or fit for (<ab>comp.</ab>), <ls>Kāv.</ls>; <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>228468<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2A
+¦ contracted, shrunk up, <ls>MBh.</ls> (<ab>cf.</ab> <ab>comp.</ab>), in conjunction (as planets), <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>228469<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+<s>sa/M-gata</s> ¦ <lex>m.</lex> (<ab>scil.</ab> <s>saMDi</s>) an alliance or peace based on mutual friendship, <ls>Kām.</ls>; <ls>Hit.</ls><info lex="m"/>
+<LEND>
+<L>228470<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+¦ <ab>N.</ab> of a king (belonging to the <s1>Maurya</s1> dynasty), <ls>Pur.</ls><info lex="inh"/>
+<LEND>
+<L>228471<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+<s>sa/M-gata</s> ¦ (<s>am</s>), <lex>n.</lex> coming together, meeting with (<ab>instr.</ab> <ab>loc.</ab> <ab>gen.</ab>, or <ab>comp.</ab>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.<info lex="n"/>
+<LEND>
+<L>228472<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+¦ frequent meeting, intercourse, alliance, association, friendship or intimacy with (<ab>instr.</ab> <ab>gen.</ab>, or <ab>comp.</ab>), <ls>KaṭhUp.</ls>; <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>228473<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+¦ addiction or devotion to (<ab>gen.</ab>), <ls>Kāvyād.</ls><info lex="inh"/>
+<LEND>
+<L>228474<pc>1128,2<k1>saMgata<k2>sa/M-gata<e>2B
+¦ agreement, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>229587<pc>1134,3<k1>sattva<k2>sat—tva/<e>3
+<s>sat—tva/</s> ¦ See below.<info hui="a"/>
+<LEND>
+<L>229727<pc>1135,2<k1>sattva<k2>sat-tva/<e>2
+<s>sat-tva/</s> ¦ <lex>n.</lex> (<ab>ifc.</ab> <lex type="hwifc">f(<s>A</s>). </lex>) being, existence, entity, reality (<s>ISvara-s˚</s>, ‘the existence of a Supreme Being’), <ls>TS.</ls> &c. &c.<info lex="f#A:n"/><info hui="b"/>
+<LEND>
+<L>229728<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ true essence, nature, disposition of mind, character, <ls>PañcavBr.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>229729<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ spiritual essence, spirit, mind, <ls>MuṇḍUp.</ls>; <ls>Yājñ.</ls>; <ls>MBh.</ls>; <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>229730<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ vital breath, life, consciousness, strength of character, strength, firmness, energy, resolution, courage, self-command, good sense, wisdom, magnanimity, <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>229731<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ the quality of purity or goodness (regarded in the <s1>Sāṃkhya</s1> <ab>phil.</ab> as the highest of the three <s1>Guṇa</s1>s [<ab>q.v.</ab>] or constituents of <s1>Prakṛti</s1> because it renders a person true, honest, wise &c., and a thing pure, clean &c.), <ls>MaitrUp.</ls>; <ls>Mn.</ls>; <ls>Yājñ.</ls> &c., <ls>MBh.</ls>; <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>229732<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ material or elementary substance, entity, matter, a thing, <ls>Nir.</ls>; <ls>Prāt.</ls><info lex="inh"/>
+<LEND>
+<L>229733<pc>1135,2<k1>sattva<k2>sat-tva/<e>2A
+¦ a substantive, noun, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>229734<pc>1135,2<k1>sattva<k2>sat-tva/<e>2B
+<s>sat-tva/</s> ¦ <lex>m.</lex> <lex type="hw">n.</lex> a living or sentient being, creature, animal, <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="m:n"/>
+<LEND>
+<L>229735<pc>1135,2<k1>sattva<k2>sat-tva/<e>2B
+<s>sat-tva/</s> ¦ <lex>m.</lex> embryo, fetus, rudiment of life (see <s>-lakzaRA</s>)<info lex="m"/>
+<LEND>
+<L>229736<pc>1135,2<k1>sattva<k2>sat-tva/<e>2B
+¦ a ghost, demon, goblin, monster, <ls>R.</ls>; <ls>VarBṛS.</ls>; <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>229737<pc>1135,2<k1>sattva<k2>sat-tva/<e>2B
+¦ <ab>N.</ab> of a son of <s1>Dhṛtarāṣṭra</s1>, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>230480<pc>1138,2<k1>sattva<k2>sat-tva/<e>1
+<s>sat-tva/</s> ¦ See <pcol>p. 1135, col. 2</pcol>.<info hui="c"/>
+<LEND>
+<L>232986<pc>1152,1<k1>sam<k2>sam<h>1<e>1
+<hom>1.</hom> <s>sam</s> or <s>stam</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> <s>samati</s> or <s>stamati</s>, to be disturbed (<ab>accord.</ab> to some ‘to be undisturbed’; <ab>cf.</ab> √ <s>Sam</s>), <ls>Dhātup. xix, 82</ls>;
+<div n="to"/> <ab>cl.</ab> 10. <ab>P.</ab> <s>samayati</s> or <s>stamayati</s>, to be agitated or disturbed, <ls>Vop.</ls><info westergaard="zama,19.82,01.0558"/><info verb="root" cp="1P,10P"/>
+<LEND>
+<L>232987<pc>1152,1<k1>sam<k2>sa/m<h>2<e>1
+<hom>2.</hom> <s>sa/m</s> ¦ <lex>ind.</lex> (connected with <hom>7.</hom> <s>sa</s> and <hom>2.</hom> <s>sama</s>, and <ab>opp.</ab> to <hom>3.</hom> <s>vi</s>, <ab>q.v.</ab>) with, together with, along with, together, altogether (used as a preposition or prefix to verbs and verbal derivatives, like <lang>Gk.</lang> <gk>σύν</gk>, <lang>Lat.</lang> <etym>con</etym>, and expressing ‘conjunction’, ‘union’, ‘thoroughness’, ‘intensity’, ‘completeness’ <ab>e.g.</ab> <s>saM√ yuj</s>, ‘to join together’;
+<s>saM-√ DA</s>, ‘to place together’;
+<s>saM-Di</s>, ‘placing together’;
+<s>saM-√ tap</s>, ‘to consume utterly by burning’;
+<s>sam-ucCeda</s>, ‘destroying altogether, complete destruction’;
+in <lang>Ved.</lang> the verb connected with it has sometimes to be supplied, <ab>e.g.</ab> <s>A/po agni/m yaSa/saH sa/M hi/ pUrvI/H</s>, ‘for many glorious waters surrounded <s1>Agni</s1>’;
+it is sometimes prefixed to nouns in the sense of <hom>2.</hom> <s>sama</s>, ‘same’;
+<ab>cf.</ab> <s>samarTa</s>), <ls>RV.</ls> &c.;<info lex="ind"/>
+<LEND>
+<L>238107<pc>1184,3<k1>sarva<k2>sa/rva<e>1
+<s>sa/rva</s> ¦ <lex>mf(<s>A</s>)n.</lex> (perhaps connected with <s>sAra</s>, <ab>q.v.</ab>; inflected as a pronoun except <ab>nom.</ab> <ab>acc.</ab> <ab>sg.</ab> <lex type="hwinfo">n.</lex> <s>sarvam</s>, and serving as a model for a series of pronominals, <ab>cf.</ab> <s>sarva-nAman</s>) whole, entire, all, every (<lex type="hwinfo">m.</lex> <ab>sg.</ab> ‘every one’; <ab>pl.</ab> ‘all’; <lex type="hwinfo">n.</lex> <ab>sg.</ab> ‘everything’; sometimes strengthened by <s>viSva</s> [which if alone in <ls>RV.</ls> appears in the meaning ‘all’, ‘every’, ‘every one’] and <s>niKila</s>; <s>sarve'pi</s>, ‘all together’; <s>sarvaH ko'pi</s>, ‘every one so ever’; <s>gavAM sarvam</s>, ‘all that comes from cows’; <s>sarva</s> with a negation = ‘not any’, ‘no’, ‘none’ or ‘not every one’, ‘not everything’), <ls>RV.</ls> &c. &c.<info lexcat="LEXID=pron,STEM=sarva"/>
+<LEND>
+<L>238108<pc>1184,3<k1>sarva<k2>sa/rva<e>1A
+¦ of all sorts, manifold, various, different, <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>238109<pc>1184,3<k1>sarva<k2>sa/rva<e>1A
+¦ (with another adjective or in <ab>comp.</ab>; <ab>cf.</ab> below) altogether, wholly, completely, in all parts, everywhere, <ls>RV.</ls>; <ls>ChUp.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>238111<pc>1184,3<k1>sarva<k2>sa/rva<e>1B
+<s>sa/rva</s> ¦ <lex>m.</lex> (declined like a <ab>subst.</ab>) <ab>N.</ab> of <s1>Śiva</s1>, <ls>MBh.</ls><info lex="m"/>
+<LEND>
+<L>238112<pc>1184,3<k1>sarva<k2>sa/rva<e>1B
+¦ of <s1>Kṛṣṇa</s1>, <ls>Bhag.</ls><info lex="inh"/>
+<LEND>
+<L>238113<pc>1184,3<k1>sarva<k2>sa/rva<e>1B
+¦ of a <s1>Muni</s1>, <ls>Cat.</ls><info lex="inh"/>
+<LEND>
+<L>238114<pc>1184,3<k1>sarva<k2>sa/rva<e>1B
+¦ <ab>pl.</ab> <ab>N.</ab> of a people, <ls>MārkP.</ls><info lex="inh"/>
+<LEND>
+<L>238115<pc>1185,1<k1>sarva<k2>sa/rva<e>1B
+<s>sa/rva</s> ¦ <lex>n.</lex> water, <ls>Naigh. i, 12.</ls> <info lex="n"/>
+<LEND>
+<L>238115.1<pc>1185,1<k1>sarva<k2>sarva<e>1E
+<s>sarva</s> ¦ [<ab>cf.</ab> <lang>Gk.</lang> <gk>ὅλος</gk> for <gk>ὁλϝος</gk> <lang>Lat.</lang> <etym>salvus</etym>.]
+<LEND>
+<L>244299<pc>1215,1<k1>sidDa<k2>sidDa<h>1<e>2
+<hom>1.</hom> <s>sidDa</s> ¦ <lex>mfn.</lex> driven off, scared away, <ls>PañcavBr.</ls><info lex="m:f:n"/>
+<LEND>
+<L>244300<pc>1215,1<k1>sidDi<k2>sidDi<h>1<e>2
+<hom>1.</hom> <s>sidDi</s> ¦ <lex>f.</lex> driving off, putting aside, <ls>Yājñ.</ls><info lex="f"/>
+<LEND>
+<L>244302<pc>1215,1<k1>sidDa<k2>sidDa<h>2<e>2
+<hom>2.</hom> <s>sidDa</s> ¦ <lex>mfn.</lex> accomplished, fulfilled, effected, gained, acquired, <ls>MBh.</ls>; <ls>Ragh.</ls><info lex="m:f:n"/>
+<LEND>
+<L>244303<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ one who has attained his object, successful, <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>244304<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ one who has attained the highest object, thoroughly skilled or versed in (<ab>dat.</ab> or <ab>comp.</ab>), <ls>MBh.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>244305<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ perfected, become perfect, beatified, endowed with supernatural faculties (see <hom>2.</hom> <s>sidDi</s>), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244306<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ sacred, holy, divine, illustrious, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244307<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ hit (as a mark), <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>244308<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ prepared, cooked, dressed (as food), <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>244309<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ healed, cured, <ls>Pañcat.</ls><info lex="inh"/>
+<LEND>
+<L>244310<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ valid (as a rule in grammar See <s>as˚</s>)<info lex="inh"/>
+<LEND>
+<L>244311<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ admitted to be true or right, established, settled, proved, <ls>Pat.</ls>; <ls>Mn.</ls>; <ls>Sāṃkhyak.</ls>; <ls>Sarvad.</ls><info lex="inh"/>
+<LEND>
+<L>244312<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ resulting from, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244313<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ adjudicated, decided, terminated (as a lawsuit), <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244314<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ paid, liquidated, settled (as a debt), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244315<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ ready for payment (as money), <ls>Hit.</ls><info lex="inh"/>
+<LEND>
+<L>244316<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ well-known, notorious, celebrated (= <s>prasidDa</s>), <ls>ĀśvŚr.</ls>; <ls>R.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>244317<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ effective, powerful, miraculous, supernatural, <ls>Cāṇ.</ls>; <ls>Rājat.</ls>; <ls>Vet.</ls><info lex="inh"/>
+<LEND>
+<L>244319<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ subdued, brought into subjection (by magical powers), subject or obedient to (<ab>gen.</ab>), <ls>Pañcat.</ls>; <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>244320<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ peculiar, singular, <ls>Mālatīm.</ls><info lex="inh"/>
+<LEND>
+<L>244321<pc>1215,1<k1>sidDa<k2>sidDa<e>2A
+¦ invariable, unalterable, <ls>Pat.</ls><info lex="inh"/>
+<LEND>
+<L>244322<pc>1215,1<k1>sidDa<k2>sidDa<e>2B
+<s>sidDa</s> ¦ <lex>m.</lex> a <s1>Siddha</s1> or semidivine being of great purity and perfection and said to possess the eight supernatural faculties (see <hom>2.</hom> <s>sidDi</s>; <ab>accord.</ab> to some, the <s1>Siddha</s1>s inhabit, together with the <s1>Muni</s1>s &c., the <s1>Bhuvar-loka</s1> or atmosphere between the earth and heaven; <ab>accord.</ab> to <ls>VP.</ls> eighty-eight thousand of them occupy the regions of the sky north of the sun and south of the seven <s1>Ṛṣi</s1>s; they are regarded as immortal, but only as living to the end of a <s1>Kalpa</s1> [<ab>q.v.</ab>]; in the later mythology they are sometimes confused with the <s1>Sādhya</s1>s [<ab>q.v.</ab>] or take their place), <ls>ĀśvGṛ.</ls>; <ls>MBh.</ls> &c.<info lex="m"/>
+<LEND>
+<L>244323<pc>1215,1<k1>sidDa<k2>sidDa<e>2B
+¦ any inspired sage or prophet or seer (<ab>e.g.</ab> <s1>Vyāsa</s1>, <s1>Kapila</s1> &c.), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244324<pc>1215,1<k1>sidDa<k2>sidDa<e>2B
+¦ any holy personage or great saint (<ab>esp.</ab> one who has attained to one of the states of beatitude, <ab>cf.</ab> <s>sAlokya</s>), <ls>MBh.</ls>; <ls>Kāv.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>244325<pc>1215,1<k1>sidDa<k2>sidDa<e>2B
+¦ any great adept in magic or one who has acquired supernatural powers, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244326<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ (with <s1>Jaina</s1>s) a <s1>Jina</s1> or <s1>Arhat</s1><info lex="inh"/>
+<LEND>
+<L>244327<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ <ab>N.</ab> of the number 24 (<ab>cf.</ab> <s>jina</s>)<info lex="inh"/>
+<LEND>
+<L>244328<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ the 21st of the <ab>astron.</ab> <s1>Yoga</s1>s, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244329<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ a lawsuit, judicial trial (= <s>vyavahAra</s>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244330<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ <ab>N.</ab> of a <s1>Deva-gandharva</s1>, <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>244331<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ of a <s1>Rājarṣi</s1>, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244332<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ of a king, <ls>Rājat.</ls><info lex="inh"/>
+<LEND>
+<L>244333<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ of a brother of <s1>Jajja</s1>, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244334<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ of a <ns>Brāhman</ns>, <ls>Buddh.</ls><info lex="inh"/>
+<LEND>
+<L>244335<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ of an author, <ls>Cat.</ls><info lex="inh"/>
+<LEND>
+<L>244336<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ a kind of thorn-apple, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244337<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ another plant or a sort of hard sugar (= <s>guqa</s>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244338<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ (<ab>pl.</ab>) <ab>N.</ab> of a people, <ls>MBh.</ls>; <ls>VP.</ls><info lex="inh"/>
+<LEND>
+<L>244342<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+<s>sidDa</s> ¦ (<s>am</s>), <lex>n.</lex> magic, supernatural power, <ls>Pañcar.</ls><info lex="n"/>
+<LEND>
+<L>244343<pc>1215,2<k1>sidDa<k2>sidDa<e>2B
+¦ sea-salt, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244656<pc>1216,2<k1>sidDi<k2>sidDi<h>2<e>2
+<hom>2.</hom> <s>sidDi</s> ¦ <lex>f.</lex> (for <hom>1.</hom> See <pcol>p. 1215, col. 1</pcol>) accomplishment, performance, fulfilment, complete attainment (of any object), success, <ls>MBh.</ls>; <ls>Kāv.</ls> &c.<info lex="f"/>
+<LEND>
+<L>244657<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ the hitting of a mark (<ab>loc.</ab>), <ls>Kām.</ls><info lex="inh"/>
+<LEND>
+<L>244658<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ healing (of a disease), cure by (<ab>comp.</ab>), <ls>Yājñ.</ls><info lex="inh"/>
+<LEND>
+<L>244659<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ coming into force, validity, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244660<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ settlement, payment, liquidation (of a debt), <ls>Mn. viii, 47</ls><info lex="inh"/>
+<LEND>
+<L>244661<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ establishment, substantiation, settlement, demonstration, proof, indisputable conclusion, result, issue, <ls>RPrāt.</ls>; <ls>Up.</ls>; <ls>Sarvad.</ls><info lex="inh"/>
+<LEND>
+<L>244662<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ decision, adjudication, determination (of a lawsuit), <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244663<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ solution of a problem, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244664<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ preparation, cooking, maturing, maturity, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244665<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ readiness, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244666<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ prosperity, personal success, fortune, good luck, advantage, <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="inh"/>
+<LEND>
+<L>244667<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ supreme felicity, bliss, beatitude, complete sanctification (by penance &c.), final emancipation, perfection, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244668<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ vanishing, making one's self invisible, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244669<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ a magical shoe (supposed to convey the wearer wherever he likes), <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>244670<pc>1216,2<k1>sidDi<k2>sidDi<e>2A
+¦ the acquisition of supernatural powers by magical means or the <ab n="supposed">sup˚</ab> faculty so acquired (the eight usually enumerated are given in the following <s1>Śloka</s1>, <s>aRimA laGimA prA<srs/>ptiH prAkAmyam mahimA taTA . ISitvaM ca vaSitvaM ca taTA kAmA<srs/>vasAyitA</s> <pb n="1216,3"/>; sometimes 26 are added, <ab>e.g.</ab> <s>dUra-SravaRa</s>, <s>sarvajYa-tva</s>, <s>agni-stamBa</s> &c.), <ls>Sāṃkhyak.</ls>; <ls>Tattvas.</ls>; <ls>Sarvad.</ls><info lex="inh"/>
+<LEND>
+<L>244671<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ any unusual skill or faculty or capability (often in <ab>comp.</ab>), <ls>Pañcat.</ls>; <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>244672<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ skill in general, dexterity, art, <ls>Car.</ls><info lex="inh"/>
+<LEND>
+<L>244673<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ efficacy, efficiency, <ls>Kāv.</ls>; <ls>Pañcat.</ls><info lex="inh"/>
+<LEND>
+<L>244674<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ understanding, intellect, <ls>W.</ls><info lex="inh"/>
+<LEND>
+<L>244675<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ becoming clear or intelligible (as sounds or words), <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>244676<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ (in <ab>rhet.</ab>) the pointing out in the same person of various good qualities (not usually united), <ls>Sāh.</ls><info lex="inh"/>
+<LEND>
+<L>244677<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ (<ab>prob.</ab>) a work of art, <ls>Rājat. iii, 381</ls><info lex="inh"/>
+<LEND>
+<L>244678<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ a kind of medicinal root (= <s>fdDi</s> or <s>vfdDi</s>), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>244679<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ (in music) a <ab>partic.</ab> <s1>Śruti</s1>, <ls>Saṃgīt.</ls><info lex="inh"/>
+<LEND>
+<L>244680<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ a <ab>partic.</ab> <s1>Yoga</s1> (either the 16th or 19th), <ls>Col.</ls><info lex="inh"/>
+<LEND>
+<L>244681<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ Success or Perfection personified, <ls>MBh.</ls>; <ls>VarBṛS.</ls><info lex="inh"/>
+<LEND>
+<L>244682<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ <ab>N.</ab> of <s1>Durgā</s1>, <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>244683<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ of a daughter of <s1>Dakṣa</s1> and wife of <s1>Dharma</s1>, <ls>Pur.</ls><info lex="inh"/>
+<LEND>
+<L>244684<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ of the wife of <s1>Bhaga</s1> and mother of <s1>Mahiman</s1>, <ls>BhP.</ls><info lex="inh"/>
+<LEND>
+<L>244685<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ of a friend of <s1>Danu</s1>, <ls>Kathās.</ls><info lex="inh"/>
+<LEND>
+<L>244686<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ of one of the wives of <s1>Gaṇeśa</s1>, <ls>RTL. 215, 2</ls><info lex="inh"/>
+<LEND>
+<L>244687<pc>1216,3<k1>sidDi<k2>sidDi<e>2A
+¦ <ab>N.</ab> of <s1>Śiva</s1> (in this sense <ab>m.</ab>), <ls>MBh.</ls><info lex="inh"/>
+<LEND>
+<L>259776<pc>1284,3<k1>svAhA<k2>sv-A/hA<e>1
+<s>sv-A/hA</s> ¦ <lex>ind.</lex> (<ab>prob.</ab> <ab>fr.</ab> <hom>5.</hom> <s>su</s> and √ <s>ah</s>; <ab>cf.</ab> <s>dur-AhA</s>) hail! hail to! may a blessing rest on! (with <ab>dat.</ab>; an exclamation used in making oblations to the gods; with √ <s>kf</s> [<ab>ind.p.</ab> <s>-kA/ram</s>, or <s>-kftya</s>] and <ab>acc.</ab> ‘to pronounce the exclamation <s1>Svāhā</s1> over’), <ls>RV.</ls> &c. &c.<info lex="ind"/>
+<LEND>
+<L>259776.1<pc>1284,3<k1>svAhA<k2>sv-A/hA<e>1B
+<s>sv-A/hA</s> ¦ <lex>f.</lex> an oblation (offered to <s1>Agni</s1>, <s1>Indra</s1> &c.) or Oblation personified (as a daughter of <s1>Dakṣa</s1> and wife of <s1>Agni</s1>; she is thought to preside over burnt-offerings; her body is said to consist of the four <s1>Veda</s1>s, and her limbs are the six <s1>Aṅga</s1>s or members of the <s1>Veda</s1>; she is represented also as a wife of the <s1>Rudra</s1> <s1>Paśu-pati</s1>), <ls>RV.</ls>; &c.<info lex="f"/>
+<LEND>
+<L>260297<pc>1287,2<k1>han<k2>han<h>1<e>1
+<hom>1.</hom> <s>han</s> ¦ <ab>cl.</ab> 2. <ab>P.</ab> (<ls>Dhātup. xxiv, 2</ls>) <s>hanti</s>
+(3. <ab>du.</ab> <s>hata/H</s>, 3. <ab>pl.</ab> <s>Gnanti</s>;
+rarely <ab>Ā.</ab> <s>hate</s>, 3. <ab>pl.</ab> <s>Gnate</s>;
+and <ab>cl.</ab> 1. <s>hanati</s>, <lang>Ved.</lang> also <s>jiGnate</s>, <s>˚ti</s>;
+<ab>Pot.</ab> <s>hanyAt</s>, <ls>Br.</ls> also <s>ha/nIta</s>, <s>GnIta</s>;
+<ab>Impv.</ab> <s>jahi/</s>, <ls>TĀr.</ls> <s>hanDi/</s>;
+<ab>impf.</ab> <s>a/han</s>, <lang>Ved.</lang> and <lang>ep.</lang> also <s>ahanat</s>, <s>ahanan</s>, <s>aGnanta</s>;
+<ab>p.</ab> <s>jaGnat</s>, <s>GnamAna</s>, <ls>MBh.</ls>;
+<ab>pf.</ab> <s>jaGA/na</s>, <s>jaGnu/H</s>, <ls>Br.</ls> and <lang>ep.</lang> also <s>jaGne</s>, <s>˚nire</s>, <ab>Subj.</ab> <s>jaGa/nat</s>, <ls>RV.</ls>;
+<ab>p.</ab> <s>jaGniva/s</s>, <lang>Ved.</lang> also <s>jaGanvas</s>;
+<ab>aor.</ab> <s>ahAnIt</s>, <ls>JaimBr.</ls> [<ab>cf.</ab> √ <s>vaD</s>];
+<ab>fut.</ab> <s>hantA</s>, <ls>MBh.</ls>;
+<s>haMsyati</s>, <ls>ib.</ls>;
+<s>hanizya/ti</s>, <s>˚te</s>, <ls>AV.</ls> &c.;
+<ab>inf.</ab> <s>ha/ntum</s>, <lang>Ved.</lang> also <s>ha/ntave</s>, <s>˚tavE/</s>, <s>˚toH</s>;
+<ab>ind.p.</ab> <s>hatvA/</s>, <lang>Ved.</lang> also <s>˚tvI/</s>, <s>˚tvAya</s>, <s>-hatya</s>;
+<s>-hanya</s>, <ls>MBh.</ls>;
+<s>-GA/tam</s>, <ls>Br.</ls> &c.),
+<div n="to"/>to strike, beat (also a drum), pound, hammer (<ab>acc.</ab>), strike &c. upon (<ab>loc.</ab>), <ls>RV.</ls> &c. &c.;
+<div n="to"/>to smite, slay, hit, kill, mar, destroy, <ls>ib.</ls>;
+<div n="to"/>to put to death, cause to be executed, <ls>Mn.</ls>; <ls>Hit.</ls>;
+<div n="to"/>to strike off, <ls>Kathās.</ls>;
+<div n="to"/>to ward off, avert, <ls>MBh.</ls>;
+<div n="to"/>to hurt, wound (the heart), <ls>R.</ls>;
+<div n="to"/>to hurl (a dart) upon (<ab>gen.</ab>), <ls>RV.</ls>;
+<div n="to"/> (in <ab>astron.</ab>) to touch, come into contact, <ls>VarBṛS.</ls>;
+<div n="to"/>to obstruct, hinder, <ls>Rājat.</ls>;
+<div n="to"/>to repress, give up, abandon (anger, sorrow &c.), <ls>Kāv.</ls>; <ls>BhP.</ls>;
+<div n="to"/> (?) to go, move, <ls>Naigh. ii, 14</ls> :
+<div n="vp"/><ab>Pass.</ab> <s>hanya/te</s> (<lang>ep.</lang> also <s>˚ti</s>; <ab>aor.</ab> <s>avaDi</s> or <s>aGAni</s>),
+<div n="to"/>to be struck or killed, <ls>RV.</ls> &c. &c.:
+<div n="vp"/><ab>Caus.</ab> <s>GAtayati</s>, <s>˚te</s> (properly a <ab>Nom.</ab> <ab>fr.</ab> <s>GAta</s>, <ab>q.v.</ab>; <ab>aor.</ab> <s>ajIGatat</s> or <s>ajIGanat</s>),
+<div n="to"/>to cause to be slain or killed, kill, slay, put to death, punish, <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to notify a person's death (<s>kaMsaM GAtayati</s> = <s>kaMsa-vaDam Acazwe</s>), <ls>Pāṇ. iii, 1, 26</ls>, <ab>Vārtt.</ab> 6 <ls>Pat.</ls>;
+<div n="to"/>to mar, destroy, <ls>MBh.</ls>; <ls>Pañcat.</ls> (<ab>v.l.</ab>) :
+<div n="vp"/><ab>Desid.</ab> <s>ji/GAMsati</s>, <s>˚te</s> (<ab>Pot.</ab> <s>jiGAMsIyat</s>, <ls>MBh.</ls>; <ab>impf.</ab> <s>ajiGAMsIH</s>, <ls>ŚBr.</ls>),
+<div n="to"/>to wish to kill or destroy, <ls>RV.</ls> &c. &c.:
+<div n="vp"/><ab>Intens.</ab> <s>ja/NGanti</s> (<ls>RV.</ls>; <ab>p.</ab> <s>jaNGanat</s>, <s>ja/NGnat</s> or <s>Ga/niGnat</s>), <s>jaNGanyate</s> (with <ab>pass.</ab> sense, <ls>MuṇḍUp.</ls>), <s>jeGnIyate</s> (<ls>Pāṇ. vii, 4, 31</ls>), to strike = tread upon (<ab>loc.</ab> or <ab>acc.</ab>), <ls>RV.</ls>;
+<div n="to"/>to slay, kill, <ls>ib.</ls>;
+<div n="to"/>to dispel (darkness), destroy (evil, harm), <ls>ib.</ls>;
+<div n="to"/>to hurt, injure, wound, <ls>MuṇḍUp.</ls> <info westergaard="hana,24.2,02.0002"/><info whitneyroots="han,202"/><info verb="genuineroot" cp="2P,2Ā,1"/>
+<LEND>
+<L>260297.1<pc>1287,2<k1>han<k2>han<e>1E
+<s>han</s> ¦ [<ab>cf.</ab> <lang>Gk.</lang> <gk>θείνω</gk>, <gk>θάνατος</gk>; <gk>ϕόνος</gk>, <gk>ἔπεϕνον</gk> <gk>πέϕαται</gk>; <lang>Lat.</lang> <etym>de-fendere</etym>, <etym>of-fendere</etym>; <lang>Lit.</lang> <etym>genu</etym>, <etym>gíti</etym>; <lang>Slav.</lang> <etym>gǔnati</etym>.]
+<LEND>
+<L>260418<pc>1287,3<k1>han<k2>han<h>2<e>2
+<hom>2.</hom> <s>han</s> ¦ <lex>mf(<s>GnI</s>)n.</lex> killing, a killer, slayer (only <ab>ifc.</ab>; see <s>ari-</s>, <s>tamo-han</s> &c.)<info lex="m:f#GnI:n"/>
+<LEND>
+<L>260675<pc>1289,1<k1>hara<k2>hara<e>1
+<s>hara</s> ¦ <lex>mf(<s>A</s>, rarely <s>I</s>)n.</lex> (only <ab>ifc.</ab>; <ab>fr.</ab> √ <hom>1.</hom> <s>hf</s>) bearing, wearing, taking, conveying, bringing (see <s>kavaca-</s>, <s>vArttA-h˚</s>), taking away, carrying off, removing, destroying (see <s>bala-</s>, <s>Sakti-h˚</s>)<info lex="m:f#A:f#I:n"/><info hui="a"/>
+<LEND>
+<L>260676<pc>1289,1<k1>hara<k2>hara<e>1A
+¦ receiving, obtaining (see <s>aMSa-h˚</s>)<info lex="inh"/>
+<LEND>
+<L>260677<pc>1289,1<k1>hara<k2>hara<e>1A
+¦ ravishing, captivating (see <s>mano-h˚</s>)<info lex="inh"/>
+<LEND>
+<L>260678<pc>1289,1<k1>hara<k2>hara<e>1B
+<s>hara</s> ¦ <lex>m.</lex> ‘Seizer’, ‘Destroyer’, <ab>N.</ab> of <s1>Śiva</s1>, <ls>ĀśvGṛ.</ls>; <ls>Mn.</ls>; <ls>MBh.</ls> &c.<info lex="m"/>
+<LEND>
+<L>260679<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ of a <s1>Dānava</s1>, <ls>MBh.</ls>; <ls>Hariv.</ls><info lex="inh"/>
+<LEND>
+<L>260680<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ of a monkey, <ls>R.</ls><info lex="inh"/>
+<LEND>
+<L>260681<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ of various authors &c., <ls>Cat.</ls><info lex="inh"/>
+<LEND>
+<L>260682<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ (in <ab>arithm.</ab>) a divisor, <ls>Col.</ls><info lex="inh"/>
+<LEND>
+<L>260683<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ the denominator of a fraction, division, <ls>ib.</ls><info lex="inh"/>
+<LEND>
+<L>260684<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ a stallion (?), <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>260685<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ an ass, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>260686<pc>1289,1<k1>hara<k2>hara<e>1B
+¦ fire, <ls>L.</ls><info lex="inh"/>
+<LEND>
+<L>263546.1<pc>1301,2<k1>hUm<k2>hUm<e>1
+{{Lbody=263546}}
+<LEND>
+<L>263614<pc>1302,1<k1>hUm<k2>hUm<e>1
+<s>hUm</s> ¦ <lex>ind.</lex> an exclamation or interjection &c.<info lex="ind"/><info hui="b"/>
+<LEND>
+<L>263614.1<pc>1302,1<k1>hUm<k2>hUm<e>1A
+¦ See <s>hum</s>.<info lex="inh"/>
+<LEND>
+<L>263626<pc>1302,1<k1>hf<k2>hf<h>1<e>1
+<hom>1.</hom> <s>hf</s> ¦ <ab>cl.</ab> 1. <ab>P.</ab> <ab>Ā.</ab> (<ls>Dhātup. xxii, 2</ls>) <s>ha/rati</s>, <s>˚te</s> (once in <ls>RV.</ls> <s>harmi</s>, and once in <ab>Sch.</ab> on <ls>ĀpŚr.</ls> <s>-jiharti</s>; <ab>pf.</ab> <ab>P.</ab> <s>jahAra</s>, <s>jaha/rTa</s>, <s>jahruH</s> [<s>-jaharuH</s> ?] <ls>AV.</ls> &c.; <ab>Ā.</ab> <s>jahre</s>, <ls>Br.</ls> &c.; <ab>aor.</ab> <s>ahAr</s>, <s>ahfTAs</s>, <ls>AV.</ls>; <ls>Br.</ls>; <s>ahArzIt</s>, <ls>RV.</ls> &c. &c.; 3. <ab>pl.</ab> <ab>Ā.</ab> <s>ahfzata</s>, <ls>RV.</ls>; <ab>Prec.</ab> <s>hriyAt</s>, <s>hfzIzwa</s> <ab>Gr.</ab>; <ab>fut.</ab> <s>hartA</s>, <ls>Br.</ls> &c.; <s>harizyati</s>, <s>˚te</s>, <ls>ib.</ls>; <ab>Cond.</ab> <s>aharizyat</s>, <ls>ib.</ls>; <ab>inf.</ab> <s>ha/rtum</s>, <s>˚tos</s>, <s>˚tave</s>, <s>˚tavE/</s>, <ls>ib.</ls>; <s>haritum</s>, <ls>R.</ls>; <ab>ind.p.</ab> <s>hftvA</s>, <s>-hA/ram</s>, <ls>Br.</ls> &c.; <s>-hf/tya</s>, <ls>AV.</ls> &c.),
+<div n="to"/>to take, bear, carry in or on (with <ab>instr.</ab>), carry, convey, fetch, bring, <ls>RV.</ls> &c. &c.;
+<div n="to"/>to offer, present (<ab>esp.</ab> with <s>balim</s>), <ls>AV.</ls> &c. &c.;
+<div n="to"/>to take away, carry off, seize, deprive of, steal, rob, <ls>ib.</ls>;
+<div n="to"/>to shoot or cut or hew off, sever (the head or a limb), <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to remove, destroy, dispel, frustrate, annihilate, <ls>ib.</ls>;
+<div n="to"/>to turn away, avert (the face), <ls>Ratnāv.</ls>; <ls>Śiś.</ls>;
+<div n="to"/> <ab>Ā.</ab> (older and more correct than <ab>P.</ab>), to take to one's self, appropriate (in a legitimate way), come into possession of (<ab>acc.</ab>), receive (as an heir), raise (tribute), marry (a girl), <ls>ŚBr.</ls>; <ls>GṛŚrS.</ls> &c.;
+<div n="to"/>to master, overpower, subdue, conquer, win, win over (also by bribing), <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to outdo, eclipse, surpass, <ls>Bālar.</ls>;
+<div n="to"/>to enrapture, charm, fascinate, <ls>MBh.</ls>; <ls>R.</ls> &c.;
+<div n="to"/>to withhold, withdraw, keep back, retain, <ls>Yājñ.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to protract, delay (with <s>kAlam</s>, ‘to gain time’), <ls>AitBr.</ls>; <ls>ĀśvŚr.</ls>; <ls>Kathās.</ls>;
+<div n="to"/> (in <ab>arithm.</ab>) to divide, <ls>VarBṛS.</ls>; <ls>Gol.</ls> :
+<div n="vp"/><ab>Pass.</ab> <s>hriya/te</s> (<lang>ep.</lang> also <s>˚ti</s>; <ab>aor.</ab> <s>ahAri</s>),
+<div n="to"/>to be taken or seized &c., <ls>AV.</ls> &c. &c.:
+<div n="vp"/><ab>Caus.</ab> <s>hArayati</s>, <s>˚te</s> (<ab>aor.</ab> <s>ajIharat</s>; <ab>Pass.</ab> <s>hAryate</s>),
+<div n="to"/>to cause to be taken or carried or conveyed or brought by (<ab>instr.</ab> or <ab>acc.</ab>; <ab>cf.</ab> <ls>Pāṇ. i, 4, 53</ls>, <ab>Sch.</ab>) or to (<ab>dat.</ab>), <ls>Mn.</ls>; <ls>MBh.</ls> &c.;
+<div n="to"/>to cause to be taken away, appropriate, seize, rob, <ls>Kathās.</ls>;
+<div n="vp"/> to have taken from one's self, be deprived of, lose (<ab>esp.</ab> at play), <ls>Kāv.</ls>; <ls>Kathās.</ls>; (<s>harayate</s>) See <s>pra-√ hf</s>;
+<div n="to"/> (<s>hArApayati</s>), to lose (at play), <ls>Pañcad.</ls> :
+<div n="vp"/><ab>Desid.</ab> <s>ji/hIrzati</s>, <s>˚te</s> (<ab>cf.</ab> <s>jihIrzA</s>, <s>˚zu</s>), to wish to take to one's self or appropriate, covet, desire, long for, <ls>AV.</ls> &c. &c.;
+<div n="to"/> (with <s>kAlam</s>), to wish to gain time, <ls>MBh.</ls> :
+<div n="vp"/><ab>Intens.</ab> <s>jehrIyate</s>; <s>jarharIti</s>, <s>jarIharIti</s> or <s>jariharIti</s>, <s>jarharti</s>, <s>jarIharti</s> or <s>jariharti</s> (<ab>cf.</ab> <s>saM-√ hf</s>) <ab>Gr.</ab> [<ab>cf.</ab> <lang>Gk.</lang> <gk>χείρ</gk>.]<info westergaard="hfY,22.2,01.0628"/><info whitneyroots="hf1,207"/><info verb="genuineroot" cp="1P,1Ā"/>
+<LEND>
+<L>263627<pc>1302,1<k1>hara<k2>hara<e>2
+<s>hara</s> ¦ &c. See <ab>p.</ab> 1289.<info hui="b"/>
+<LEND>
+<L>263654<pc>1302,2<k1>hf<k2>hf<h>2<e>1
+<hom>2.</hom> <s>hf</s> or <s>hF</s> ¦ <ab>cl.</ab> 9. <ab>Ā.</ab> <s>hfRIte</s> (only <ab>p.</ab> <s>hfRAna/</s>, <ls>RV. i, 25, 2</ls> &c.; <ab>Pot.</ab> <s>[aBi]-hfRITAH</s>, <ls>ib.</ls> <ls n="RV.">viii, 2, 19</ls>, and [?] <s>ahfRAt</s>, <ls>ŚāṅkhBr. xxiii, 4</ls>), to be angry or wroth.<info whitneyroots="hf2,207"/><info verb="genuineroot" cp="9Ā"/>
+<LEND>

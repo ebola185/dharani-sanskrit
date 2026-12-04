@@ -369,6 +369,83 @@ def resplit(
     typer.echo(f"已存檔。執行 mantra align {v['mantra_id']} 查看新的對照表。")
 
 
+@app.command("setup-lexicon")
+def setup_lexicon(
+    source: str = typer.Option("", "--from", help="已下載的 mw.txt 路徑（省略則自動從 GitHub 下載，約 50 MB）"),
+) -> None:
+    """下載 Monier-Williams 梵英字典並建成本機 SQLite（詞法分析與連音拆解需要）。"""
+    from pathlib import Path
+
+    from mantra.morphology.lexicon import MW_CITATION, MW_DB, MW_TXT, MW_URL, build_lexicon, download_mw
+
+    txt = Path(source) if source else MW_TXT
+    if not txt.exists():
+        typer.echo(f"下載 Monier-Williams 字典：{MW_URL}\n（約 50 MB，請稍候…）")
+        try:
+            download_mw(txt)
+        except OSError as e:
+            typer.echo(f"✗ 下載失敗：{e}\n可以用瀏覽器開上面的網址存成 mw.txt，再執行 mantra setup-lexicon --from mw.txt", err=True)
+            raise typer.Exit(code=1)
+    typer.echo(f"建立字典資料庫：{MW_DB}（約 10–60 秒）")
+    n = build_lexicon(txt, MW_DB)
+    typer.echo(f"✓ 完成，共 {n:,} 筆詞條。\n出處：{MW_CITATION}")
+
+
+def _analyzer():
+    from mantra.morphology.analyzer import Analyzer
+    from mantra.morphology.lexicon import MW_DB, Lexicon
+
+    if not MW_DB.exists():
+        typer.echo("⚠ 尚未安裝字典，只能查咒語用語表。請先執行：mantra setup-lexicon", err=True)
+        return Analyzer(None)
+    return Analyzer(Lexicon(MW_DB))
+
+
+@app.command()
+def analyze(
+    words: list[str] = typer.Argument(..., help="一個或多個 IAST 詞，如 gate bodhi svāhā"),
+    top: int = typer.Option(5, "--top", help="每個詞最多列出幾種解析"),
+) -> None:
+    """詞法分析：詞幹、詞性、格／數／性或動詞形式、字義（列出所有可能）。"""
+    an = _analyzer()
+    for w in words:
+        results = an.analyze(w)
+        typer.echo(f"■ {w}")
+        if not results:
+            typer.echo("  （字典中找不到，可能是非梵語的咒語音節或拼法不同）")
+        for i, a in enumerate(results[:top], 1):
+            typer.echo(f"  {i}. {a.stem}［{a.pos}］{a.grammar}　信心 {a.confidence:.2f}（來源：{a.source}）")
+            if a.zh:
+                typer.echo(f"     中文：{a.zh}")
+            if a.en:
+                typer.echo(f"     英文：{a.en}")
+            if a.note:
+                typer.echo(f"     說明：{a.note}")
+        if len(results) > top:
+            typer.echo(f"  …另有 {len(results) - top} 種解析（用 --top 顯示更多）")
+
+
+@app.command()
+def sandhi(
+    text: str = typer.Argument(..., help="IAST，如 pārasaṃgate 或 namoratnatrayāya"),
+    top: int = typer.Option(3, "--top", help="列出前幾名的拆法"),
+    whole: bool = typer.Option(False, "--whole", help="把空白也去掉，整段一起拆"),
+) -> None:
+    """拆解連音（sandhi），列出最合理的前幾種切分與套用的規則。"""
+    from mantra.sandhi.splitter import SandhiSplitter
+
+    sp = SandhiSplitter(_analyzer())
+    tokens = [text] if whole else text.split()
+    for tok in tokens:
+        typer.echo(f"■ {tok}")
+        for i, r in enumerate(sp.split(tok, top), 1):
+            typer.echo(f"  {i}. {' + '.join(r.fine or r.words)}　（分數 {min(r.score, 1):.2f}）")
+            for rule in r.rules + r.fine_rules:
+                typer.echo(f"     規則：{rule}")
+            if r.unknown:
+                typer.echo(f"     字典查不到：{', '.join(r.unknown)}")
+
+
 @app.command()
 def reconstruct(mantra_id: int) -> None:
     """還原 IAST、拆解連音、詞法分析。"""
