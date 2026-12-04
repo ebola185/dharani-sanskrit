@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "_macros.html" import iast_keys %}
+{% set active = "home" %}
+{% block title %}{{ m.name }}｜咒語研究工具{% endblock %}
+{% block content %}
+{% set n_sel = versions | selectattr("selected") | list | length %}
+{% set done = data and data.segments | selectattr("chosen") | list | length %}
+<p class="small"><a href="/">← 我的咒語</a></p>
+<h1>{{ m.name }}</h1>
+<details class="small"><summary>改名稱</summary>
+  <form method="post" action="/m/{{ m.id }}/rename" class="row" style="max-width:32em;margin:.4em 0">
+    <input type="text" name="name" value="{{ m.name }}"><button class="btn small" type="submit">儲存</button></form>
+</details>
+<div class="steps">
+  <span class="done">① 找到 {{ versions | length }} 個版本</span>
+  <span class="{{ 'done' if n_sel }}">② 納入 {{ n_sel }} 個比較</span>
+  <span class="{{ 'done' if done }}">③ {% if done %}已還原 {{ done }} 句{% else %}尚未還原{% endif %}</span>
+  <span>④ 檢查、修正、看報告</span>
+</div>
+
+{% if running %}
+<div class="warn"><span class="spinner"></span>{{ running.title }}正在進行中。<a href="/job/{{ running.id }}">看進度</a></div>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/m/{{ m.id }}/reconstruct" data-busy="開始還原…">
+    <div class="row">
+      <button class="btn big" type="submit" {{ 'disabled' if not n_sel }}>{% if done %}重新還原{% else %}開始還原{% endif %}</button>
+      <a class="btn big light" href="/m/{{ m.id }}/report" target="_blank">開啟完整報告</a>
+      <a class="btn light" href="/m/{{ m.id }}/report?download=1">下載報告檔</a>
+    </div>
+    <p class="small muted" style="margin:.5em 0 0">還原＝分句、跨版本對齊、逐句推測梵語。重新還原不會刪掉你的人工修正。</p>
+    <details class="small"><summary>還原選項</summary>
+      <label><input type="checkbox" name="llm" {{ 'disabled' if not llm_ok }}> 規則法信心偏低的句子，請 Claude 補充推測（會產生 API 費用；{{ llm_msg }}{% if not llm_ok %}，<a href="/settings">到設定</a>{% endif %}）</label><br>
+      <label><input type="checkbox" name="rules_only"> 不用已知梵本對照，只看規則法（用來檢驗規則）</label>
+    </details>
+  </form>
+</div>
+
+<h2 id="versions">版本（{{ n_sel }} / {{ versions | length }} 納入比較）</h2>
+<form method="post" action="/m/{{ m.id }}/versions" class="card">
+  <p class="small"><a href="#" onclick="toggleAll('keep',true);return false">全選</a>・<a href="#" onclick="toggleAll('keep',false);return false">全不選</a>　勾選後按「更新」。</p>
+  <table>
+    <tr><th>納入</th><th>經號</th><th>經名・譯者</th><th>相似度</th><th>原文</th><th></th></tr>
+    {% for v in versions %}
+    <tr class="{{ '' if v.selected else 'off' }}">
+      <td><input type="checkbox" name="keep" value="{{ v.id }}" {{ 'checked' if v.selected }}></td>
+      <td><b>{{ v.work }}</b><div class="muted small">版本 {{ v.id }}</div></td>
+      <td>《{{ v.title }}》<div class="muted small">{{ v.byline if v.dynasty and v.byline.startswith(v.dynasty) else v.dynasty ~ " " ~ v.byline }}</div><div class="muted small">{{ v.citation }}</div></td>
+      <td>{{ "%.2f" | format(v.score or 0) }}</td>
+      <td class="small"><details><summary>{{ v.text[:30] }}…</summary>{{ v.text }}</details></td>
+      <td class="small"><a href="/v/{{ v.id }}/split">調整分句</a>{% if v.manual_splits %}<br><span class="muted">（已手動）</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><button class="btn" type="submit">更新納入的版本</button></p>
+</form>
+
+<h2 id="sentences">逐句結果</h2>
+{% if not data %}
+<p class="muted">請先勾選至少一個版本。</p>
+{% elif not done %}
+<div class="card">還沒還原。按上面的「開始還原」，完成後每句的梵語推測、對照與修正工具會出現在這裡。</div>
+{% else %}
+<div class="warn small">梵語是<b>學術推測</b>：漢字音譯 → 梵語不是一對一的確定轉換。
+  <span class="badge b-reference">已知對照</span> 有梵本出處；<span class="badge b-rule">規則推測</span> 由音韻規則推算；
+  <span class="badge b-llm">LLM 推測</span> 由 Claude 提出；<span class="badge b-human">人工修正</span> 你改的。
+  信心分數只用來排序；左邊有黃線的句子信心偏低，最值得檢查。</div>
+<p class="legend small">版本對照圖例：{% for k in ["sound", "subst", "insert", "delete"] %}<span class="{{ k }}">{{ diff_labels[k] }}</span>{% endfor %}　{{ gap_mark }}＝缺字　<span class="order">↕</span>＝順序不同</p>
+<div class="card"><div class="small muted">全文 IAST</div><div class="iast big">{{ data.full_iast }}</div></div>
+
+{% for s in data.segments %}
+{% set c = s.chosen %}
+<section class="seg {{ 'low' if c and c.source in ('rule', 'llm') and c.score < 0.6 }}" id="seg-{{ s.index }}">
+  <h3>第 {{ s.index }} 句 <span class="hz">{{ s.text }}</span>
+    {% if c %}<span class="iast big">{{ c.text }}</span><span class="badge b-{{ c.source }}">{{ source_label[c.source] }}</span>
+    <span class="muted small">信心 {{ "%.2f" | format(c.score) }}</span>{% endif %}</h3>
+  <div class="kv">
+    <div>版本對照</div>
+    <div><table class="vers">{% for v in s.versions %}<tr><td>{{ v.name }}{% if v.is_ref %}＊{% endif %}</td><td class="{{ 'ref' if v.is_ref }}">{{ v.html | safe }}</td></tr>{% endfor %}</table></div>
+    {% if s.notes %}<div>夾注</div><div>{% for n in s.notes %}({{ n }}){% endfor %}</div>{% endif %}
+    {% if c %}
+    <div>依據</div><div class="small">{{ c.rationale }}
+      {% if c.syllables %}<details><summary>逐字音節</summary><ul class="small">{% for h, syl, b in c.syllables %}<li><b>{{ h }} → {{ syl }}</b>：{{ b }}</li>{% endfor %}</ul></details>{% endif %}</div>
+    {% if s.split | length > 1 %}<div>連音拆解</div><div><span class="iast">{{ s.split | join(" + ") }}</span>
+      {% if s.split_rules %}<div class="small muted">{{ s.split_rules | join("；") }}</div>{% endif %}</div>{% endif %}
+    <div>詞法</div>
+    <div class="small">{% for w in s.words %}<div><span class="iast">{{ w.word }}</span>：{% if w.readings %}{% set a = w.readings[0] %}{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% endif %}{% if a.en %}<span class="muted"> {{ a.en[:80] }}</span>{% endif %}
+        {% for b in w.readings[1:] %}<div class="muted" style="margin-left:1.2em">或：{{ b.stem }}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
+      {% else %}<span class="muted">字典查不到（可能是非梵語的咒語音節）</span>{% endif %}</div>{% endfor %}</div>
+    <div>注音</div><div>{{ s.zhuyin }}</div>
+    <div>天城體</div><div class="deva">{{ s.deva }}</div>
+    <div>悉曇體</div><div class="sidd">{{ s.siddham }}</div>
+    {% endif %}
+    <div>出處</div><div class="small">{{ s.citation }}</div>
+    {% if s.segment_id %}
+    <div>修正</div>
+    <div>
+      {% if s.others %}
+      <div class="small muted">其他候選（按「採用」改用這個）：</div>
+      <ul class="cands small">
+        {% for o in s.others %}<li><span class="iast">{{ o.text }}</span><span class="badge b-{{ o.source }}">{{ source_label[o.source] }}</span><span class="muted">信心 {{ "%.2f" | format(o.score) }}</span>
+          <form method="post" action="/seg/{{ s.segment_id }}/edit"><input type="hidden" name="iast" value="{{ o.text }}"><input type="hidden" name="note" value="從候選中選用（原為{{ source_label[o.source] }}，信心 {{ '%.2f' | format(o.score) }}）"><button class="btn small light" type="submit">採用</button></form>
+          <span class="muted">{{ o.rationale[:100] }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <form method="post" action="/seg/{{ s.segment_id }}/edit" class="editbox">
+        <div class="row"><input type="text" class="iast-input" name="iast" value="{{ c.text if c }}" placeholder="正確的 IAST，詞間用空白">
+          <input type="text" name="note" placeholder="理由或出處（可不填）" style="flex:1;min-width:12em">
+          <button class="btn small" type="submit">儲存修正</button></div>
+        {{ iast_keys() }}
+      </form>
+      {% if c and c.source == "human" %}
+      <form method="post" action="/seg/{{ s.segment_id }}/undo" style="margin-top:.4em"><button class="btn small light" type="submit">撤銷這句的人工修正</button></form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

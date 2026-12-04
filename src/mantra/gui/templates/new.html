@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set active = "new" %}
+{% block content %}
+<h1>找新的咒語</h1>
+<div class="card">
+<form method="post" action="/new" data-busy="開始搜尋…">
+  <p>輸入下面任一種：</p>
+  <ul class="small">
+    <li><b>咒語名稱</b>，例如 心經咒、大悲咒（名稱需在別名表中）</li>
+    <li><b>一段咒文</b>，例如 揭帝揭帝般羅揭帝</li>
+    <li><b>CBETA 位置</b>，例如 T0251:0848c21（經號:行號）</li>
+  </ul>
+  <div class="row"><input type="text" name="query" value="{{ query }}" placeholder="咒語名稱、咒文或位置" autofocus required>
+    <button class="btn big" type="submit">開始搜尋</button></div>
+  <p class="chips small">範例：{% for e in examples %}<a href="?query={{ e | urlencode }}">{{ e }}</a>{% endfor %}</p>
+  <details><summary>進階選項</summary>
+    <div class="kv small" style="max-width:36em;margin-top:.5em">
+      <div>相似度門檻</div><div><input type="number" name="threshold" value="0.5" min="0" max="1" step="0.05" style="width:7em"> 越低找到越多，但雜訊也越多</div>
+      <div>最多檢查卷數</div><div><input type="number" name="max_fetch" value="40" min="1" max="300" style="width:7em"> 每卷約 1 秒</div>
+      <div>離線</div><div><label><input type="checkbox" name="offline"> 只用之前抓過的資料（不連網）</label></div>
+    </div>
+  </details>
+</form>
+</div>
+<p class="muted small">搜尋會連到 CBETA 並抓取相關經卷，依數量需要幾十秒到幾分鐘，畫面會顯示進度。</p>
+{% endblock %}

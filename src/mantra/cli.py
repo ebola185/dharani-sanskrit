@@ -20,34 +20,19 @@ def version() -> None:
 @app.command("check-cbeta")
 def check_cbeta() -> None:
     """測試這台電腦能否連到 CBETA API 與 GitHub 上的 CBETA XML。"""
-    import httpx
+    from mantra.service import check_cbeta as run_checks
 
-    from mantra.cbeta import endpoints as ep
-
-    checks = [
-        ("CBETA API 搜尋", ep.SEARCH, {"q": "揭帝揭帝", "rows": 1}),
-        ("CBETA API 經目", ep.WORKS, {"work": "T0251"}),
-        ("GitHub CBETA XML", f"{ep.XML_P5_RAW}/T/T08/T08n0251.xml", None),
-    ]
     ok_all = True
-    with httpx.Client(headers={"User-Agent": ep.USER_AGENT}, timeout=20) as client:
-        for name, url, params in checks:
-            try:
-                r = client.get(url, params=params)
-                ok = r.status_code == 200
-                detail = f"HTTP {r.status_code}"
-            except httpx.HTTPError as e:
-                ok, detail = False, type(e).__name__
-            ok_all &= ok
-            typer.echo(f"{'✓' if ok else '✗'} {name}：{detail}")
+    for name, ok, detail in run_checks():
+        ok_all &= ok
+        typer.echo(f"{'✓' if ok else '✗'} {name}：{detail}")
     raise typer.Exit(code=0 if ok_all else 1)
 
 
 def _client(offline: bool = False, refresh: bool = False):
-    from mantra.cbeta.client import CbetaClient
-    from mantra.cbeta.http import CachedHttp
+    from mantra.service import client
 
-    return CbetaClient(CachedHttp(offline=offline, refresh=refresh))
+    return client(offline=offline, refresh=refresh)
 
 
 def _fail(e: Exception) -> None:
@@ -187,18 +172,15 @@ def find_variants(
     """找出同一咒語在各經典的版本，勾選後存進資料庫。"""
     from mantra.cbeta.http import FetchError
     from mantra.db import DB
-    from mantra.variants.finder import VariantFinder, resolve_seed
+    from mantra.service import find_variants as run_find, save_variants
 
-    client = _client(offline=offline)
     try:
-        seed = resolve_seed(query, client)
+        result = run_find(query, threshold=threshold, max_fetch=max_fetch, rows=rows, offline=offline,
+                          progress=lambda m: typer.echo(f"  … {m}", err=True))
     except (FetchError, ValueError) as e:
         _fail(e)
-    typer.echo(f"基準版本：{seed.source}\n  {seed.raw}\n")
-    finder = VariantFinder(client, rows=rows, max_fetch=max_fetch, threshold=threshold,
-                           progress=lambda m: typer.echo(f"  … {m}", err=True))
-    cands = finder.find(seed)
-    for line in finder.log:
+    cands = result.candidates
+    for line in result.log:
         typer.echo(f"  ! {line}", err=True)
     if not cands:
         typer.echo("沒有找到相似度超過門檻的版本。")
@@ -221,15 +203,7 @@ def find_variants(
     if not chosen:
         typer.echo("沒有選任何版本，未存檔。")
         raise typer.Exit(code=1)
-    db = DB()
-    mid = db.add_mantra(name or seed.name, [query] if query != seed.name else [], query)
-    for i, c in enumerate(cands, 1):
-        db.upsert_work(c.work, c.title, c.byline, c.dynasty, c.vol)
-        vid = db.add_version(mid, work=c.work, juan=c.juan, lb_start=c.lb_start, lb_end=c.lb_end,
-                             citation=c.citation, units=c.units, score=c.score,
-                             found_by="；".join(sorted(c.found_by)), selected=i in chosen)
-        db.conn.execute("UPDATE versions SET text=? WHERE id=?", (c.raw, vid))
-    db.conn.commit()
+    mid = save_variants(DB(), result, set(chosen), name)
     typer.echo(f"\n已存成咒語 #{mid}，納入 {len(chosen)} 個版本。下一步：mantra align {mid}")
 
 
@@ -459,18 +433,9 @@ SOURCE_LABEL = {"rule": "規則", "reference": "已知對照", "llm": "LLM 推�
 
 
 def _word_analyses(words: list[str]) -> list[dict]:
-    from mantra.morphology.analyzer import default_analyzer
+    from mantra.service import word_analyses
 
-    an = default_analyzer()
-    out = []
-    for w in words:
-        a = an.best(w)
-        if a is None:
-            out.append({"word": w, "stem": "", "pos": "（字典查不到）", "grammar": "", "meaning": ""})
-        else:
-            out.append({"word": w, "stem": a.stem, "pos": a.pos, "grammar": a.grammar,
-                        "meaning": a.zh or a.en[:80]})
-    return out
+    return word_analyses(words)
 
 
 def _print_result(label: str, res, show: int, verbose: bool) -> None:
@@ -536,44 +501,24 @@ def reconstruct(
         raise typer.Exit(code=2)
 
     from mantra.db import DB
-    from mantra.segment.aligner import build_table
+    from mantra.service import reconstruct_mantra
 
-    db = DB()
-    m = db.mantra(mantra_id)
-    vs = db.versions(mantra_id) if m else []
-    if not vs:
-        typer.echo(f"✗ 找不到咒語 #{mantra_id} 或沒有納入版本", err=True)
-        raise typer.Exit(code=2)
-    segs = [_version_segments(db, v, max_len) for v in vs]
-    names = [v["work"] for v in vs]
-    ids = [v["id"] for v in vs]
-    ref_idx = ids.index(reference) if reference in ids else next(
-        (k for k, v in enumerate(vs) if "種子" in (v["found_by"] or "")), None)
-    table = build_table(names, segs, reference=ref_idx)
-    ref_idx = table.reference
-    seg_ids = db.replace_segments(ids[ref_idx], segs[ref_idx])
-    for k, v in enumerate(vs):
-        if k != ref_idx:
-            db.replace_segments(v["id"], segs[k])
-    typer.echo(f"咒語 #{mantra_id} {m['name']}：以版本 {ids[ref_idx]} {names[ref_idx]} 的分句為準，"
-               f"共 {len(table.rows)} 句；其他版本當作對照。\n")
-    llm_count = 0
-    for k, row in enumerate(table.rows):
-        ref_cell = row.cells[ref_idx]
-        units = [u for u in ref_cell.units if u is not None]
-        if not units:
-            continue
-        parallels = [f"{names[j]}：{c.text}" for j, c in enumerate(row.cells) if j != ref_idx and c.text]
-        res = reconstruct_units(units, parallels, top=max(top, 5), use_llm=use_llm, use_reference=not no_known)
-        llm_count += res.llm_used
-        seg_idx = segs[ref_idx][k].index if k < len(segs[ref_idx]) else k + 1
-        seg_id = seg_ids[k] if k < len(seg_ids) else None
-        analyses = _word_analyses(res.candidates[0].split) if res.candidates and res.candidates[0].split else []
-        db.save_reconstructions(seg_id, ids[ref_idx], seg_idx, res.hanzi, res.candidates, analyses)
+    def start(sm) -> None:
+        typer.echo(f"咒語 #{mantra_id} {sm.mantra_name}：以版本 {sm.reference_id} {sm.reference_name} 的分句為準，"
+                   f"共 {sm.n_rows} 句；其他版本當作對照。\n")
+
+    def each(seg_idx, seg_id, res, parallels) -> None:
         _print_result(f"第 {seg_idx} 句（句子編號 {seg_id}）", res, top, verbose)
         if parallels:
             typer.echo("     對照：" + "；".join(parallels) + "\n")
-    typer.echo(f"已存進資料庫（每句前 5 個候選）。" + (f"其中 {llm_count} 句用了 LLM。" if llm_count else ""))
+
+    try:
+        sm = reconstruct_mantra(DB(), mantra_id, top=top, use_llm=use_llm, use_reference=not no_known,
+                                reference=reference, max_len=max_len, on_segment=each, on_start=start)
+    except ValueError as e:
+        typer.echo(f"✗ {e}", err=True)
+        raise typer.Exit(code=2)
+    typer.echo("已存進資料庫（每句前 5 個候選）。" + (f"其中 {sm.llm_used} 句用了 LLM。" if sm.llm_used else ""))
 
 
 def _units_of(text: str):
@@ -619,42 +564,47 @@ def edit(
     undo: bool = typer.Option(False, "--undo", help="撤銷這句最近一次的人工修正"),
 ) -> None:
     """人工修正某一句的 IAST。修正另存一筆，原本的推測不會被覆蓋；可用 --undo 撤銷。"""
-    import unicodedata
-
+    from mantra import service
     from mantra.db import DB
 
     db = DB()
-    seg = db.segment(segment_id)
-    if seg is None:
-        typer.echo(f"✗ 找不到句子 {segment_id}（重新執行 align／reconstruct 後編號可能改變，請看最新的報告）", err=True)
+    try:
+        seg, rows = service.segment_rows(db, segment_id)
+    except ValueError as e:
+        typer.echo(f"✗ {e}，請看最新的報告", err=True)
         raise typer.Exit(code=2)
-    rows = [r for r in db.reconstructions(seg["version_id"], seg["idx"]) if r["hanzi"] == seg["hanzi"]]
     current = rows[0]["iast"] if rows else ""
     typer.echo(f"句子 {segment_id}：{seg['text']}")
     if undo:
-        human = [r for r in rows if r["source"] == "human"]
-        if not human:
+        res = service.undo_edit(db, segment_id)
+        if res is None:
             typer.echo("這句沒有人工修正可以撤銷。")
             raise typer.Exit(code=1)
-        db.delete_reconstruction(human[0]["id"])
-        db.log_edit("segment", segment_id, "iast", human[0]["iast"], None, "撤銷")
-        rest = [r for r in rows if r["id"] != human[0]["id"]]
-        typer.echo(f"已撤銷「{human[0]['iast']}」，現在採用：{rest[0]['iast'] if rest else '（無）'}")
+        typer.echo(f"已撤銷「{res[0]}」，現在採用：{res[1] or '（無）'}")
         return
     if iast is None:
         for r in rows[:6]:
             typer.echo(f"  {r['iast']}　{SOURCE_LABEL.get(r['source'], r['source'])}　信心 {r['score']:.2f}")
         typer.echo('用 --iast "…" 修正，例：mantra edit %d --iast "%s" --note "依某某梵本"' % (segment_id, current or "…"))
         return
-    new = unicodedata.normalize("NFC", " ".join(iast.split()))
-    if new.isascii() and any(c in new for c in "AIURMHzSTDN"):
+    if service.looks_ascii_translit(" ".join(iast.split())):
         typer.echo("⚠ 看起來像 ASCII 轉寫（Harvard-Kyoto 等）。本工具以 IAST 為準，請用含變音符號的寫法，例：pāragate。", err=True)
-    db.add_human_reconstruction(segment_id, seg["version_id"], seg["idx"], seg["hanzi"], new, note)
-    db.log_edit("segment", segment_id, "iast", current, new, note)
-    typer.echo(f"✓ 已存：{current or '（無）'} → {new}（人工修正，原本的推測仍保留）")
+    old, new = service.edit_segment(db, segment_id, iast, note)
+    typer.echo(f"✓ 已存：{old or '（無）'} → {new}（人工修正，原本的推測仍保留）")
     from mantra.script import to_devanagari
 
     typer.echo(f"  天城體：{to_devanagari(new)}")
+
+
+@app.command()
+def gui(
+    port: int = typer.Option(8765, "--port", help="本機網址使用的埠號（被占用時自動換一個）"),
+    no_browser: bool = typer.Option(False, "--no-browser", help="不要自動開啟瀏覽器"),
+) -> None:
+    """開啟圖形介面：在瀏覽器裡操作找版本、還原、修正與報告。"""
+    from mantra.gui import serve
+
+    serve(port=port, open_browser=not no_browser)
 
 
 def main() -> None:

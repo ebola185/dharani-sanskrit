@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import threading
 import unicodedata
 import urllib.request
 from dataclasses import dataclass
@@ -226,22 +227,26 @@ class Lexicon:
         self.path = Path(db_path)
         if not self.path.exists():
             raise FileNotFoundError(f"找不到字典 {self.path}，請先執行：mantra setup-lexicon")
-        self.conn = sqlite3.connect(self.path)
+        # 圖形介面會在不同執行緒查字典：連線可跨執行緒共用，查詢時加鎖
+        self.conn = sqlite3.connect(self.path, check_same_thread=False)
+        self._lock = threading.Lock()
 
     @lru_cache(maxsize=100_000)
     def lookup(self, iast: str) -> tuple[Entry, ...]:
         key = unicodedata.normalize("NFC", iast)
-        rows = self.conn.execute(
-            "SELECT lnum, iast, k2, hom, lex, verb, classes, meaning, page FROM entries WHERE iast=? "
-            "ORDER BY CAST(lnum AS REAL)", (key,)).fetchall()
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT lnum, iast, k2, hom, lex, verb, classes, meaning, page FROM entries WHERE iast=? "
+                "ORDER BY CAST(lnum AS REAL)", (key,)).fetchall()
         return tuple(Entry(*r) for r in rows)
 
     @lru_cache(maxsize=100_000)
     def verb_forms(self, form: str) -> tuple[tuple[str, str, str], ...]:
         """現在式第三人稱單數 → ((詞根, 類別, 語態), …)，例：harati → (("hṛ", "1", "P"),)。"""
-        rows = self.conn.execute(
-            "SELECT root, MAX(class), voice FROM verb_forms WHERE form=? GROUP BY root, voice "
-            "ORDER BY COUNT(*) DESC", (form,)).fetchall()
+        with self._lock:
+            rows = self.conn.execute(
+                "SELECT root, MAX(class), voice FROM verb_forms WHERE form=? GROUP BY root, voice "
+                "ORDER BY COUNT(*) DESC", (form,)).fetchall()
         return tuple(rows)
 
     def exists(self, iast: str) -> bool:

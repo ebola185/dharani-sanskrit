@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import iast_keys %}
+{% set active = "tools" %}
+{% set tabs = [("translit", "轉寫（注音／天城體／悉曇體）", "輸入 IAST，例：gate gate pāragate"),
+               ("hanzi", "漢字 → 梵語", "輸入漢字咒文，可用 | 分句，例：唵麼抳鉢訥銘(二合)吽"),
+               ("sandhi", "拆解連音", "輸入 IAST，例：pārasaṃgate namoratnatrayāya"),
+               ("analyze", "詞法分析", "輸入 IAST 詞，例：gate bodhi svāhā"),
+               ("search", "搜尋 CBETA", "輸入經文字詞，例：揭帝揭帝")] %}
+{% block content %}
+<h1>小工具</h1>
+<p class="muted">不用建立咒語，直接查一段文字。</p>
+<div class="tabs">{% for key, label, _ in tabs %}<a href="/tools?tool={{ key }}" class="{{ 'on' if tool == key }}">{{ label }}</a>{% endfor %}</div>
+{% for key, label, hint in tabs if key == tool %}
+<form method="get" action="/tools" class="card" data-busy="處理中…">
+  <input type="hidden" name="tool" value="{{ key }}">
+  <div class="row"><input type="text" name="text" value="{{ text }}" placeholder="{{ hint }}" class="{{ 'iast-input' if key in ('translit','sandhi','analyze') }}" autofocus>
+    <button class="btn" type="submit">查詢</button></div>
+  {% if key in ('translit','sandhi','analyze') %}{{ iast_keys() }}{% endif %}
+  <p class="muted small" style="margin:.3em 0 0">{{ hint }}</p>
+</form>
+{% endfor %}
+
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+
+{% if out.rows %}
+<div class="card"><div class="kv">
+  {% for label, k, val in out.rows %}<div>{{ label }}</div><div class="{{ {'deva':'deva','siddham':'sidd','iast':'iast'}.get(k, '') }}">{{ val }}</div>{% endfor %}
+</div></div>
+{% endif %}
+
+{% if out.tokens %}
+{% for tok, splits in out.tokens %}
+<div class="card"><h3 class="iast">{{ tok }}</h3>
+  {% if not splits %}<p class="muted">找不到合理的拆法。</p>{% endif %}
+  <ol>{% for r in splits %}<li><span class="iast">{{ (r.fine or r.words) | join(" + ") }}</span> <span class="muted small">分數 {{ "%.2f" | format([r.score, 1] | min) }}</span>
+    {% if r.rules or r.fine_rules %}<div class="small muted">規則：{{ (r.rules + r.fine_rules) | join("；") }}</div>{% endif %}
+    {% if r.unknown %}<div class="small muted">字典查不到：{{ r.unknown | join(", ") }}</div>{% endif %}</li>{% endfor %}</ol>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if out.words %}
+{% for w, results in out.words %}
+<div class="card"><h3 class="iast">{{ w }}</h3>
+  {% if not results %}<p class="muted">字典中找不到，可能是非梵語的咒語音節或拼法不同。</p>{% endif %}
+  <ol>{% for a in results %}<li><b>{{ a.stem }}</b>［{{ a.pos }}］{{ a.grammar }} <span class="muted small">信心 {{ "%.2f" | format(a.confidence) }}</span>
+    {% if a.zh %}<div>中文：{{ a.zh }}</div>{% endif %}{% if a.en %}<div class="small muted">英文：{{ a.en[:200] }}</div>{% endif %}
+    {% if a.note %}<div class="small">說明：{{ a.note }}</div>{% endif %}</li>{% endfor %}</ol>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if out.segs %}
+<div class="warn small">以下都是推測，信心分數只用來排序。</div>
+{% for s, res in out.segs %}
+<div class="card"><h3>第 {{ s.index }} 句　{{ s.text }}</h3>
+  {% if not res.candidates %}<p class="muted">沒有候選。</p>{% endif %}
+  <ol>{% for c in res.candidates %}<li><span class="iast">{{ c.text }}</span> <span class="badge b-{{ c.source }}">{{ source_label[c.source] }}</span> <span class="muted small">信心 {{ "%.2f" | format(c.score) }}</span>
+    {% if c.split and c.split | length > 1 %}<span class="small">　拆解：{{ c.split | join(" + ") }}</span>{% endif %}
+    {% if loop.first %}<div class="small muted">{{ c.rationale }}</div>{% endif %}</li>{% endfor %}</ol>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if out.hits is defined %}
+<div class="card"><p>「{{ text }}」共 {{ out.total }} 筆{% if out.total > out.hits | length %}（顯示前 {{ out.hits | length }} 筆）{% endif %}。</p>
+  <table>{% for h in out.hits %}<tr><td><b>{{ h.work }}</b> 卷{{ h.juan }}</td><td>《{{ h.title }}》<div class="muted small">{{ h.dynasty or "朝代不詳" }} {{ h.byline }}</div>
+    {% for lb, ctx in h.contexts %}<div class="small">{{ h.vol }} p.{{ lb }}　{{ ctx }}</div>{% endfor %}</td>
+    <td><a class="btn small light" href="/new?query={{ (h.work ~ ':' ~ h.contexts[0][0]) | urlencode if h.contexts else text | urlencode }}">找各版本</a></td></tr>{% endfor %}</table>
+</div>
+{% endif %}
+{% endblock %}

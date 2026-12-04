@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set active = "settings" %}
+{% block content %}
+<h1>設定</h1>
+
+<h2>梵語字典</h2>
+<div class="card">
+  {% if lexicon_ready %}<p>✓ 已安裝 Monier-Williams 梵英字典。</p>
+  {% else %}<p><b>尚未安裝。</b>詞法分析與連音拆解需要它。會下載約 50 MB（Cologne Digital Sanskrit Dictionaries，CC BY-NC-SA），約 1–3 分鐘，只要一次。</p>{% endif %}
+  <form method="post" action="/settings/lexicon" data-busy="準備中…"><button class="btn {{ 'light' if lexicon_ready }}" type="submit">{% if lexicon_ready %}重新建立字典{% else %}安裝字典{% endif %}</button></form>
+  <p class="muted small">位置：{{ mw_db }}</p>
+</div>
+
+<h2>CBETA 連線</h2>
+<div class="card">
+  <p>測試這台電腦能不能連到 CBETA 的資料來源（找版本、搜尋時需要）。</p>
+  <form method="post" action="/settings/cbeta" data-busy="測試中…"><button class="btn light" type="submit">測試連線</button></form>
+</div>
+
+<h2>Claude 補充推測（選用）</h2>
+<div class="card">
+  <p>狀態：{% if llm_ok %}✓ {{ llm_msg }}{% else %}{{ llm_msg }}{% endif %}</p>
+  <p class="small">規則法信心偏低的句子，可以請 Claude 補充推測，結果會標示為「LLM 推測」。這會使用你的 Anthropic API 帳號並產生費用。
+    API 金鑰在 <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> 取得。</p>
+  <form method="post" action="/settings/apikey" class="row" autocomplete="off">
+    <input type="password" name="key" placeholder="貼上 API 金鑰（sk-ant-…）" style="flex:1;min-width:16em;font:inherit;padding:.45em .6em;border:1px solid #cfc7b6;border-radius:6px">
+    <button class="btn" type="submit">設定</button>
+    {% if llm_ok %}<button class="btn light" type="submit" name="clear" value="1">清除</button>{% endif %}
+  </form>
+  <p class="muted small">金鑰只存在這次開啟的程式裡，關掉就清除，不會寫進檔案。想永久設定，可在 Windows「編輯系統環境變數」新增 ANTHROPIC_API_KEY。</p>
+</div>
+
+<h2>資料</h2>
+<div class="card small">
+  <p>你的咒語、版本、還原結果與人工修正都存在：<br><code>{{ db_path }}</code></p>
+  <p class="muted">備份時複製這個檔案即可。人工修正不會覆蓋原本的推測，每次修改都另有紀錄。</p>
+</div>
+{% endblock %}

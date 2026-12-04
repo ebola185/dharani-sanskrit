@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ job.title }}</h1>
+{% if job.status == "error" %}
+<div class="flash error">沒有完成：{{ job.error }}</div>
+<p><a class="btn light" href="{{ job.back }}">← 回上一步</a></p>
+{% if job.log %}<pre class="log">{{ job.log | join("\n") }}</pre>{% endif %}
+<details><summary>技術細節（回報問題時請一併提供）</summary><pre class="log">{{ job.detail }}</pre></details>
+{% elif job.status == "done" %}
+<p>已完成。<a href="{{ job.result_url }}">繼續 →</a></p>
+<script>location.href = {{ job.result_url | tojson }};</script>
+{% else %}
+<p id="status"><span class="spinner"></span>處理中，請稍候。完成後會自動跳到下一步。</p>
+<pre class="log" id="log">{{ job.log | join("\n") }}</pre>
+<script>document.addEventListener("DOMContentLoaded", () => pollJob({{ job.id | tojson }}));</script>
+{% endif %}
+{% endblock %}

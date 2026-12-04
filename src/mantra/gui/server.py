@@ -1,0 +1,610 @@
+"""圖形介面：在本機開一個只有自己看得到的網頁（127.0.0.1），用瀏覽器操作。
+
+只用 Python 標準函式庫的 http.server 與已經安裝的 Jinja2，不需要另外安裝套件。
+耗時的工作（搜尋版本、還原、安裝字典）在背景執行，網頁會自動更新進度。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import threading
+import traceback
+import uuid
+import webbrowser
+from dataclasses import dataclass, field
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Callable
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from mantra import __version__, service
+from mantra.db import DB
+
+TEMPLATE_DIR = Path(__file__).parent / "templates"
+STATIC_DIR = Path(__file__).parent / "static"
+
+EXAMPLES = ["心經咒", "六字大明咒", "往生咒", "大悲咒"]
+
+
+# ---------------------------------------------------------------------------
+# 背景工作
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Job:
+    id: str
+    title: str
+    back: str  # 失敗或取消時回到哪一頁
+    status: str = "running"  # running / done / error
+    log: list[str] = field(default_factory=list)
+    result_url: str = ""
+    error: str = ""
+    detail: str = ""
+    data: object = None
+
+    def say(self, msg: str) -> None:
+        self.log.append(msg)
+        del self.log[:-200]
+
+
+JOBS: dict[str, Job] = {}
+_JOBS_LOCK = threading.Lock()
+
+
+def start_job(title: str, back: str, work: Callable[[Job], str]) -> Job:
+    """work(job) 在背景執行，回傳完成後要前往的網址。"""
+    job = Job(uuid.uuid4().hex[:12], title, back)
+    with _JOBS_LOCK:
+        JOBS[job.id] = job
+
+    def run() -> None:
+        try:
+            job.result_url = work(job)
+            job.status = "done"
+        except Exception as e:  # noqa: BLE001 — 錯誤訊息顯示在網頁上
+            job.error = friendly_error(e)
+            job.detail = traceback.format_exc()
+            job.status = "error"
+
+    threading.Thread(target=run, daemon=True, name=f"job-{job.id}").start()
+    return job
+
+
+def friendly_error(e: Exception) -> str:
+    from mantra.cbeta.http import FetchError
+
+    msg = str(e) or type(e).__name__
+    if isinstance(e, FetchError) or "ConnectError" in type(e).__name__:
+        return f"{msg}。連不到 CBETA：請確認網路，或到「設定」頁測試連線。"
+    if isinstance(e, OSError) and not isinstance(e, FileNotFoundError):
+        return f"{msg}（網路或檔案存取錯誤）"
+    return msg
+
+
+# ---------------------------------------------------------------------------
+# 頁面
+# ---------------------------------------------------------------------------
+
+_env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(["html", "j2"]),
+                   trim_blocks=True, lstrip_blocks=True)
+_env.globals.update(version=__version__, source_label=service.SOURCE_LABEL)
+
+
+def render(name: str, **ctx) -> str:
+    return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), **ctx)
+
+
+def llm_status() -> tuple[bool, str]:
+    from mantra.reconstruct import llm
+
+    try:
+        import anthropic  # noqa: F401
+    except ImportError:
+        return False, "沒有安裝 anthropic 套件（安裝時用 pip install -e \".[llm]\" 即可）"
+    if llm.available():
+        return True, "可以使用"
+    return False, "尚未設定 API 金鑰"
+
+
+class Redirect(Exception):
+    def __init__(self, url: str) -> None:
+        self.url = url
+
+
+class NotFound(Exception):
+    pass
+
+
+def with_msg(url: str, msg: str, kind: str = "ok") -> str:
+    frag = ""
+    if "#" in url:
+        url, frag = url.split("#", 1)
+        frag = "#" + frag
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}{urlencode({'msg': msg, 'kind': kind})}{frag}"
+
+
+def _int(v: str | None, default: int | None = None) -> int | None:
+    try:
+        return int(v) if v not in (None, "") else default
+    except ValueError:
+        return default
+
+
+def _float(v: str | None, default: float) -> float:
+    try:
+        return float(v) if v not in (None, "") else default
+    except ValueError:
+        return default
+
+
+class App:
+    """路由：方法 + 路徑的正規表示式 → 處理函式。處理函式回傳 HTML 字串或丟出 Redirect。"""
+
+    def __init__(self) -> None:
+        self.routes: list[tuple[str, re.Pattern, Callable]] = []
+        r = self.route
+        r("GET", r"/", self.home)
+        r("GET", r"/new", self.new_form)
+        r("POST", r"/new", self.new_start)
+        r("GET", r"/job/(\w+)", self.job_page)
+        r("GET", r"/pick/(\w+)", self.pick_form)
+        r("POST", r"/pick/(\w+)", self.pick_save)
+        r("GET", r"/m/(\d+)", self.mantra_page)
+        r("POST", r"/m/(\d+)/rename", self.mantra_rename)
+        r("POST", r"/m/(\d+)/versions", self.mantra_versions)
+        r("POST", r"/m/(\d+)/reconstruct", self.mantra_reconstruct)
+        r("GET", r"/m/(\d+)/report", self.mantra_report)
+        r("GET", r"/v/(\d+)/split", self.split_form)
+        r("POST", r"/v/(\d+)/split", self.split_save)
+        r("POST", r"/seg/(\d+)/edit", self.seg_edit)
+        r("POST", r"/seg/(\d+)/undo", self.seg_undo)
+        r("GET", r"/tools", self.tools)
+        r("GET", r"/settings", self.settings)
+        r("POST", r"/settings/lexicon", self.settings_lexicon)
+        r("POST", r"/settings/cbeta", self.settings_cbeta)
+        r("POST", r"/settings/apikey", self.settings_apikey)
+
+    def route(self, method: str, pattern: str, fn: Callable) -> None:
+        self.routes.append((method, re.compile(pattern + r"/?$"), fn))
+
+    def dispatch(self, method: str, path: str, q: dict[str, str], form: dict[str, list[str]]):
+        for m, pat, fn in self.routes:
+            if m == method and (mt := pat.match(path)):
+                return fn(q, form, *mt.groups())
+        raise NotFound(path)
+
+    # ---- 首頁 ----------------------------------------------------------------
+    def home(self, q, form):
+        db = DB()
+        items = []
+        for m in db.mantras():
+            vs = db.versions(m["id"], selected_only=False)
+            n_sel = sum(1 for v in vs if v["selected"])
+            n_rec = db.conn.execute(
+                "SELECT COUNT(DISTINCT r.seg_idx) FROM reconstructions r JOIN versions v ON v.id=r.version_id "
+                "WHERE v.mantra_id=?", (m["id"],)).fetchone()[0]
+            n_human = db.conn.execute(
+                "SELECT COUNT(*) FROM reconstructions r JOIN versions v ON v.id=r.version_id "
+                "WHERE v.mantra_id=? AND r.source='human'", (m["id"],)).fetchone()[0]
+            first = next((v for v in vs if v["selected"]), vs[0] if vs else None)
+            items.append({"id": m["id"], "name": m["name"], "n_sel": n_sel, "n_all": len(vs),
+                          "n_rec": n_rec, "n_human": n_human, "preview": (first["text"] if first else "")[:60]})
+        return render("home.html", q=q, mantras=items, examples=EXAMPLES)
+
+    # ---- 找新咒語 ------------------------------------------------------------
+    def new_form(self, q, form):
+        return render("new.html", q=q, examples=EXAMPLES, query=q.get("query", ""))
+
+    def new_start(self, q, form):
+        query = (form.get("query") or [""])[0].strip()
+        if not query:
+            raise Redirect(with_msg("/new", "請輸入咒語名稱、咒文或位置", "error"))
+        threshold = _float((form.get("threshold") or [""])[0], 0.5)
+        max_fetch = _int((form.get("max_fetch") or [""])[0], 40)
+        offline = bool(form.get("offline"))
+
+        def work(job: Job) -> str:
+            res = service.find_variants(query, threshold=threshold, max_fetch=max_fetch, offline=offline,
+                                        progress=job.say)
+            for line in res.log:
+                job.say("注意：" + line)
+            job.data = res
+            if not res.candidates:
+                raise ValueError("沒有找到相似度超過門檻的版本。可以在「進階選項」調低相似度門檻再試一次。")
+            return f"/pick/{job.id}"
+
+        job = start_job(f"搜尋「{query}」的各個版本", "/new", work)
+        raise Redirect(f"/job/{job.id}")
+
+    def job_page(self, q, form, job_id):
+        job = JOBS.get(job_id)
+        if job is None:
+            raise Redirect(with_msg("/", "這個工作已經過期（關閉程式後會清除），請重新執行", "error"))
+        if q.get("format") == "json":
+            return {"status": job.status, "log": job.log[-60:], "result_url": job.result_url,
+                    "error": job.error}
+        return render("job.html", q=q, job=job)
+
+    def _search_of(self, job_id):
+        job = JOBS.get(job_id)
+        if job is None or job.status != "done" or not isinstance(job.data, service.VariantSearch):
+            raise Redirect(with_msg("/new", "搜尋結果已經過期，請重新搜尋", "error"))
+        return job.data
+
+    def pick_form(self, q, form, job_id):
+        res = self._search_of(job_id)
+        return render("pick.html", q=q, job_id=job_id, res=res, seed=res.seed)
+
+    def pick_save(self, q, form, job_id):
+        res = self._search_of(job_id)
+        chosen = {int(x) for x in form.get("pick", []) if x.isdigit()}
+        if not chosen:
+            raise Redirect(with_msg(f"/pick/{job_id}", "請至少勾選一個版本", "error"))
+        name = (form.get("name") or [""])[0].strip() or None
+        mid = service.save_variants(DB(), res, chosen, name)
+        JOBS.pop(job_id, None)
+        raise Redirect(with_msg(f"/m/{mid}", f"已存檔，納入 {len(chosen)} 個版本。下一步：按「開始還原」。"))
+
+    # ---- 咒語頁 --------------------------------------------------------------
+    def _mantra(self, db, mid):
+        m = db.mantra(int(mid))
+        if m is None:
+            raise NotFound(f"咒語 #{mid}")
+        return m
+
+    def mantra_page(self, q, form, mid):
+        from mantra.report.html import DIFF_LABELS, GAP_MARK, build_report
+
+        db = DB()
+        m = self._mantra(db, mid)
+        versions = []
+        for v in db.versions(m["id"], selected_only=False):
+            w = db.work(v["work"])
+            versions.append({**dict(v), "title": w["title"] if w else "", "byline": w["byline"] if w else "",
+                             "dynasty": w["dynasty"] if w else ""})
+        data = None
+        if any(v["selected"] for v in versions):
+            data = build_report(db, m["id"], compute_missing=False)
+        running = next((j for j in JOBS.values() if j.status == "running" and j.back == f"/m/{m['id']}"), None)
+        llm_ok, llm_msg = llm_status()
+        return render("mantra.html", q=q, m=m, versions=versions, data=data, running=running,
+                      llm_ok=llm_ok, llm_msg=llm_msg, diff_labels=DIFF_LABELS, gap_mark=GAP_MARK)
+
+    def mantra_rename(self, q, form, mid):
+        name = (form.get("name") or [""])[0].strip()
+        if not name:
+            raise Redirect(with_msg(f"/m/{mid}", "名稱不可空白", "error"))
+        service.rename_mantra(DB(), int(mid), name)
+        raise Redirect(with_msg(f"/m/{mid}", f"已改名為「{name}」"))
+
+    def mantra_versions(self, q, form, mid):
+        keep = {int(x) for x in form.get("keep", []) if x.isdigit()}
+        if not keep:
+            raise Redirect(with_msg(f"/m/{mid}#versions", "請至少勾選一個版本", "error"))
+        service.pick_versions(DB(), int(mid), keep)
+        raise Redirect(with_msg(f"/m/{mid}#versions",
+                                f"現在納入 {len(keep)} 個版本。版本變了，建議重新按「開始還原」。"))
+
+    def mantra_reconstruct(self, q, form, mid):
+        mid = int(mid)
+        use_llm = bool(form.get("llm"))
+        use_reference = not form.get("rules_only")
+
+        def work(job: Job) -> str:
+            db = DB()
+
+            def start(sm) -> None:
+                job.say(f"以 {sm.reference_name} 的分句為準，共 {sm.n_rows} 句。")
+
+            def each(seg_idx, seg_id, res, parallels) -> None:
+                best = res.candidates[0] if res.candidates else None
+                job.say(f"第 {seg_idx} 句 {res.hanzi} → " + (f"{best.text}（信心 {best.score:.2f}）" if best else "（沒有候選）"))
+
+            sm = service.reconstruct_mantra(db, mid, use_llm=use_llm, use_reference=use_reference,
+                                            on_segment=each, on_start=start)
+            msg = f"還原完成，共 {sm.n_saved} 句。" + (f"其中 {sm.llm_used} 句用了 Claude。" if sm.llm_used else "")
+            return with_msg(f"/m/{mid}#sentences", msg)
+
+        job = start_job("分句、對齊並還原梵語", f"/m/{mid}", work)
+        raise Redirect(f"/job/{job.id}")
+
+    def mantra_report(self, q, form, mid):
+        from mantra.report.html import build_report, render_report
+
+        db = DB()
+        m = self._mantra(db, mid)
+        html_text = render_report(build_report(db, m["id"]), embed_fonts=True)
+        if q.get("download"):
+            name = re.sub(r'[\\/:*?"<>|]', "_", m["name"])[:40] + ".html"
+            return Download(html_text.encode("utf-8"), name)
+        return html_text
+
+    # ---- 手動分句 ------------------------------------------------------------
+    def split_form(self, q, form, vid):
+        from mantra.segment.splitter import segments_from_raw
+
+        db = DB()
+        v = db.version(int(vid))
+        if v is None:
+            raise NotFound(f"版本 {vid}")
+        segs = segments_from_raw(v["text"], db.units(v), v["manual_splits"])
+        return render("split.html", q=q, v=v, m=db.mantra(v["mantra_id"]),
+                      spec="|".join(s.hanzi for s in segs), segs=segs)
+
+    def split_save(self, q, form, vid):
+        from mantra.segment.splitter import resplit, segments_from_raw, units_of
+
+        db = DB()
+        v = db.version(int(vid))
+        if v is None:
+            raise NotFound(f"版本 {vid}")
+        back = f"/v/{vid}/split"
+        if form.get("clear"):
+            db.set_manual_splits(v["id"], None, "清除手動分句")
+            raise Redirect(with_msg(back, "已恢復自動分句。"))
+        spec = (form.get("spec") or [""])[0].strip().replace("｜", "|")
+        try:
+            resplit(units_of(segments_from_raw(v["text"], db.units(v))), spec)
+        except ValueError as e:
+            raise Redirect(with_msg(back, f"沒有存檔：{e}", "error"))
+        db.set_manual_splits(v["id"], spec, "手動分句（圖形介面）")
+        raise Redirect(with_msg(f"/m/{v['mantra_id']}",
+                                "分句已存檔。請重新按「開始還原」讓還原結果跟上新的分句。"))
+
+    # ---- 人工修正 ------------------------------------------------------------
+    def _seg_back(self, db, sid, form) -> str:
+        seg = db.segment(int(sid))
+        v = db.version(seg["version_id"]) if seg else None
+        if v is None:
+            raise Redirect(with_msg("/", "找不到這一句，可能已重新分句，請重新整理頁面", "error"))
+        return f"/m/{v['mantra_id']}#seg-{seg['idx']}"
+
+    def seg_edit(self, q, form, sid):
+        db = DB()
+        back = self._seg_back(db, sid, form)
+        iast = (form.get("iast") or [""])[0]
+        note = (form.get("note") or [""])[0].strip()
+        if not iast.strip():
+            raise Redirect(with_msg(back, "IAST 不可空白", "error"))
+        if service.looks_ascii_translit(" ".join(iast.split())):
+            raise Redirect(with_msg(back, "看起來像 ASCII 轉寫（例如 Harvard-Kyoto）。請用含變音符號的 IAST，例：pāragate。"
+                                    "可以用輸入框下方的按鈕插入特殊字母。", "error"))
+        old, new = service.edit_segment(db, int(sid), iast, note)
+        raise Redirect(with_msg(back, f"已存：{old or '（無）'} → {new}。原本的推測仍保留，可隨時撤銷。"))
+
+    def seg_undo(self, q, form, sid):
+        db = DB()
+        back = self._seg_back(db, sid, form)
+        res = service.undo_edit(db, int(sid))
+        if res is None:
+            raise Redirect(with_msg(back, "這句沒有人工修正可以撤銷", "error"))
+        raise Redirect(with_msg(back, f"已撤銷「{res[0]}」，現在採用：{res[1] or '（無）'}"))
+
+    # ---- 小工具 --------------------------------------------------------------
+    def tools(self, q, form):
+        tool = q.get("tool", "")
+        text = q.get("text", "").strip()
+        out: dict = {}
+        error = ""
+        if text:
+            try:
+                out = self._run_tool(tool, text)
+            except Exception as e:  # noqa: BLE001
+                error = friendly_error(e)
+        return render("tools.html", q=q, tool=tool or "translit", text=text, out=out, error=error)
+
+    def _run_tool(self, tool: str, text: str) -> dict:
+        if tool == "translit":
+            from mantra.script import TARGETS, transliterate
+
+            res = transliterate(text, ["iast", "syllables", "zhuyin", "deva", "siddham"])
+            return {"rows": [(TARGETS[k][0], k, v) for k, v in res.items()]}
+        if tool == "sandhi":
+            from mantra.report.html import _tools
+
+            _, sp = _tools()
+            if sp is None:
+                raise ValueError("需要先在「設定」頁安裝梵語字典")
+            return {"tokens": [(tok, sp.split(tok, 3)) for tok in text.split()]}
+        if tool == "analyze":
+            from mantra.report.html import _tools
+
+            an, _ = _tools()
+            return {"words": [(w, an.analyze(w)[:6]) for w in text.split()]}
+        if tool == "hanzi":
+            from mantra.reconstruct.pipeline import reconstruct_units
+            from mantra.segment.splitter import parse_text, resplit, split
+
+            if "|" in text:
+                spec = "|".join("".join(u.char for u in parse_text(p).units) for p in text.split("|"))
+                segs = resplit(parse_text(text.replace("|", "")).units, spec)
+            else:
+                segs = split(text)
+            return {"segs": [(s, reconstruct_units(s.units, top=5)) for s in segs]}
+        if tool == "search":
+            total, hits = service.client().search(text, rows=20, contexts=True)
+            return {"total": total, "hits": hits}
+        raise ValueError(f"不認得的工具：{tool}")
+
+    # ---- 設定 ----------------------------------------------------------------
+    def settings(self, q, form):
+        from mantra.morphology.lexicon import MW_DB
+        from mantra.paths import DB_PATH
+
+        llm_ok, llm_msg = llm_status()
+        return render("settings.html", q=q, llm_ok=llm_ok, llm_msg=llm_msg, mw_db=MW_DB, db_path=DB_PATH,
+                      checks=q.get("checks"))
+
+    def settings_lexicon(self, q, form):
+        def work(job: Job) -> str:
+            n = service.setup_lexicon(progress=job.say)
+            return with_msg("/settings", f"字典安裝完成，共 {n:,} 筆詞條。")
+
+        job = start_job("安裝 Monier-Williams 梵英字典", "/settings", work)
+        raise Redirect(f"/job/{job.id}")
+
+    def settings_cbeta(self, q, form):
+        def work(job: Job) -> str:
+            job.say("測試中（每項最多 20 秒）…")
+            res = service.check_cbeta()
+            for name, ok, detail in res:
+                job.say(f"{'✓' if ok else '✗'} {name}：{detail}")
+            checks = "；".join(f"{'✓' if ok else '✗'} {name}（{detail}）" for name, ok, detail in res)
+            ok_all = all(ok for _, ok, _ in res)
+            return with_msg("/settings", ("連線正常：" if ok_all else "有項目連不上：") + checks,
+                            "ok" if ok_all else "error")
+
+        job = start_job("測試 CBETA 連線", "/settings", work)
+        raise Redirect(f"/job/{job.id}")
+
+    def settings_apikey(self, q, form):
+        key = (form.get("key") or [""])[0].strip()
+        if form.get("clear"):
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+            raise Redirect(with_msg("/settings", "已清除這次啟動設定的 API 金鑰。"))
+        if not key:
+            raise Redirect(with_msg("/settings", "請貼上 API 金鑰", "error"))
+        os.environ["ANTHROPIC_API_KEY"] = key
+        raise Redirect(with_msg("/settings", "已設定 API 金鑰（只在這次開啟期間有效，不會存到檔案）。"))
+
+
+@dataclass
+class Download:
+    body: bytes
+    filename: str
+
+
+# ---------------------------------------------------------------------------
+# HTTP
+# ---------------------------------------------------------------------------
+
+def make_handler(app: App, port_ref: dict):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = f"mantra-gui/{__version__}"
+
+        def log_message(self, fmt, *args) -> None:  # 不在黑色視窗印每一筆請求
+            pass
+
+        def _allowed_host(self) -> bool:
+            # 只接受本機網址，避免其他網站透過 DNS rebinding 存取
+            host = (self.headers.get("Host") or "").split(":")[0]
+            return host in ("127.0.0.1", "localhost")
+
+        def _same_origin(self) -> bool:
+            origin = self.headers.get("Origin")
+            if not origin or origin == "null":
+                return origin is None
+            return urlsplit(origin).hostname in ("127.0.0.1", "localhost") and \
+                urlsplit(origin).port == port_ref["port"]
+
+        def do_GET(self) -> None:
+            self._handle("GET")
+
+        def do_POST(self) -> None:
+            self._handle("POST")
+
+        def _handle(self, method: str) -> None:
+            if not self._allowed_host():
+                return self._send(HTTPStatus.FORBIDDEN, "text/plain", "forbidden".encode())
+            parts = urlsplit(self.path)
+            path = parts.path
+            if method == "GET" and path.startswith("/static/"):
+                return self._static(path[len("/static/"):])
+            if method == "GET" and path == "/favicon.ico":
+                return self._send(HTTPStatus.NO_CONTENT, "text/plain", b"")
+            q = {k: v[0] for k, v in parse_qs(parts.query).items()}
+            form: dict[str, list[str]] = {}
+            if method == "POST":
+                if not self._same_origin():
+                    return self._send(HTTPStatus.FORBIDDEN, "text/plain", "forbidden".encode())
+                n = int(self.headers.get("Content-Length") or 0)
+                form = parse_qs(self.rfile.read(n).decode("utf-8"), keep_blank_values=True)
+            try:
+                out = app.dispatch(method, path, q, form)
+            except Redirect as r:
+                self.send_response(HTTPStatus.SEE_OTHER)
+                self.send_header("Location", r.url)
+                self.end_headers()
+                return
+            except NotFound as e:
+                body = render("error.html", q={}, title="找不到這一頁", message=f"找不到：{e}", detail="")
+                return self._send(HTTPStatus.NOT_FOUND, "text/html; charset=utf-8", body.encode())
+            except Exception as e:  # noqa: BLE001
+                body = render("error.html", q={}, title="發生錯誤", message=friendly_error(e),
+                              detail=traceback.format_exc())
+                return self._send(HTTPStatus.INTERNAL_SERVER_ERROR, "text/html; charset=utf-8", body.encode())
+            if isinstance(out, Download):
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(out.filename)}")
+                self.send_header("Content-Length", str(len(out.body)))
+                self.end_headers()
+                self.wfile.write(out.body)
+            elif isinstance(out, dict):
+                self._send(HTTPStatus.OK, "application/json; charset=utf-8",
+                           json.dumps(out, ensure_ascii=False).encode())
+            else:
+                self._send(HTTPStatus.OK, "text/html; charset=utf-8", out.encode("utf-8"))
+
+        def _static(self, name: str) -> None:
+            from mantra.report.html import FONT_DIR
+
+            types = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+                     ".ttf": "font/ttf"}
+            for base in (STATIC_DIR, FONT_DIR):
+                f = (base / name).resolve()
+                if f.is_file() and base.resolve() in f.parents and f.suffix in types:
+                    return self._send(HTTPStatus.OK, types[f.suffix], f.read_bytes(),
+                                      cache="max-age=86400")
+            self._send(HTTPStatus.NOT_FOUND, "text/plain", b"not found")
+
+        def _send(self, status, ctype: str, body: bytes, cache: str = "no-store") -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", cache)
+            self.send_header("X-Frame-Options", "DENY")
+            self.end_headers()
+            self.wfile.write(body)
+
+    return Handler
+
+
+def make_server(port: int = 8765) -> ThreadingHTTPServer:
+    """在 127.0.0.1 開服務；指定的埠號被占用時自動換下一個。"""
+    port_ref = {"port": port}
+    handler = make_handler(App(), port_ref)
+    last: OSError | None = None
+    for p in [port + i for i in range(20)] + [0]:
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", p), handler)
+            srv.daemon_threads = True
+            port_ref["port"] = srv.server_address[1]
+            return srv
+        except OSError as e:
+            last = e
+    raise last  # type: ignore[misc]
+
+
+def serve(port: int = 8765, open_browser: bool = True) -> None:
+    srv = make_server(port)
+    url = f"http://127.0.0.1:{srv.server_address[1]}/"
+    print(f"咒語研究工具已啟動：{url}")
+    print("用瀏覽器開啟上面的網址即可使用。要結束時，關閉這個視窗（或按 Ctrl+C）。")
+    if open_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print("已結束。")
+    finally:
+        srv.server_close()
+
+
+__all__ = ["serve", "make_server", "App"]

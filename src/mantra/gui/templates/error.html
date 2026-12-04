@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="flash error">{{ message }}</div>
+<p><a class="btn light" href="javascript:history.back()">← 回上一頁</a>　<a class="btn light" href="/">回首頁</a></p>
+{% if detail %}<details><summary>技術細節（回報問題時請一併提供）</summary><pre class="log">{{ detail }}</pre></details>{% endif %}
+{% endblock %}

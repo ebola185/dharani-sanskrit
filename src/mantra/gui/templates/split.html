@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block content %}
+<p class="small"><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
+<h1>調整分句：{{ v.work }}</h1>
+<p class="muted small">{{ v.citation }}</p>
+<div class="card"><div class="small muted">原文（含夾注）</div><div>{{ v.text }}</div></div>
+<form method="post" class="card">
+  <p>目前分成 <b>{{ segs | length }}</b> 句，用 <code>|</code> 隔開。移動或增刪 <code>|</code> 就能改分句；只能動分隔線，不能改字。</p>
+  <textarea name="spec" rows="4" style="font-size:1.2em;letter-spacing:.05em">{{ spec }}</textarea>
+  <p class="row"><button class="btn" type="submit">儲存分句</button>
+    {% if v.manual_splits %}<button class="btn light" type="submit" name="clear" value="1">恢復自動分句</button>{% endif %}
+    <a href="/m/{{ m.id }}">取消</a></p>
+</form>
+{% endblock %}

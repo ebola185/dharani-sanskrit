@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set active = "new" %}
+{% block content %}
+<h1>勾選要比較的版本</h1>
+<p class="muted">基準：{{ seed.source }}　<span>{{ seed.raw[:120] }}</span></p>
+{% if res.log %}<div class="warn small">{% for l in res.log %}{{ l }}<br>{% endfor %}</div>{% endif %}
+<form method="post" data-busy="存檔中…">
+<div class="card">
+  <p>找到 <b>{{ res.candidates | length }}</b> 個候選版本（依相似度排序）。相似度高的通常是同一個咒語；低的請看一下原文再決定。</p>
+  <p class="small"><a href="#" onclick="toggleAll('pick',true);return false">全選</a>・<a href="#" onclick="toggleAll('pick',false);return false">全不選</a></p>
+  <table>
+    <tr><th></th><th>經號</th><th>經名・譯者</th><th>相似度</th><th>原文</th></tr>
+    {% for c in res.candidates %}
+    <tr>
+      <td><input type="checkbox" name="pick" value="{{ loop.index }}" id="p{{ loop.index }}" {{ 'checked' if c.score >= 0.6 or c.is_seed }}></td>
+      <td><label for="p{{ loop.index }}"><b>{{ c.work }}</b> 卷{{ c.juan }}{% if c.is_seed %}<br><span class="badge b-reference">基準</span>{% endif %}</label></td>
+      <td>《{{ c.title }}》<div class="muted small">{{ c.byline if c.dynasty and c.byline.startswith(c.dynasty) else (c.dynasty or "朝代不詳") ~ " " ~ c.byline }}</div><div class="muted small">{{ c.citation }}</div></td>
+      <td>{{ "%.2f" | format(c.score) }}</td>
+      <td class="small"><details><summary>{{ c.raw[:40] }}{% if c.raw | length > 40 %}…{% endif %}</summary>{{ c.raw }}</details></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <div class="row"><span>咒語名稱：</span><input type="text" name="name" value="{{ seed.name }}">
+  <button class="btn big" type="submit">存檔並繼續 →</button></div>
+  <p class="muted small">沒勾的版本也會存下來（不納入比較），之後可以在咒語頁改。</p>
+</div>
+</form>
+{% endblock %}
