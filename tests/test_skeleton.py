@@ -17,7 +17,7 @@ def test_version_command():
 
 
 def test_unimplemented_commands_say_so():
-    result = runner.invoke(app, ["reconstruct", "1"])
+    result = runner.invoke(app, ["report", "1"])
     assert result.exit_code == 1
     assert "尚未實作" in result.output
 

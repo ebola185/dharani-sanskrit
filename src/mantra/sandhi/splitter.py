@@ -34,6 +34,7 @@ class Split:
     words: list[str]  # 詞層級的切分（已還原連音）
     rules: list[str]  # 套用的連音規則
     score: float
+    surface: list[str] = field(default_factory=list)  # 各詞的表面形式（~ 結尾表示與下一詞連寫）
     fine: list[str] = field(default_factory=list)  # 細分（拆開字首與複合詞成分）
     fine_rules: list[str] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)  # 字典查不到的詞
@@ -42,6 +43,14 @@ class Split:
         return {"text": self.text, "split": self.fine or self.words, "words": self.words,
                 "rules": self.rules + self.fine_rules, "score": round(self.score, 3),
                 "unknown": self.unknown}
+
+    @property
+    def spaced(self) -> str:
+        """表面形式加上詞間空白：namoratnatrayāya → namo ratnatrayāya。"""
+        out = ""
+        for piece in self.surface or self.words:
+            out += piece[:-1] if piece.endswith("~") else piece + " "
+        return out.strip()
 
     def __str__(self) -> str:
         return " + ".join(self.fine or self.words)
@@ -64,14 +73,16 @@ class SandhiSplitter:
         best = self.an.best(word)
         return best.confidence if best else UNKNOWN_FACTOR
 
-    def _word_score(self, word: str, total_len: int) -> float:
+    def _word_score(self, word: str, total_len: int, surf_len: int | None = None) -> float:
+        """詞的分數：信心 × 該詞佔的「表面」字母數（避免還原後變長的詞得到額外加分）。"""
         c = self.word_conf(word)
         if len(word) <= 1 and total_len > 1:
             c *= 0.2  # 單一字母的詞（a、i…）只有在整句就是它時才可信
         elif len(word) == 2 and total_len > 2 and word not in UPASARGAS \
                 and word not in self.an.mantra_table:
             c *= 0.6  # 兩個字母的詞多半是誤切
-        return len(word) * c / max(total_len, 1) - WORD_PENALTY
+        length = min(len(word), surf_len) if surf_len is not None else len(word)
+        return length * c / max(total_len, 1) - WORD_PENALTY
 
     def split(self, text: str, top: int = 3) -> list[Split]:
         s = _nfc(text).replace(" ", "")
@@ -89,7 +100,7 @@ class SandhiSplitter:
             if i < n or head:
                 word = head + s[i:]
                 if len(word) <= self.max_word_len + len(head):
-                    cands.append((self._word_score(word, n), (word,), ()))
+                    cands.append((self._word_score(word, n, n - i), (word,), (), (s[i:],)))
             for j in range(i + 1, min(n, i + self.max_word_len)):
                 body = s[i:j]
                 for rule in rules_at(s, j):
@@ -99,9 +110,11 @@ class SandhiSplitter:
                     nxt = j + len(rule.surface)
                     if nxt >= n:  # 規則用掉了結尾，後面已沒有詞可接
                         continue
-                    ws = self._word_score(word, n) - rule.cost
-                    for sc, words, rules in best(nxt, rule.right):
-                        cands.append((ws + sc, (word,) + words, (rule,) + rules))
+                    ws = self._word_score(word, n, nxt - i) - rule.cost
+                    # 表面形式：母音融合（a + i → e）時兩詞寫在一起，以「~」標記不加空白
+                    piece = s[i:nxt] + ("~" if rule.right else "")
+                    for sc, words, rules, surf in best(nxt, rule.right):
+                        cands.append((ws + sc, (word,) + words, (rule,) + rules, (piece,) + surf))
             cands.sort(key=lambda x: -x[0])
             # 同樣的切分只留一次
             uniq, seen = [], set()
@@ -121,17 +134,17 @@ class SandhiSplitter:
                 unit = s[: n // k]
                 # 疊用本身就是強證據，即使片段不在字典中（多為非梵語的音節）
                 sc = 0.5 + 0.5 * self.word_conf(unit)
-                found.append((sc, (unit,) * k, ()))
+                found.append((sc, (unit,) * k, (), (unit,) * k))
         found.sort(key=lambda x: -x[0])
         results: list[Split] = []
         seen: set[tuple[str, ...]] = set()
-        for sc, words, rules in found:
+        for sc, words, rules, surf in found:
             if len(results) >= top:
                 break
             names = [r.name for r in rules if r is not ZERO]
             if not rules and len(words) > 1 and len(set(words)) == 1:
                 names = ["疊用：同一片段重複（咒語常見，如 huru huru）"]
-            sp = Split(text=text, words=list(words),
+            sp = Split(text=text, words=list(words), surface=list(surf),
                        rules=names,
                        score=sc + WORD_PENALTY,
                        unknown=[w for w in words if self.word_conf(w) == 0])

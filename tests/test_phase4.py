@@ -159,9 +159,11 @@ def test_joined_words(sp):
 
 
 def test_visarga_rule_reported(sp):
-    best = sp.split("namobhagavate")[0]
-    assert best.words == ["namaḥ", "bhagavate"]
-    assert any("-aḥ + 有聲子音 → -o" in r for r in best.rules)
+    res = sp.split("namobhagavate")
+    assert res[0].words[1] == "bhagavate" and res[0].words[0] in ("namo", "namaḥ")
+    assert res[0].spaced == "namo bhagavate"
+    restored = next(r for r in res if r.words[0] == "namaḥ")
+    assert any("-aḥ + 有聲子音 → -o" in r for r in restored.rules)
 
 
 def test_top3_and_reduplication(sp):

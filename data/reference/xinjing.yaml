@@ -1,0 +1,20 @@
+key: xinjing
+name: 般若心經咒
+sources:
+  - "F. Max Müller & Bunyiu Nanjio (eds.), The Ancient Palm-Leaves containing the Prajñā-Pāramitā-Hṛidaya-Sūtra and the Ushṇīsha-Vijaya-Dhāraṇī, Anecdota Oxoniensia, Aryan Series I.3, Oxford 1884（法隆寺貝葉本）"
+  - "Edward Conze, The Prajñāpāramitā-hṛdaya Sūtra, in Thirty Years of Buddhist Studies, Oxford 1967"
+work: T0251
+lines:
+  - hanzi: 揭帝揭帝
+    iast: gate gate
+    syllables: 揭=ga 帝=te 揭=ga 帝=te
+  - hanzi: 般羅揭帝
+    iast: pāragate
+    syllables: 般=pā 羅=ra 揭=ga 帝=te
+  - hanzi: 般羅僧揭帝
+    iast: pārasaṃgate
+    syllables: 般=pā 羅=ra 僧=saṃ 揭=ga 帝=te
+  - hanzi: 菩提僧莎訶
+    iast: bodhi svāhā
+    syllables: 菩=bo 提=dhi 僧=- 莎=svā 訶=hā
+    note: T0251 多一「僧」字，梵本無對應。

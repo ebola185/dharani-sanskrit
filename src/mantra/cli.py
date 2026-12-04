@@ -446,10 +446,131 @@ def sandhi(
                 typer.echo(f"     字典查不到：{', '.join(r.unknown)}")
 
 
+SOURCE_LABEL = {"rule": "規則", "reference": "已知對照", "llm": "LLM 推測", "human": "人工"}
+
+
+def _word_analyses(words: list[str]) -> list[dict]:
+    from mantra.morphology.analyzer import default_analyzer
+
+    an = default_analyzer()
+    out = []
+    for w in words:
+        a = an.best(w)
+        if a is None:
+            out.append({"word": w, "stem": "", "pos": "（字典查不到）", "grammar": "", "meaning": ""})
+        else:
+            out.append({"word": w, "stem": a.stem, "pos": a.pos, "grammar": a.grammar,
+                        "meaning": a.zh or a.en[:80]})
+    return out
+
+
+def _print_result(label: str, res, show: int, verbose: bool) -> None:
+    typer.echo(f"■ {label}　{res.text}")
+    if not res.candidates:
+        typer.echo("    （沒有候選）")
+    for i, c in enumerate(res.candidates[:show], 1):
+        typer.echo(f"  {i}. {c.text}　信心 {c.score:.2f}（{SOURCE_LABEL.get(c.source, c.source)}）")
+        if c.split and len(c.split) > 1:
+            typer.echo(f"     連音拆解：{' + '.join(c.split)}")
+        if verbose or i == 1:
+            typer.echo(f"     依據：{c.rationale}")
+        if verbose and c.syllables:
+            for hz, syl, basis in c.syllables:
+                typer.echo(f"       {hz} → {syl}：{basis}")
+    if res.candidates and res.candidates[0].split:
+        typer.echo("     第 1 名的詞法：")
+        for a in _word_analyses(res.candidates[0].split):
+            if a["stem"]:
+                typer.echo(f"     · {a['word']}：{a['stem']}［{a['pos']}］{a['grammar']}"
+                           + (f"　{a['meaning']}" if a["meaning"] else ""))
+    typer.echo("")
+
+
 @app.command()
-def reconstruct(mantra_id: int) -> None:
-    """還原 IAST、拆解連音、詞法分析。"""
-    _todo("Phase 5")
+def reconstruct(
+    mantra_id: int = typer.Argument(None, help="咒語編號（mantra mantras 可查）；用 --text 時可省略"),
+    text: str = typer.Option(None, "--text", help="直接還原一段漢字，例：\"唵麼抳鉢訥銘(二合)吽\"，可用 | 分句"),
+    top: int = typer.Option(3, "--top", help="每句列出幾個候選"),
+    use_llm: bool = typer.Option(False, "--llm", help="規則法分數過低時請 Claude 補充（需要 ANTHROPIC_API_KEY，結果標為 LLM 推測）"),
+    reference: int = typer.Option(None, "--reference", help="以哪個版本的分句為準（版本編號）"),
+    no_known: bool = typer.Option(False, "--rules-only", help="不用已知對照（data/reference），只看規則法的結果"),
+    verbose: bool = typer.Option(False, "-v", "--verbose", help="列出每個字的音節依據"),
+    max_len: int = typer.Option(8, "--max-len", help="沒有句數或標點時，每句最多幾字"),
+) -> None:
+    """漢字音譯 → 梵語 IAST 候選（附信心與依據），並做連音拆解與詞法分析。"""
+    from mantra.morphology.lexicon import MW_DB
+    from mantra.reconstruct.pipeline import reconstruct_units
+
+    if not MW_DB.exists():
+        typer.echo("⚠ 尚未安裝字典，候選只依語音排序。建議先執行：mantra setup-lexicon", err=True)
+    if use_llm:
+        from mantra.reconstruct import llm
+
+        if not llm.available():
+            typer.echo("⚠ 沒有設定 ANTHROPIC_API_KEY 或未安裝 anthropic 套件，略過 LLM。", err=True)
+    typer.echo("提醒：以下都是推測，請對照依據判斷；信心分數只用來排序。\n")
+
+    if text:
+        from mantra.segment.splitter import parse_text, resplit, split
+
+        if "|" in text:
+            spec = "|".join("".join(u.char for u in parse_text(part).units) for part in text.split("|"))
+            segs = resplit(_units_of(text), spec)
+        else:
+            segs = split(text, max_len=max_len)
+        for s in segs:
+            res = reconstruct_units(s.units, top=top, use_llm=use_llm, use_reference=not no_known)
+            _print_result(f"第 {s.index} 句", res, top, verbose)
+        return
+    if mantra_id is None:
+        typer.echo("✗ 請給咒語編號，或用 --text 直接輸入漢字", err=True)
+        raise typer.Exit(code=2)
+
+    from mantra.db import DB
+    from mantra.segment.aligner import build_table
+
+    db = DB()
+    m = db.mantra(mantra_id)
+    vs = db.versions(mantra_id) if m else []
+    if not vs:
+        typer.echo(f"✗ 找不到咒語 #{mantra_id} 或沒有納入版本", err=True)
+        raise typer.Exit(code=2)
+    segs = [_version_segments(db, v, max_len) for v in vs]
+    names = [v["work"] for v in vs]
+    ids = [v["id"] for v in vs]
+    ref_idx = ids.index(reference) if reference in ids else next(
+        (k for k, v in enumerate(vs) if "種子" in (v["found_by"] or "")), None)
+    table = build_table(names, segs, reference=ref_idx)
+    ref_idx = table.reference
+    seg_ids = db.replace_segments(ids[ref_idx], segs[ref_idx])
+    for k, v in enumerate(vs):
+        if k != ref_idx:
+            db.replace_segments(v["id"], segs[k])
+    typer.echo(f"咒語 #{mantra_id} {m['name']}：以版本 {ids[ref_idx]} {names[ref_idx]} 的分句為準，"
+               f"共 {len(table.rows)} 句；其他版本當作對照。\n")
+    llm_count = 0
+    for k, row in enumerate(table.rows):
+        ref_cell = row.cells[ref_idx]
+        units = [u for u in ref_cell.units if u is not None]
+        if not units:
+            continue
+        parallels = [f"{names[j]}：{c.text}" for j, c in enumerate(row.cells) if j != ref_idx and c.text]
+        res = reconstruct_units(units, parallels, top=max(top, 5), use_llm=use_llm, use_reference=not no_known)
+        llm_count += res.llm_used
+        seg_idx = segs[ref_idx][k].index if k < len(segs[ref_idx]) else k + 1
+        seg_id = seg_ids[k] if k < len(seg_ids) else None
+        analyses = _word_analyses(res.candidates[0].split) if res.candidates and res.candidates[0].split else []
+        db.save_reconstructions(seg_id, ids[ref_idx], seg_idx, res.hanzi, res.candidates, analyses)
+        _print_result(f"第 {seg_idx} 句", res, top, verbose)
+        if parallels:
+            typer.echo("     對照：" + "；".join(parallels) + "\n")
+    typer.echo(f"已存進資料庫（每句前 5 個候選）。" + (f"其中 {llm_count} 句用了 LLM。" if llm_count else ""))
+
+
+def _units_of(text: str):
+    from mantra.segment.splitter import parse_text
+
+    return parse_text(text.replace("|", "")).units
 
 
 @app.command()

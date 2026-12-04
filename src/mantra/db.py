@@ -53,6 +53,16 @@ class DB:
         self.conn = sqlite3.connect(self.path)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        self._migrate()
+
+    def _migrate(self) -> None:
+        """舊資料庫補上新欄位（Phase 5：還原結果記錄版本、句序、漢字與詳細依據）。"""
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(reconstructions)")}
+        for name, typ in (("version_id", "INTEGER"), ("seg_idx", "INTEGER"), ("hanzi", "TEXT"),
+                          ("rank", "INTEGER"), ("detail", "TEXT")):
+            if name not in cols:
+                self.conn.execute(f"ALTER TABLE reconstructions ADD COLUMN {name} {typ}")
+        self.conn.commit()
 
     def close(self) -> None:
         self.conn.close()
@@ -136,6 +146,45 @@ class DB:
     def segments(self, version_id: int) -> list[sqlite3.Row]:
         return self.conn.execute(
             "SELECT * FROM segments WHERE version_id=? ORDER BY idx", (version_id,)).fetchall()
+
+    # -- 還原結果 -------------------------------------------------------------
+    def save_reconstructions(self, segment_id: int, version_id: int, seg_idx: int, hanzi: str,
+                             candidates: list, analyses: list[dict] | None = None) -> list[int]:
+        """存一句的候選。先刪掉同一句（同版本、同句序、同漢字）舊的推測，人工修正（human）保留。"""
+        old = self.conn.execute(
+            "SELECT id FROM reconstructions WHERE version_id=? AND seg_idx=? AND hanzi=? AND source!='human'",
+            (version_id, seg_idx, hanzi)).fetchall()
+        for (rid,) in old:
+            self.conn.execute("DELETE FROM analyses WHERE reconstruction_id=?", (rid,))
+            self.conn.execute("DELETE FROM reconstructions WHERE id=?", (rid,))
+        ids = []
+        for rank, c in enumerate(candidates, 1):
+            cur = self.conn.execute(
+                "INSERT INTO reconstructions (segment_id, iast, score, source, rationale, created_at,"
+                " version_id, seg_idx, hanzi, rank, detail) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (segment_id, c.text, c.score, c.source, c.rationale, time.time(), version_id, seg_idx,
+                 hanzi, rank, json.dumps(c.to_dict(), ensure_ascii=False)))
+            ids.append(cur.lastrowid)
+        if ids and analyses:
+            for a in analyses:
+                self.conn.execute(
+                    "INSERT INTO analyses (reconstruction_id, word, stem, pos, inflection, meaning, sandhi_rule)"
+                    " VALUES (?,?,?,?,?,?,?)",
+                    (ids[0], a["word"], a["stem"], a["pos"], a["grammar"], a["meaning"], a.get("sandhi", "")))
+        self.conn.commit()
+        return ids
+
+    def reconstructions(self, version_id: int, seg_idx: int | None = None) -> list[sqlite3.Row]:
+        q = "SELECT * FROM reconstructions WHERE version_id=?"
+        args: list = [version_id]
+        if seg_idx is not None:
+            q += " AND seg_idx=?"
+            args.append(seg_idx)
+        return self.conn.execute(q + " ORDER BY seg_idx, source='human' DESC, rank", args).fetchall()
+
+    def analyses(self, reconstruction_id: int) -> list[sqlite3.Row]:
+        return self.conn.execute(
+            "SELECT * FROM analyses WHERE reconstruction_id=? ORDER BY id", (reconstruction_id,)).fetchall()
 
     # -- 人工修正紀錄 -------------------------------------------------------
     def log_edit(self, target: str, target_id: int, field: str, old, new, note: str = "") -> None:

@@ -8,29 +8,35 @@
 #   en:    英文簡述（取自 Monier-Williams 的意思為主）
 #   zh:    中文傳統解釋
 #   grammar: 若可作一般語法解析，附上（可省略）
+#   hanzi: 常見的漢字音譯寫法（漢字→梵語還原時當作整段對照，屬佛典音譯慣例；可自行增補）
 
 oṃ:
+  hanzi: [唵, 嗡, 俺]
   forms: [oṃ, om, auṃ]
   type: 種子字
   en: "sacred syllable of assent and invocation (MW: om, ind.)"
   zh: "咒首發語，表歸命、攝持、三身（法報化）等義；常譯「唵」。"
 hūṃ:
+  hanzi: [吽, 𤙖, 虎𤙖, 吘]
   forms: [hūṃ, hūm, huṃ, hum]
   type: 種子字
   en: "mystical syllable (MW: hūm, ind., an exclamation)"
   zh: "常用於咒尾或句中，表菩提心、摧伏、金剛心等；常譯「吽」。"
 svāhā:
+  hanzi: [娑婆訶, 莎婆訶, 薩婆訶, 娑嚩賀, 薩嚩賀, 莎嚩賀, 娑縛賀, 莎訶, 娑訶, 沙婆訶, 薩訶, 娑婆賀]
   forms: [svāhā]
   type: 套語
   en: "hail! may (it) be well offered (MW: svāhā, ind., exclamation used in offering oblations)"
   zh: "咒尾套語，表成就、吉祥、圓滿、息災增益；常譯「娑婆訶、莎訶、娑嚩賀」。"
   grammar: "不變詞（感嘆用）；另作陰性名詞時為「供物、Agni 之妻」"
 phaṭ:
+  hanzi: [泮吒, 發吒, 泮, 癹吒]
   forms: [phaṭ, phaṭ]
   type: 種子字
   en: "crack! (onomatopoeic; a mystical syllable used in incantations, MW)"
   zh: "表摧破、降伏障礙；常譯「泮吒、發吒、泮」。"
 hrīḥ:
+  hanzi: [紇哩, 頡哩, 訖哩, 紇利]
   forms: [hrīḥ, hrīh, hrīṃ, hrīm]
   type: 種子字
   en: "seed syllable"
@@ -66,12 +72,14 @@ hoḥ:
   en: "seed syllable / exclamation"
   zh: "表歡喜；四攝咒最後一字。"
 namaḥ:
+  hanzi: [南無, 南謨, 曩謨, 曩莫, 娜謨, 那謨, 納慕, 那莫, 曩麼, 娜麼]
   forms: [namaḥ, namo, nama, namas, namaś, namaṣ]
   type: 套語
   en: "bow, obeisance, adoration (MW: namas, n.)"
   zh: "歸命、敬禮；常譯「南無、曩謨、娜謨」。後接與格（dative）表示禮敬的對象。"
   grammar: "中性名詞 namas，單數主格／業格（namo 為 namaḥ 在有聲音前的連音形）"
 tadyathā:
+  hanzi: [怛姪他, 怛姪哆, 怛你也他, 怛儞也他, 怛地也他, 哆地夜他, 怛𭔞他, 跢姪他]
   forms: [tadyathā, tad yathā]
   type: 套語
   en: "namely, thus, as follows (tad + yathā)"

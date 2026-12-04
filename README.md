@@ -11,7 +11,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 - [x] Phase 2：轉寫（音節／注音／天城體／悉曇體）
 - [x] Phase 3：分句、版本搜尋、對齊
 - [x] Phase 4：字典與連音拆解（Monier-Williams；詞法分析、連音反向拆解）
-- [ ] Phase 5：漢字→梵語還原
+- [x] Phase 5：漢字→梵語還原（規則＋已知對照＋可選 LLM）
 - [ ] Phase 6：HTML 報告與人工修正
 
 ## 在 Windows 上安裝（PowerShell）
@@ -77,6 +77,21 @@ mantra sandhi "namoratnatrayāya oṃmaṇipadmehūṃ"
 - 種子字與咒語套語（oṃ、hūṃ、svāhā、phaṭ、namo、tadyathā…）查 `config/mantra_words.yaml`，依傳統解釋，不硬套一般詞法。
 - 中文簡釋在 `config/zh_glosses.yaml`，可以自行增補；英文字義一律是 Monier-Williams 原文。
 - 字典查不到的片段（如 huru huru）會標示「字典查不到」，可能是非梵語的咒語音節。
+
+### 漢字 → 梵語還原（Phase 5）
+
+```powershell
+mantra reconstruct 2                     # 還原咒語 #2 的每一句（先 find-variants，建議先 align）
+mantra reconstruct 2 -v                  # 列出每個字的音節依據
+mantra reconstruct 2 --rules-only        # 不用已知對照，只看規則法
+mantra reconstruct --text "揭帝揭帝|般羅揭帝|般羅僧揭帝|菩提僧莎訶"   # 直接輸入漢字，| 分句
+mantra reconstruct 3 --llm               # 規則法分數低的句子請 Claude 補充（需要 API 金鑰）
+```
+
+- 每句列出多個 IAST 候選，附信心分數與來源：**已知對照**（`data/reference/`，附梵本出處）、**規則**、**LLM 推測**。
+- 規則法的依據：智廣《悉曇字記》（T2132）的字母對照、《廣韻》中古音推出的音值、夾注（引、二合、半音、重、輕、反切）、咒語套語（`config/mantra_words.yaml`），最後用梵語字典檢查能不能拆成真實的詞。
+- 結果存進資料庫；人工修正（Phase 6）另存一筆，不會被重新推算蓋掉。
+- `--llm` 需要先安裝 `pip install -e ".[llm]"`，並設定環境變數 `ANTHROPIC_API_KEY`（或用 `ant auth login` 登入）。只送出漢字原文、夾注、其他譯本對照和規則法候選。
 
 - `find-variants` 會列出候選版本與相似度，讓你輸入要納入的編號後才存檔。
 - 換字是否「音近」依《廣韻》中古音判斷，見 `src/mantra/variants/normalize.py`；《廣韻》沒收的咒語用字可在 `config/char_variants.yaml` 補上。
