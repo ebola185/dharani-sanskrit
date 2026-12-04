@@ -1,4 +1,4 @@
-"""命令列介面。Phase 0 只有骨架，各指令會在後續 Phase 逐步實作。"""
+"""命令列介面（mantra 指令）。"""
 
 from __future__ import annotations
 
@@ -9,11 +9,6 @@ import typer
 from mantra import __version__
 
 app = typer.Typer(help="佛經咒語研究工具", no_args_is_help=True, add_completion=False)
-
-
-def _todo(phase: str) -> None:
-    typer.echo(f"此指令尚未實作（預定在 {phase} 完成）。")
-    raise typer.Exit(code=1)
 
 
 @app.command()
@@ -253,6 +248,20 @@ def list_mantras() -> None:
             mark = "✓" if v["selected"] else "　"
             split_mark = "（手動分句）" if v["manual_splits"] else ""
             typer.echo(f"   {mark} 版本 {v['id']}：{v['work']} {v['citation']}{split_mark}  {v['text'][:50]}")
+
+
+@app.command("rename")
+def rename_mantra(mantra_id: int, name: str = typer.Argument(..., help="新的名稱，例：往生咒")) -> None:
+    """修改咒語的名稱（報告標題會用這個名稱）。"""
+    from mantra.db import DB
+
+    db = DB()
+    if db.mantra(mantra_id) is None:
+        typer.echo(f"✗ 找不到咒語 #{mantra_id}", err=True)
+        raise typer.Exit(code=2)
+    db.conn.execute("UPDATE mantras SET name=? WHERE id=?", (name, mantra_id))
+    db.conn.commit()
+    typer.echo(f"✓ 咒語 #{mantra_id} 改名為「{name}」")
 
 
 @app.command("pick")
@@ -561,7 +570,7 @@ def reconstruct(
         seg_id = seg_ids[k] if k < len(seg_ids) else None
         analyses = _word_analyses(res.candidates[0].split) if res.candidates and res.candidates[0].split else []
         db.save_reconstructions(seg_id, ids[ref_idx], seg_idx, res.hanzi, res.candidates, analyses)
-        _print_result(f"第 {seg_idx} 句", res, top, verbose)
+        _print_result(f"第 {seg_idx} 句（句子編號 {seg_id}）", res, top, verbose)
         if parallels:
             typer.echo("     對照：" + "；".join(parallels) + "\n")
     typer.echo(f"已存進資料庫（每句前 5 個候選）。" + (f"其中 {llm_count} 句用了 LLM。" if llm_count else ""))
@@ -574,15 +583,78 @@ def _units_of(text: str):
 
 
 @app.command()
-def report(mantra_id: int, output: str = typer.Option("report.html", "-o", "--output")) -> None:
-    """產生 HTML 報告。"""
-    _todo("Phase 6")
+def report(
+    mantra_id: int,
+    output: str = typer.Option(None, "-o", "--output", help="輸出檔名（預設：咒語名稱.html）"),
+    reference: int = typer.Option(None, "--reference", help="以哪個版本的分句為準（版本編號）"),
+    no_embed: bool = typer.Option(False, "--no-embed-fonts", help="不內嵌字型，改連 Google Fonts（檔案較小，但需要網路）"),
+    max_len: int = typer.Option(8, "--max-len", help="沒有句數或標點時，每句最多幾字"),
+) -> None:
+    """產生完整的 HTML 報告（版本對照、IAST、連音、詞法、注音、天城體、悉曇體、出處）。"""
+    import re
+    from pathlib import Path
+
+    from mantra.db import DB
+    from mantra.report.html import write_report
+
+    db = DB()
+    m = db.mantra(mantra_id)
+    if m is None:
+        typer.echo(f"✗ 找不到咒語 #{mantra_id}", err=True)
+        raise typer.Exit(code=2)
+    out = Path(output) if output else Path(re.sub(r'[\\/:*?"<>|]', "_", m["name"])[:40] + ".html")
+    try:
+        write_report(db, mantra_id, out, embed_fonts=not no_embed, reference=reference, max_len=max_len)
+    except ValueError as e:
+        typer.echo(f"✗ {e}", err=True)
+        raise typer.Exit(code=2)
+    typer.echo(f"✓ 報告已存成 {out.resolve()}\n  用瀏覽器開啟即可（字型已內嵌，離線也能顯示悉曇體）。")
 
 
 @app.command()
-def edit(segment_id: int, iast: str = typer.Option(..., "--iast")) -> None:
-    """人工修正某一句的 IAST。"""
-    _todo("Phase 6")
+def edit(
+    segment_id: int = typer.Argument(..., help="句子編號（報告中每句下方有，或用 --list 查）"),
+    iast: str = typer.Option(None, "--iast", help="修正後的 IAST，詞間用空白，例：\"pāragate\""),
+    note: str = typer.Option("", "--note", help="修正理由或出處（會顯示在報告的「依據」）"),
+    undo: bool = typer.Option(False, "--undo", help="撤銷這句最近一次的人工修正"),
+) -> None:
+    """人工修正某一句的 IAST。修正另存一筆，原本的推測不會被覆蓋；可用 --undo 撤銷。"""
+    import unicodedata
+
+    from mantra.db import DB
+
+    db = DB()
+    seg = db.segment(segment_id)
+    if seg is None:
+        typer.echo(f"✗ 找不到句子 {segment_id}（重新執行 align／reconstruct 後編號可能改變，請看最新的報告）", err=True)
+        raise typer.Exit(code=2)
+    rows = [r for r in db.reconstructions(seg["version_id"], seg["idx"]) if r["hanzi"] == seg["hanzi"]]
+    current = rows[0]["iast"] if rows else ""
+    typer.echo(f"句子 {segment_id}：{seg['text']}")
+    if undo:
+        human = [r for r in rows if r["source"] == "human"]
+        if not human:
+            typer.echo("這句沒有人工修正可以撤銷。")
+            raise typer.Exit(code=1)
+        db.delete_reconstruction(human[0]["id"])
+        db.log_edit("segment", segment_id, "iast", human[0]["iast"], None, "撤銷")
+        rest = [r for r in rows if r["id"] != human[0]["id"]]
+        typer.echo(f"已撤銷「{human[0]['iast']}」，現在採用：{rest[0]['iast'] if rest else '（無）'}")
+        return
+    if iast is None:
+        for r in rows[:6]:
+            typer.echo(f"  {r['iast']}　{SOURCE_LABEL.get(r['source'], r['source'])}　信心 {r['score']:.2f}")
+        typer.echo('用 --iast "…" 修正，例：mantra edit %d --iast "%s" --note "依某某梵本"' % (segment_id, current or "…"))
+        return
+    new = unicodedata.normalize("NFC", " ".join(iast.split()))
+    if new.isascii() and any(c in new for c in "AIURMHzSTDN"):
+        typer.echo("⚠ 看起來像 ASCII 轉寫（Harvard-Kyoto 等）。本工具以 IAST 為準，請用含變音符號的寫法，例：pāragate。", err=True)
+    db.add_human_reconstruction(segment_id, seg["version_id"], seg["idx"], seg["hanzi"], new, note)
+    db.log_edit("segment", segment_id, "iast", current, new, note)
+    typer.echo(f"✓ 已存：{current or '（無）'} → {new}（人工修正，原本的推測仍保留）")
+    from mantra.script import to_devanagari
+
+    typer.echo(f"  天城體：{to_devanagari(new)}")
 
 
 def main() -> None:

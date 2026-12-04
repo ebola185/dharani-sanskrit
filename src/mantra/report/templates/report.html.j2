@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ mantra.name }}｜咒語研究報告</title>
+<style>
+{{ font_css | safe }}
+:root{--ink:#222;--muted:#666;--line:#ddd;--accent:#8a6d3b;--bg:#fbf8f1}
+body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);max-width:1060px;margin:0 auto;padding:1.5em 1.2em 4em;line-height:1.6}
+h1{margin:.2em 0}h2{border-bottom:2px solid var(--accent);padding-bottom:.2em;margin-top:2em}
+.muted{color:var(--muted)}.small{font-size:.85em}
+.warn{background:#fff6e0;border-left:4px solid #e0a000;padding:.6em 1em;margin:1em 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:.35em .6em;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:normal}
+.iast{font-family:"Noto Sans","Segoe UI","Gentium Plus",serif;font-weight:bold}
+.deva{font-family:"Noto Sans Devanagari",sans-serif;font-size:1.25em}
+.sidd{font-family:"Noto Sans Siddham",sans-serif;font-size:1.5em}
+.badge{font-size:.75em;padding:.1em .5em;border-radius:3px;color:#fff;white-space:nowrap;vertical-align:middle}
+.b-reference{background:#2e7d32}.b-rule{background:#5c6f8a}.b-llm{background:#b26a00}.b-human{background:#6a1b9a}
+.seg{border:1px solid var(--line);border-radius:8px;margin:1.2em 0;padding:.4em 1.1em 1em;break-inside:avoid}
+.seg h3{margin:.4em 0 .5em;font-size:1.15em}.seg h3 .hz{font-size:1.15em}
+.kv{display:grid;grid-template-columns:7em 1fr;gap:.35em .8em;align-items:baseline}
+.kv>div:nth-child(odd){color:var(--muted);text-align:right}
+.big{font-size:1.35em}
+.vers td.ref{background:var(--bg)}.vers td:first-child{width:9em;color:var(--muted)}
+.sound{background:#fff1b8}.subst{background:#ffc9c9;font-weight:bold}.insert{background:#c9f2c9}.delete{color:#c00}.order{color:#a0a}
+.legend span{padding:0 .4em;margin-right:.4em}
+details{margin:.2em 0}summary{cursor:pointer;color:#2a5db0}
+ul.others{margin:.2em 0;padding-left:1.2em}ul.others li{margin:.15em 0}
+.word{margin:.15em 0}.word .alt{color:var(--muted);font-size:.88em;margin-left:1.2em}
+.edit{font-family:Consolas,monospace;font-size:.82em;background:#f3f3f3;padding:.15em .4em;border-radius:3px}
+footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size:.88em;color:#444}
+@media print{.seg{page-break-inside:avoid}details{display:block}summary{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="muted small">咒語研究報告｜產生時間 {{ generated }}</p>
+  <h1>{{ mantra.name }}</h1>
+  {% if aliases %}<p class="muted">別名：{{ aliases | join("、") }}</p>{% endif %}
+  <div class="warn">
+    本報告的梵語（IAST）是<b>學術推測</b>：漢字音譯 → 梵語不是一對一的確定轉換。
+    每句都標出來源與信心分數，並列出其他候選。來源分四種：
+    <span class="badge b-reference">已知對照</span> 有梵本出處；
+    <span class="badge b-rule">規則推測</span> 由音韻規則推算；
+    <span class="badge b-llm">LLM 推測</span> 由語言模型提出；
+    <span class="badge b-human">人工修正</span> 使用者修改。
+    信心分數只用來排序，不代表正確機率。
+  </div>
+</header>
+
+<h2>摘要</h2>
+<div class="kv">
+  <div>版本數</div><div>{{ versions | length }} 個（以 {{ versions | selectattr("is_ref") | map(attribute="name") | first }} 的分句為準）</div>
+  <div>句數</div><div>{{ segments | length }} 句</div>
+  <div>來源統計</div><div>{% for k, n in stats.items() if n %}<span class="badge b-{{ k }}">{{ source_label[k] }}</span> {{ n }} 句　{% endfor %}</div>
+  <div>全文 IAST</div><div class="iast">{{ full_iast }}</div>
+</div>
+{% if any_computed %}<p class="muted small">＊部分句子資料庫中沒有還原結果，是產生報告時現算的（標示「現算」）。執行 <span class="edit">mantra reconstruct {{ mantra.id }}</span> 可存檔。</p>{% endif %}
+
+<h2>版本清單</h2>
+<table>
+  <tr><th>編號</th><th>經號</th><th>經名</th><th>譯者</th><th>出處</th></tr>
+  {% for v in versions %}
+  <tr{% if v.is_ref %} style="background:var(--bg)"{% endif %}>
+    <td>{{ v.id }}{% if v.is_ref %}＊{% endif %}</td><td>{{ v.name }}</td><td>{{ v.title }}</td>
+    <td>{{ v.dynasty }} {{ v.byline }}</td><td class="small">{{ v.citation }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted small">＊＝分句依據的版本。</p>
+<p class="legend small">版本對照圖例：{% for k in ["sound", "subst", "insert", "delete"] %}<span class="{{ k }}">{{ diff_labels[k] }}</span>{% endfor %}　{{ gap_mark }}＝缺字　<span class="order">↕</span>＝順序不同</p>
+
+<h2>逐句分析</h2>
+{% for s in segments %}
+<section class="seg" id="seg-{{ s.index }}">
+  <h3>第 {{ s.index }} 句{% if s.label %}<span class="muted small">（原文句數「{{ s.label }}」）</span>{% endif %}　<span class="hz">{{ s.text }}</span></h3>
+  <div class="kv">
+    <div>版本對照</div>
+    <div><table class="vers">{% for v in s.versions %}<tr><td>{{ v.name }}{% if v.is_ref %}＊{% endif %}</td><td class="{{ 'ref' if v.is_ref }}">{{ v.html | safe }}</td></tr>{% endfor %}</table></div>
+    <div>夾注</div><div>{% if s.notes %}{% for n in s.notes %}({{ n }}){% endfor %}{% else %}<span class="muted">（無）</span>{% endif %}</div>
+    {% if s.chosen %}
+    <div>IAST</div>
+    <div><span class="iast big">{{ s.chosen.text }}</span>
+      <span class="badge b-{{ s.chosen.source }}">{{ source_label[s.chosen.source] }}</span>
+      <span class="muted small">信心 {{ "%.2f" | format(s.chosen.score) }}{% if s.computed_now %}・現算{% endif %}</span>
+      <details><summary>依據</summary><div class="small">{{ s.chosen.rationale }}</div>
+        {% if s.chosen.syllables %}<ul class="small">{% for h, syl, b in s.chosen.syllables %}<li><b>{{ h }} → {{ syl }}</b>：{{ b }}</li>{% endfor %}</ul>{% endif %}
+      </details>
+      {% if s.others %}<details><summary>其他候選（{{ s.others | length }}）</summary><ul class="others small">
+        {% for c in s.others %}<li><span class="iast">{{ c.text }}</span> <span class="badge b-{{ c.source }}">{{ source_label[c.source] }}</span> 信心 {{ "%.2f" | format(c.score) }}　<span class="muted">{{ c.rationale[:160] }}</span></li>{% endfor %}
+      </ul></details>{% endif %}
+    </div>
+    <div>Sandhi</div>
+    <div>{% if s.split | length > 1 %}<span class="iast">{{ s.split | join(" + ") }}</span>{% else %}<span class="muted">（不需拆解）</span>{% endif %}
+      {% if s.split_rules %}<div class="small muted">{% for r in s.split_rules %}{{ r }}{% if not loop.last %}；{% endif %}{% endfor %}</div>{% endif %}</div>
+    <div>詞法</div>
+    <div>{% for w in s.words %}<div class="word"><span class="iast">{{ w.word }}</span>：
+      {% if w.readings %}{% set a = w.readings[0] %}{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% endif %}
+        {% if a.en %}<span class="muted small"> {{ a.en[:90] }}</span>{% endif %}
+        {% if a.note %}<div class="alt">{{ a.note }}</div>{% endif %}
+        {% for b in w.readings[1:] %}<div class="alt">或：{{ b.stem }}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
+      {% else %}<span class="muted">字典查不到（可能是非梵語的咒語音節）</span>{% endif %}
+    </div>{% endfor %}</div>
+    <div>注音</div><div>{{ s.zhuyin }}</div>
+    <div>天城體</div><div class="deva">{{ s.deva }}</div>
+    <div>悉曇體</div><div class="sidd">{{ s.siddham }}</div>
+    {% else %}
+    <div>IAST</div><div class="muted">（尚無還原結果）</div>
+    {% endif %}
+    <div>出處</div><div class="small">{{ s.citation }}</div>
+    {% if s.segment_id %}<div>人工修正</div><div><span class="edit">mantra edit {{ s.segment_id }} --iast "…"</span></div>{% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<footer>
+  <h2>參考資料</h2>
+  <ul>
+    {% for r in references %}<li>已知對照「{{ r.name }}」：{% for src in r.sources %}{{ src }}{% if not loop.last %}；{% endif %}{% endfor %}</li>{% endfor %}
+    <li>智廣《悉曇字記》，CBETA T54, no. 2132（悉曇字母與漢字對照）。</li>
+    <li>《廣韻》音韻地位：nk2028/qieyun-data（CC0）。</li>
+    <li>Monier-Williams, <i>Sanskrit-English Dictionary</i> (1899)，Cologne Digital Sanskrit Dictionaries（CC BY-NC-SA 3.0）。</li>
+    <li>字型：Noto Sans Siddham、Noto Sans Devanagari（SIL Open Font License 1.1）。</li>
+  </ul>
+  <h2>授權聲明</h2>
+  <p>經文出自 CBETA 中華電子佛典協會（<a href="https://www.cbeta.org">cbeta.org</a>），依 CC BY-NC-SA 3.0 TW 授權使用；各句出處已標示經號、冊、頁、欄、行。
+  本報告含 CBETA 與 Monier-Williams 的內容，依其「姓名標示—非商業性—相同方式分享」條款，僅供非商業使用，轉載時請保留出處。</p>
+  <p class="muted small">由佛經咒語研究工具（mantra-tool）產生。</p>
+</footer>
+</body>
+</html>

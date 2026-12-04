@@ -12,7 +12,7 @@ Python 命令列工具＋本機 HTML 報告，用來研究漢譯佛經中的咒�
 - [x] Phase 3：分句、版本搜尋、對齊
 - [x] Phase 4：字典與連音拆解（Monier-Williams；詞法分析、連音反向拆解）
 - [x] Phase 5：漢字→梵語還原（規則＋已知對照＋可選 LLM）
-- [ ] Phase 6：HTML 報告與人工修正
+- [x] Phase 6：HTML 報告與人工修正
 
 ## 在 Windows 上安裝（PowerShell）
 
@@ -92,6 +92,31 @@ mantra reconstruct 3 --llm               # 規則法分數低的句子請 Claude
 - 規則法的依據：智廣《悉曇字記》（T2132）的字母對照、《廣韻》中古音推出的音值、夾注（引、二合、半音、重、輕、反切）、咒語套語（`config/mantra_words.yaml`），最後用梵語字典檢查能不能拆成真實的詞。
 - 結果存進資料庫；人工修正（Phase 6）另存一筆，不會被重新推算蓋掉。
 - `--llm` 需要先安裝 `pip install -e ".[llm]"`，並設定環境變數 `ANTHROPIC_API_KEY`（或用 `ant auth login` 登入）。只送出漢字原文、夾注、其他譯本對照和規則法候選。
+
+### 報告與人工修正（Phase 6）
+
+```powershell
+mantra report 2                          # 產生「咒語名稱.html」，用瀏覽器開啟
+mantra report 2 -o 心經咒報告.html
+mantra edit 848                          # 看這句目前的候選（句子編號在報告每句下方）
+mantra edit 848 --iast "pāragate" --note "依 Conze 1967"   # 人工修正
+mantra edit 848 --undo                   # 撤銷最近一次修正
+mantra rename 3 往生咒                    # 修改咒語名稱（報告標題）
+```
+
+- 報告每句一個區塊：版本對照（差異標色）、夾注、IAST（來源與信心）、其他候選、連音拆解、詞法、注音、天城體、悉曇體、CBETA 出處。
+- 悉曇體、天城體字型已內嵌在 HTML 裡（約 500 KB），離線也能正確顯示；加 `--no-embed-fonts` 改用網路字型。
+- 人工修正另存一筆，原本的推測都保留；報告優先採用人工修正，並在「依據」顯示你寫的理由。所有修正記錄在資料庫的 `human_edits` 表。
+
+完整流程範例（心經咒）：
+
+```powershell
+mantra setup-lexicon                     # 只需一次
+mantra find-variants 心經咒              # 找版本並勾選
+mantra align 1                           # 分句＋對齊
+mantra reconstruct 1                     # 還原梵語
+mantra report 1                          # 產生報告
+```
 
 - `find-variants` 會列出候選版本與相似度，讓你輸入要納入的編號後才存檔。
 - 換字是否「音近」依《廣韻》中古音判斷，見 `src/mantra/variants/normalize.py`；《廣韻》沒收的咒語用字可在 `config/char_variants.yaml` 補上。

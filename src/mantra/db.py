@@ -180,7 +180,27 @@ class DB:
         if seg_idx is not None:
             q += " AND seg_idx=?"
             args.append(seg_idx)
-        return self.conn.execute(q + " ORDER BY seg_idx, source='human' DESC, rank", args).fetchall()
+        # 人工修正排最前（最新的一筆優先），其餘依名次
+        return self.conn.execute(
+            q + " ORDER BY seg_idx, source='human' DESC, CASE WHEN source='human' THEN -id ELSE rank END",
+            args).fetchall()
+
+    def segment(self, segment_id: int) -> sqlite3.Row | None:
+        return self.conn.execute("SELECT * FROM segments WHERE id=?", (segment_id,)).fetchone()
+
+    def add_human_reconstruction(self, segment_id: int, version_id: int, seg_idx: int, hanzi: str,
+                                 iast: str, note: str = "") -> int:
+        cur = self.conn.execute(
+            "INSERT INTO reconstructions (segment_id, iast, score, source, rationale, created_at,"
+            " version_id, seg_idx, hanzi, rank) VALUES (?,?,?,?,?,?,?,?,?,0)",
+            (segment_id, iast, 1.0, "human", note or "人工修正", time.time(), version_id, seg_idx, hanzi))
+        self.conn.commit()
+        return cur.lastrowid
+
+    def delete_reconstruction(self, rid: int) -> None:
+        self.conn.execute("DELETE FROM analyses WHERE reconstruction_id=?", (rid,))
+        self.conn.execute("DELETE FROM reconstructions WHERE id=?", (rid,))
+        self.conn.commit()
 
     def analyses(self, reconstruction_id: int) -> list[sqlite3.Row]:
         return self.conn.execute(

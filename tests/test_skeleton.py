@@ -16,12 +16,6 @@ def test_version_command():
     assert __version__ in result.output
 
 
-def test_unimplemented_commands_say_so():
-    result = runner.invoke(app, ["report", "1"])
-    assert result.exit_code == 1
-    assert "尚未實作" in result.output
-
-
 def test_config_files_load():
     for name in ["zhuyin_map.yaml", "mantra_aliases.yaml", "transcription_notes.yaml"]:
         data = yaml.safe_load((CONFIG_DIR / name).read_text(encoding="utf-8"))

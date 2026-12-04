@@ -8,7 +8,7 @@
 | 梵英字典 `data/lexicon/mw.sqlite`（由 `mantra setup-lexicon` 下載產生，不放進 git） | Monier-Williams, *Sanskrit-English Dictionary* (1899)，[Cologne Digital Sanskrit Dictionaries](https://www.sanskrit-lexicon.uni-koeln.de)（[csl-orig](https://github.com/sanskrit-lexicon/csl-orig) `v02/mw/mw.txt`） | CC BY-NC-SA 3.0 | 詞幹、詞性、字義、動詞現在式；`tests/fixtures/mw_subset.txt` 為其片段 |
 | 悉曇字母對照 `data/phonology/siddham_ziji.tsv` | 智廣《悉曇字記》T54n2132（CBETA） | CC BY-NC-SA 3.0 TW | 漢字 → 梵語音節的直接證據 |
 | 已知對照 `data/reference/*.yaml` | 各檔 `sources` 欄所列梵本校訂本（例：Müller & Nanjio 1884 心經貝葉本；Vaidya 1961 Kāraṇḍavyūha） | 引用 | 優先採用的梵語原文 |
-| 字型（HTML 報告） | Google Fonts：Noto Sans Siddham、Noto Sans Devanagari | SIL OFL 1.1 | 顯示悉曇體、天城體 |
+| 字型 `data/fonts/`（內嵌於 HTML 報告） | [Noto Sans Siddham](https://github.com/notofonts/siddham)、[Noto Sans Devanagari](https://github.com/notofonts/devanagari)（The Noto Project Authors） | SIL OFL 1.1（`data/fonts/OFL.txt`） | 顯示悉曇體、天城體 |
 
 `data/phonology/` 的兩個檔案由 `python scripts/build_phonology.py` 重新產生。
 
