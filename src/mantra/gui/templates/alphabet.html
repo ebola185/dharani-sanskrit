@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% set active = "settings" %}
+{% block title %}字母對照表｜咒語研究工具{% endblock %}
+{% block content %}
+<p class="small"><a href="/settings">← 設定</a></p>
+<h1>梵語字母對照表</h1>
+<p class="muted">依發音部位（由喉到唇）與發音方法排列。注音可以直接在格子裡修改，儲存後畫面、報告與 Excel 立刻改用新的寫法；天城體與悉曇體是 Unicode 標準字形，不能修改。</p>
+
+<form method="get" class="row small" style="margin:.4em 0 1em">
+  <span>注音寫法：</span>
+  {% for key, (name, _, desc) in styles.items() %}
+  <a class="btn small {{ '' if key == style else 'light' }}" href="?style={{ key }}">{{ name }}{% if key == current_style %}（目前使用）{% endif %}</a>
+  {% endfor %}
+</form>
+
+<div class="abc-top">
+  <figure class="mouth">
+    <svg viewBox="0 0 300 300" role="img" aria-label="口腔剖面示意圖">
+      <!-- 頭部輪廓 -->
+      <path class="skin" d="M248 18 C172 8 98 22 82 66 L54 108 L72 116 C66 126 60 138 60 150 C60 160 63 168 63 176 C58 190 68 206 94 210 C118 214 140 216 150 236 L158 292"/>
+      <path class="skin" d="M248 18 C298 40 306 120 290 168 C280 198 270 228 268 292"/>
+      <!-- 鼻腔 -->
+      <path class="thin" d="M64 112 C102 92 170 88 232 104"/>
+      <text x="140" y="86" class="lbl">鼻腔</text>
+      <!-- 舌頭 -->
+      <path class="tongue" d="M92 168 C95 160 105 152 120 150 C150 144 185 140 205 152 C220 162 224 185 222 215 L215 240 C180 236 140 220 110 200 C98 190 92 180 92 168 Z"/>
+      <text x="150" y="182" class="lbl">舌</text>
+      <!-- 硬顎、軟顎 -->
+      <path class="bone" d="M92 140 C100 132 108 126 120 122 C145 112 175 112 195 118"/>
+      <path class="soft" d="M195 118 C212 122 222 132 226 148 C228 156 224 161 219 156"/>
+      <!-- 咽壁、喉頭 -->
+      <path class="thin" d="M236 104 C246 140 246 200 240 250 L238 292"/>
+      <path class="thin" d="M222 215 C230 224 234 236 232 250"/>
+      <path class="bone" d="M226 262 L238 258"/>
+      <text x="246" y="266" class="lbl">喉頭</text>
+      <!-- 唇、齒 -->
+      <path class="lip" d="M60 140 C70 138 80 141 84 148 C76 152 66 152 60 150 Z"/>
+      <path class="lip" d="M62 172 C70 168 80 168 86 172 C80 182 70 184 63 180 Z"/>
+      <path class="tooth" d="M86 140 L93 141 L91 155 L85 154 Z"/>
+      <path class="tooth" d="M86 166 L92 166 L93 179 L86 180 Z"/>
+      <!-- 發音部位標記 -->
+      <g class="mk" data-place="kanthya"><circle cx="214" cy="132" r="10"/><text x="214" y="136">1</text></g>
+      <g class="mk" data-place="kanthya"><circle cx="232" cy="276" r="7"/><text x="232" y="279" class="s">1</text></g>
+      <g class="mk" data-place="talavya"><circle cx="164" cy="108" r="10"/><text x="164" y="112">2</text></g>
+      <g class="mk" data-place="murdhanya"><circle cx="124" cy="112" r="10"/><text x="124" y="116">3</text></g>
+      <g class="mk" data-place="dantya"><circle cx="100" cy="137" r="10"/><text x="100" y="141">4</text></g>
+      <g class="mk" data-place="osthya"><circle cx="46" cy="161" r="10"/><text x="46" y="165">5</text></g>
+    </svg>
+    <figcaption class="small muted">口腔剖面示意圖（臉朝左）。滑鼠移到表格某一列，圖上對應的位置會亮起來。</figcaption>
+  </figure>
+  <ol class="places">
+    {% for r in rows %}
+    <li data-place="{{ r.key }}"><b>{{ r.zh }}</b> <span class="iast-plain">{{ r.sa }}</span><br><span class="small muted">{{ r.desc }}</span></li>
+    {% endfor %}
+  </ol>
+</div>
+
+<form method="post" action="/settings/alphabet">
+<input type="hidden" name="style" value="{{ style }}">
+<div class="card abc-wrap">
+<table class="abc">
+  <tr><th></th>{% for key, t, sub in columns %}<th>{{ t }}{% if sub %}<br><span class="small">{{ sub }}</span>{% endif %}</th>{% endfor %}</tr>
+  {% for r in rows %}
+  <tr data-place="{{ r.key }}">
+    <th class="place"><span class="num">{{ loop.index }}</span> {{ r.zh }}<br><span class="small muted">{{ r.sa }}</span></th>
+    {% for key, t, sub in columns %}
+    <td>{% set c = r.cells.get(key) %}{% if c %}
+      <div class="ab-iast">{{ c.iast }}</div>
+      <div class="ab-scripts"><span class="deva" title="天城體（{{ c.shown }}）">{{ c.deva }}</span> <span class="sidd" title="悉曇體（{{ c.shown }}）">{{ c.sidd }}</span></div>
+      <input type="text" name="z_{{ c.iast }}" value="{{ c.zy }}" class="ab-zy {{ 'changed' if c.changed }}" title="內建：{{ c.default }}" data-default="{{ c.default }}">
+    {% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+<h2>複合母音與附加記號</h2>
+<div class="card abc-wrap">
+<table class="abc extra">
+  <tr>{% for c in extra %}<td>
+    <div class="ab-iast">{{ c.iast }}</div>
+    <div class="ab-scripts"><span class="deva">{{ c.deva }}</span> <span class="sidd">{{ c.sidd }}</span></div>
+    <input type="text" name="z_{{ c.iast }}" value="{{ c.zy }}" class="ab-zy {{ 'changed' if c.changed }}" title="內建：{{ c.default }}" data-default="{{ c.default }}">
+    <div class="small muted">{{ c.desc }}</div>
+  </td>{% endfor %}</tr>
+</table>
+</div>
+<p class="small muted">子音以附 a 的形式顯示天城體、悉曇體（例：ka），ṃ、ḥ 附在 a 上。改過的注音格子會變成黃色；滑鼠停在格子上可以看內建值。</p>
+<div class="row abc-actions">
+  <button class="btn" type="submit">儲存注音</button>
+  {% if n_changed %}<button class="btn light" type="submit" name="reset" value="1">全部恢復內建（目前改了 {{ n_changed }} 個）</button>{% endif %}
+</div>
+</form>
+
+<h2>試轉寫</h2>
+<form method="get" class="card">
+  <input type="hidden" name="style" value="{{ style }}">
+  <div class="row"><input type="text" name="sample" value="{{ sample }}"><button class="btn light" type="submit">轉寫</button></div>
+  <div style="margin-top:.8em"><span class="zyv big">{% for w in sample_words %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span></div>
+  <p class="small muted">用已儲存的注音轉寫；改了表格要先按「儲存注音」。</p>
+</form>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const svg = document.querySelector(".mouth svg");
+  function hl(place, on) {
+    svg.querySelectorAll(`.mk[data-place="${place}"]`).forEach((g) => g.classList.toggle("on", on));
+    document.querySelectorAll(`[data-place="${place}"]`).forEach((el) => el.classList.toggle("on", on));
+  }
+  document.querySelectorAll("[data-place]").forEach((el) => {
+    el.addEventListener("mouseenter", () => hl(el.dataset.place, true));
+    el.addEventListener("mouseleave", () => hl(el.dataset.place, false));
+  });
+  document.querySelectorAll(".ab-zy").forEach((i) => i.addEventListener("input", () =>
+    i.classList.toggle("changed", i.value.trim() !== i.dataset.default)));
+});
+</script>
+{% endblock %}

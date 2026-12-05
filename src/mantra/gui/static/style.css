@@ -96,7 +96,7 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .chant .l-iast{font-family:"Noto Sans","Segoe UI","Gentium Plus",serif;font-size:var(--fs);line-height:1.45;color:#2b2418}
 .chant .l-hz,.chant .l-zy,.chant .l-deva,.chant .l-sidd{display:none;color:#5d5446}
 .chant .l-hz{font-size:calc(var(--fs)*.62)}
-.chant .l-zy{font-size:calc(var(--fs)*.6)}
+.chant .l-zy{font-size:calc(var(--fs)*.72)}
 .chant .l-deva{font-family:"Noto Sans Devanagari",sans-serif;font-size:calc(var(--fs)*.85)}
 .chant .l-sidd{font-family:"Noto Sans Siddham",sans-serif;font-size:calc(var(--fs)*1.05)}
 .chant.show-hz .l-hz,.chant.show-zy .l-zy,.chant.show-deva .l-deva,.chant.show-sidd .l-sidd{display:block}
@@ -118,3 +118,46 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .chant.flow .line{display:none}
 .chant.flow .line[open]{display:block}
 .legendbox{margin-top:2em}
+
+/* 注音直書：每個音節一直行，詞與詞之間空開 */
+.zyv{display:inline-flex;flex-wrap:wrap;gap:.25em 1em;align-items:flex-start}
+.zyw{display:inline-flex;gap:.18em;align-items:flex-start}
+.zys{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;padding:.1em .05em .15em;border-bottom:1px dotted #d6cdb9;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.zys>span{white-space:nowrap}
+.chant .l-zy .zyv{padding:.15em 0}
+.chant.show-zy .l-zy{display:block}
+
+/* 字母對照表 */
+.abc-top{display:flex;gap:2em;align-items:center;flex-wrap:wrap;margin-bottom:1em}
+.mouth{margin:0;width:330px;max-width:100%}
+.mouth svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.mouth .skin{fill:none;stroke:#b9ad95;stroke-width:2}
+.mouth .thin{fill:none;stroke:#b9ad95;stroke-width:1.5}
+.mouth .bone{fill:none;stroke:#6d5f48;stroke-width:4;stroke-linecap:round}
+.mouth .soft{fill:none;stroke:#c98f7a;stroke-width:4;stroke-linecap:round}
+.mouth .tongue{fill:#f2c4b8;stroke:#c98f7a;stroke-width:1.5}
+.mouth .lip{fill:#e8a597;stroke:#c98f7a}
+.mouth .tooth{fill:#fff;stroke:#9c917c}
+.mouth .lbl{font-size:11px;fill:#8d826c}
+.mouth .mk circle{fill:#8a6d3b;stroke:#fff;stroke-width:2;transition:all .15s}
+.mouth .mk text{fill:#fff;font-size:11px;font-weight:bold;text-anchor:middle}
+.mouth .mk text.s{font-size:9px}
+.mouth .mk.on circle{fill:#d84315;r:13}
+.places{margin:0;padding-left:1.4em;line-height:1.5}
+.places li{margin:.35em 0;padding:.1em .4em;border-radius:6px}
+.places li.on,.abc tr.on th.place,.abc tr.on td{background:#fbe9dc}
+.abc-wrap{overflow-x:auto;padding:.5em}
+.abc{border-collapse:separate;border-spacing:4px}
+.abc th{text-align:center;color:var(--muted);font-weight:normal;border:none;font-size:.88em}
+.abc th.place{text-align:left;white-space:nowrap;color:var(--ink);font-size:1em;padding-right:.6em}
+.abc .num{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.8em;font-weight:bold}
+.abc td{border:1px solid var(--line);border-radius:8px;text-align:center;min-width:5.4em;padding:.35em .3em;background:#fff;vertical-align:top}
+.abc td:empty{background:transparent;border:none}
+.abc .ab-iast{font-family:"Noto Sans","Segoe UI",serif;font-size:1.35em;font-weight:bold;color:#2b2418}
+.abc .ab-scripts{margin:.1em 0 .3em;white-space:nowrap}
+.abc .ab-scripts .deva{font-size:1.15em}.abc .ab-scripts .sidd{font-size:1.35em;margin-left:.2em}
+.abc .ab-zy{width:5em;text-align:center;font-size:1.05em;padding:.2em .3em}
+.abc .ab-zy.changed{background:#fff4c2;border-color:#e0a000}
+.abc.extra td{min-width:7em}
+.abc-actions{margin:1em 0}
+.zyv.big .zys{font-size:1.35em}

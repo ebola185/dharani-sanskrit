@@ -10,3 +10,4 @@ data/mantra.db
 data/lexicon/mw.txt
 data/lexicon/mw.sqlite
 data/settings.json
+data/zhuyin_custom.json

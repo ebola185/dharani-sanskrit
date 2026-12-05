@@ -30,6 +30,10 @@ details{margin:.2em 0}summary{cursor:pointer;color:#2a5db0}
 ul.others{margin:.2em 0;padding-left:1.2em}ul.others li{margin:.15em 0}
 .word{margin:.15em 0}.word .alt{color:var(--muted);font-size:.88em;margin-left:1.2em}
 .edit{font-family:Consolas,monospace;font-size:.82em;background:#f3f3f3;padding:.15em .4em;border-radius:3px}
+.zyv{display:inline-flex;flex-wrap:wrap;gap:.2em 1em;align-items:flex-start}
+.zyw{display:inline-flex;gap:.15em;align-items:flex-start}
+.zys{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;padding:.1em .05em .15em;border-bottom:1px dotted #d6cdb9;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+.zys>span{white-space:nowrap}
 footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size:.88em;color:#444}
 @media print{.seg{page-break-inside:avoid}details{display:block}summary{display:none}}
 </style>
@@ -103,7 +107,7 @@ footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size
         {% for b in w.readings[1:] %}<div class="alt">或：{{ b.stem }}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
       {% else %}<span class="muted">字典查不到（可能是非梵語的咒語音節）</span>{% endif %}
     </div>{% endfor %}</div>
-    <div>注音</div><div>{{ s.zhuyin }}</div>
+    <div>注音</div><div>{% if s.zhuyin_words %}<span class="zyv">{% for w in s.zhuyin_words %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span>{% else %}{{ s.zhuyin }}{% endif %}</div>
     <div>天城體</div><div class="deva">{{ s.deva }}</div>
     <div>悉曇體</div><div class="sidd">{{ s.siddham }}</div>
     {% else %}

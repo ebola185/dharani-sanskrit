@@ -97,6 +97,7 @@ def friendly_error(e: Exception) -> str:
 _env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(["html", "j2"]),
                    trim_blocks=True, lstrip_blocks=True)
 _env.globals.update(version=__version__, source_label=service.SOURCE_LABEL)
+_env.filters["zy_units"] = __import__("mantra.script.zhuyin", fromlist=["vertical_units"]).vertical_units
 
 
 def asset_version() -> str:
@@ -174,6 +175,8 @@ class App:
         r("GET", r"/m/(\d+)/excel", self.mantra_excel)
         r("POST", r"/seg/(\d+)/explain", self.seg_explain)
         r("POST", r"/settings/zhuyin", self.settings_zhuyin)
+        r("GET", r"/settings/alphabet", self.alphabet_page)
+        r("POST", r"/settings/alphabet", self.alphabet_save)
         r("GET", r"/v/(\d+)/split", self.split_form)
         r("POST", r"/v/(\d+)/split", self.split_save)
         r("POST", r"/seg/(\d+)/edit", self.seg_edit)
@@ -507,6 +510,50 @@ class App:
             raise Redirect(with_msg("/settings#zhuyin", "請選一種注音寫法", "error"))
         st.save(zhuyin_style=style)
         raise Redirect(with_msg("/settings#zhuyin", f"注音改用「{st.ZHUYIN_STYLES[style][0]}」，報告與 Excel 都會跟著改。"))
+
+    def alphabet_page(self, q, form):
+        from mantra import settings as st
+        from mantra.script import alphabet as ab
+        from mantra.script import to_devanagari, to_siddham
+        from mantra.script.zhuyin import load_map, zhuyin_words
+
+        style = q.get("style") or st.load()["zhuyin_style"]
+        if style not in st.ZHUYIN_STYLES:
+            style = "standard"
+        base = load_map(st.zhuyin_map_path(style))
+        cur = st.zhuyin_map(style)
+
+        def cell(letter: str) -> dict:
+            table = next(t for t in st.TABLES if letter in base[t])
+            form_ = ab.display_form(letter)
+            return {"iast": letter, "zy": cur[table][letter], "default": base[table][letter],
+                    "changed": cur[table][letter] != base[table][letter],
+                    "deva": to_devanagari(form_), "sidd": to_siddham(form_), "shown": form_}
+
+        rows = [{"key": k, "zh": zh, "sa": sa, "desc": desc,
+                 "cells": {c: cell(ab.GRID[k][c]) for c, *_ in ab.COLUMNS if c in ab.GRID[k]}}
+                for k, zh, sa, desc in ab.PLACES]
+        extra = [{**cell(x), "desc": d} for x, d in ab.EXTRA]
+        sample = q.get("sample") or "oṃ maṇipadme hūṃ　gate gate pāragate pārasaṃgate bodhi svāhā"
+        return render("alphabet.html", q=q, rows=rows, extra=extra, columns=ab.COLUMNS, style=style,
+                      styles=st.ZHUYIN_STYLES, current_style=st.load()["zhuyin_style"], sample=sample,
+                      sample_words=zhuyin_words(sample, style=style),
+                      n_changed=sum(c["changed"] for r in rows for c in r["cells"].values()) +
+                      sum(c["changed"] for c in extra))
+
+    def alphabet_save(self, q, form):
+        from mantra import settings as st
+
+        style = (form.get("style") or ["standard"])[0]
+        back = f"/settings/alphabet?style={style}"
+        if form.get("reset"):
+            st.reset_custom_zhuyin(style)
+            raise Redirect(with_msg(back, "已恢復這種寫法的內建注音。"))
+        changes = {k[2:]: v[0] for k, v in form.items() if k.startswith("z_")}
+        changed = st.set_custom_zhuyin(style, changes)
+        msg = (f"已儲存 {len(changed)} 個字母的注音：{'、'.join(changed)}。畫面、報告和 Excel 會立刻改用新的寫法。"
+               if changed else "沒有改動。")
+        raise Redirect(with_msg(back, msg))
 
     def settings_lexicon(self, q, form):
         def work(job: Job) -> str:

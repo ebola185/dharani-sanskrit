@@ -57,23 +57,49 @@ def syllable_to_zhuyin(s: Syllable, m: dict, next_onset: str | None = None) -> s
     return "".join(out)
 
 
-def to_zhuyin(text: str, *, map_path: str | None = None, style: str | None = None) -> str:
-    """style：注音寫法（見 mantra.settings.ZHUYIN_STYLES）；不指定時用設定頁選的預設寫法。"""
-    if map_path is None:
-        from mantra.settings import zhuyin_map_path
+def _map_for(map_path: str | None, style: str | None) -> dict:
+    if map_path is not None:
+        return load_map(map_path)
+    from mantra.settings import zhuyin_map
 
-        map_path = zhuyin_map_path(style)
-    m = load_map(map_path)
+    return zhuyin_map(style)
+
+
+def zhuyin_words(text: str, *, map_path: str | None = None, style: str | None = None) -> list[list[tuple[str, str]]]:
+    """逐詞、逐音節轉寫：[[(IAST 音節, 注音), …], …]。直書顯示用。"""
+    m = _map_for(map_path, style)
     words = syllabify(text)
     # 攤平，方便查「下一個音節的聲母」（ṃ 同化用，可跨詞）
     flat = [s for w in words for s in w]
     idx = 0
-    out_words = []
+    out = []
     for w in words:
         parts = []
         for s in w:
             nxt = flat[idx + 1].onset[0] if idx + 1 < len(flat) and flat[idx + 1].onset else None
-            parts.append(syllable_to_zhuyin(s, m, nxt))
+            parts.append((s.text, syllable_to_zhuyin(s, m, nxt)))
             idx += 1
-        out_words.append(m.get("syllable_separator", " ").join(parts))
-    return m.get("word_separator", " / ").join(out_words)
+        out.append(parts)
+    return out
+
+
+def to_zhuyin(text: str, *, map_path: str | None = None, style: str | None = None) -> str:
+    """橫排文字版。style：注音寫法（見 mantra.settings.ZHUYIN_STYLES）；不指定時用設定頁選的預設寫法。"""
+    m = _map_for(map_path, style)
+    words = zhuyin_words(text, map_path=map_path, style=style)
+    return m.get("word_separator", " / ").join(
+        m.get("syllable_separator", " ").join(z for _, z in w) for w in words)
+
+
+_UNIT_RE = None
+
+
+def vertical_units(z: str) -> list[str]:
+    """把一個音節的注音拆成直書時每一格要放的單位：附加記號（ˉ ˬ ˳ ʰ ﾞ ~ . ˞ 與組合符號）跟著前一個字，
+    「(氣)」這類括號整組算一格。"""
+    import re
+
+    global _UNIT_RE
+    if _UNIT_RE is None:
+        _UNIT_RE = re.compile(r"\([^)]*\)|[^ˉˬ˳ʰﾞ~.˞̀-ͯ][ˉˬ˳ʰﾞ~.˞̀-ͯ]*|.")
+    return _UNIT_RE.findall(z)

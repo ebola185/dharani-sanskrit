@@ -4,6 +4,7 @@ import io
 import json
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 import mantra.settings as st
@@ -130,3 +131,38 @@ def test_gui_excel_zhuyin_and_explain(db, server, monkeypatch):  # noqa: F811
     monkeypatch.setattr("mantra.gui.server.llm_status", lambda: (False, "尚未設定 API 金鑰"))
     r = server.post(f"/seg/{sid}/explain")
     assert r.status_code == 303 and "kind=error" in r.headers["location"]
+
+
+# --- 注音直書與字母對照表 -----------------------------------------------------------
+
+def test_vertical_units_and_words():
+    from mantra.script.zhuyin import vertical_units, zhuyin_words
+
+    assert vertical_units("ㄉˬ˳ʰㄚ") == ["ㄉˬ˳ʰ", "ㄚ"]
+    assert vertical_units("ㄇㄚㄏ(氣)") == ["ㄇ", "ㄚ", "ㄏ", "(氣)"]
+    assert zhuyin_words("gate pāra") == [[("ga", "ㆣㄚ"), ("te", "ㄉㄝ")], [("pā", "ㄅㄚˉ"), ("ra", "ㄖㄚ")]]
+
+
+def test_custom_zhuyin_overrides_and_reset():
+    assert st.set_custom_zhuyin("standard", {"g": "ㄍ̬", "k": "ㄍ", "zz": "x"}) == ["g"]
+    assert to_zhuyin("gate") == "ㄍ̬ㄚ ㄉㄝ"
+    assert to_zhuyin("gate", style="dakuten") == "ㄍﾞㄚ-ㄉㄝ"  # 只影響改的那種寫法
+    st.set_custom_zhuyin("standard", {"g": ""})  # 空白＝恢復內建
+    assert to_zhuyin("gate") == "ㆣㄚ ㄉㄝ"
+    st.set_custom_zhuyin("standard", {"a": "ㄚ!"})
+    st.reset_custom_zhuyin("standard")
+    assert to_zhuyin("gate") == "ㆣㄚ ㄉㄝ"
+
+
+def test_alphabet_page_and_save(db, server):  # noqa: F811
+    from mantra.script.alphabet import all_letters
+
+    page = server.get("/settings/alphabet").text
+    assert "捲舌音" in page and "mūrdhanya" in page and "<svg" in page
+    for letter in all_letters():
+        assert f'name="z_{letter}"' in page, letter
+    r = server.post("/settings/alphabet", data={"style": "standard", "z_ṭ": "ㄉ!", "z_k": "ㄍ"})
+    assert r.status_code == 303 and "ṭ" in httpx.URL(r.headers["location"]).params["msg"]
+    assert to_zhuyin("ṭa") == "ㄉ!ㄚ"
+    server.post("/settings/alphabet", data={"style": "standard", "reset": "1"})
+    assert to_zhuyin("ṭa") == "ㄉ˳ㄚ"

@@ -1,3 +1,5 @@
 {% macro iast_keys() %}
 <div class="keys small">{% for k in ["ā","ī","ū","ṛ","ṝ","ḷ","ṃ","ḥ","ṅ","ñ","ṭ","ḍ","ṇ","ś","ṣ"] %}<button type="button" tabindex="-1">{{ k }}</button>{% endfor %}</div>
 {% endmacro %}
+
+{% macro zhuyin_v(s) %}{% if s.zhuyin_words %}<span class="zyv">{% for w in s.zhuyin_words %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span>{% else %}{{ s.zhuyin }}{% endif %}{% endmacro %}

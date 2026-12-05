@@ -50,6 +50,7 @@ class SegmentView:
     split_rules: list[str]
     words: list[WordInfo]
     zhuyin: str = ""
+    zhuyin_words: list = field(default_factory=list)  # 直書用：[[(IAST 音節, 注音), …], …]
     deva: str = ""
     siddham: str = ""
     citation: str = ""
@@ -135,6 +136,12 @@ def _scripts(iast: str) -> dict[str, str]:
             out[key] = fn(iast)
         except Exception as e:  # noqa: BLE001 — 報告中顯示轉寫失敗的原因即可
             out[key] = f"（無法轉寫：{e}）"
+    from mantra.script.zhuyin import zhuyin_words
+
+    try:
+        out["zhuyin_words"] = zhuyin_words(iast)
+    except Exception:  # noqa: BLE001 — 無法逐音節轉寫時，只顯示橫排文字
+        out["zhuyin_words"] = []
     return out
 
 
@@ -241,6 +248,9 @@ def build_report(db, mantra_id: int, *, reference: int | None = None, compute_mi
 def render_report(data: dict, embed_fonts: bool = True) -> str:
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(["html", "j2"]),
                       trim_blocks=True, lstrip_blocks=True)
+    from mantra.script.zhuyin import vertical_units
+
+    env.filters["zy_units"] = vertical_units
     tpl = env.get_template("report.html.j2")
     return tpl.render(font_css=_font_css(embed_fonts), **data)
 

@@ -7,3 +7,4 @@ def _isolated_settings(tmp_path, monkeypatch):
     import mantra.settings as st
 
     monkeypatch.setattr(st, "SETTINGS_PATH", tmp_path / "settings.json")
+    monkeypatch.setattr(st, "CUSTOM_ZHUYIN_PATH", tmp_path / "zhuyin_custom.json")
