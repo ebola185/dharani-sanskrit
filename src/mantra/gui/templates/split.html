@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set active = "home" %}
 {% block content %}
-<p class="small"><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
+<p class="small"><a href="/m/{{ m.id }}/versions">← {{ m.name }}的版本</a></p>
 <h1>調整分句：{{ v.work }}</h1>
 <p class="muted small">{{ v.citation }}</p>
 <div class="card"><div class="small muted">原文（含夾注）</div><div>{{ v.text }}</div></div>

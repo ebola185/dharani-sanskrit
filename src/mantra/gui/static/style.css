@@ -42,7 +42,8 @@ tr.off td{color:#999}
 .sidd{font-family:"Noto Sans Siddham",sans-serif;font-size:1.5em}
 .badge{font-size:.75em;padding:.1em .55em;border-radius:4px;color:#fff;white-space:nowrap;vertical-align:middle}
 .b-reference{background:#2e7d32}.b-rule{background:#5c6f8a}.b-llm{background:#b26a00}.b-human{background:#6a1b9a}
-.seg{scroll-margin-top:4em;background:#fff;border:1px solid var(--line);border-radius:10px;margin:1em 0;padding:.6em 1.2em 1em}
+.seg,.chant .line{scroll-margin-top:6.5em}
+.seg{background:#fff;border:1px solid var(--line);border-radius:10px;margin:1em 0;padding:.6em 1.2em 1em}
 .seg h3{margin:.3em 0 .6em;font-size:1.15em;display:flex;gap:.6em;align-items:baseline;flex-wrap:wrap}
 .seg h3 .hz{font-size:1.2em}
 .seg.low{border-left:5px solid #e0a000}
@@ -65,3 +66,50 @@ pre.log{background:#1f1b16;color:#e9e2d0;padding:1em;border-radius:8px;max-heigh
 .tabs a{padding:.4em 1em;border-radius:8px 8px 0 0;background:#efe6d3;color:var(--accent-dark)}
 .tabs a.on{background:#fff;border:1px solid var(--line);border-bottom-color:#fff;font-weight:bold}
 footer{margin-top:3em;color:var(--muted);font-size:.85em}
+
+/* ---- 咒語頁：持咒為主的精簡版面 ---- */
+.mhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:.2em 0 .6em}
+.mhead h1{margin:0;font-size:1.45em;flex:1;min-width:8em}
+.mhead .back{font-size:1.4em;color:var(--muted);padding:0 .2em}
+.mhead .tools{display:flex;gap:.4em;align-items:center}
+.menu{position:relative}
+.menu>summary{list-style:none}.menu>summary::-webkit-details-marker{display:none}
+.menu-body{position:absolute;right:0;top:2.4em;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9em 1em;width:22em;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.menu-body hr{border:none;border-top:1px solid var(--line);margin:.7em 0}
+.viewbar{position:sticky;top:3.2em;z-index:5;background:var(--bg);display:flex;gap:1em;flex-wrap:wrap;align-items:center;padding:.45em 0;border-bottom:1px solid var(--line)}
+.viewbar .grp{display:inline-flex;gap:.25em;align-items:center}
+.viewbar button{font:inherit;font-size:.88em;border:1px solid #d6cdb9;background:#fff;color:var(--accent-dark);border-radius:99px;padding:.15em .8em;cursor:pointer}
+.viewbar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{margin:.5em 0 1em}
+.dot{display:inline-block;width:.45em;height:.45em;border-radius:50%;background:#e0a000;margin-left:.35em;vertical-align:.25em}
+.mark-h{color:#6a1b9a;font-size:.7em;margin-left:.35em;vertical-align:.3em}
+.empty{text-align:center;padding:2em}
+
+.chant{--fs:1.45rem}
+.chant .line{border-radius:8px;margin:0}
+.chant .line>summary{list-style:none;cursor:pointer;display:flex;gap:.9em;align-items:baseline;padding:.35em .6em;border-radius:8px}
+.chant .line>summary::-webkit-details-marker{display:none}
+.chant .line>summary:hover{background:#f3ecdd}
+.chant .line[open]>summary{background:#efe4cc}
+.chant .no{color:#b3a88f;font-size:.8rem;min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
+.chant .txt{display:flex;flex-direction:column;gap:.05em}
+.chant .l-iast{font-family:"Noto Sans","Segoe UI","Gentium Plus",serif;font-size:var(--fs);line-height:1.45;color:#2b2418}
+.chant .l-hz,.chant .l-zy,.chant .l-deva,.chant .l-sidd{display:none;color:#5d5446}
+.chant .l-hz{font-size:calc(var(--fs)*.62)}
+.chant .l-zy{font-size:calc(var(--fs)*.6)}
+.chant .l-deva{font-family:"Noto Sans Devanagari",sans-serif;font-size:calc(var(--fs)*.85)}
+.chant .l-sidd{font-family:"Noto Sans Siddham",sans-serif;font-size:calc(var(--fs)*1.05)}
+.chant.show-hz .l-hz,.chant.show-zy .l-zy,.chant.show-deva .l-deva,.chant.show-sidd .l-sidd{display:block}
+.chant .detail{margin:.3em 0 1em 2.5em;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7em 1.1em 1em}
+.chant .dhead{display:flex;gap:.6em;align-items:baseline;margin-bottom:.6em;flex-wrap:wrap}
+.chant .dhead .close{margin-left:auto}
+
+/* 連續排列：整段像經本一樣接著讀；點一句，分析出現在段落下方 */
+.chant .flowtext{display:none}
+.chant.flow .flowtext{display:block;font-family:"Noto Sans","Segoe UI","Gentium Plus",serif;font-size:var(--fs);line-height:1.9;color:#2b2418;margin:.2em 0 1em}
+.chant.flow .flowtext .fs{color:inherit;border-radius:4px;padding:0 .08em}
+.chant.flow .flowtext .fs:hover{background:#f3ecdd;text-decoration:none}
+.chant.flow .flowtext .fs.on{background:#efe4cc}
+.chant.flow .line{display:none}
+.chant.flow .line[open]{display:block}
+.legendbox{margin-top:2em}

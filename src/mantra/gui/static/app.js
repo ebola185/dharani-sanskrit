@@ -45,3 +45,58 @@ document.addEventListener("submit", (e) => {
   const btn = e.target.querySelector("button[type=submit]:not([name])");
   if (btn && e.target.dataset.busy) { btn.disabled = true; btn.textContent = e.target.dataset.busy; }
 });
+
+// 咒語頁的顯示選項：記在瀏覽器裡，下次打開維持一樣
+(function () {
+  const chant = document.getElementById("chant");
+  const bar = document.getElementById("viewbar");
+  if (!chant || !bar) return;
+  const KEY = "mantra.view";
+  let v = {hz: false, zy: false, deva: false, sidd: false, layout: "lines", size: 1.45};
+  try { Object.assign(v, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  function apply() {
+    for (const k of ["hz", "zy", "deva", "sidd"]) {
+      chant.classList.toggle("show-" + k, !!v[k]);
+      bar.querySelector(`[data-show="${k}"]`).classList.toggle("on", !!v[k]);
+    }
+    chant.classList.toggle("flow", v.layout === "flow");
+    bar.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("on", b.dataset.layout === v.layout));
+    chant.style.setProperty("--fs", v.size + "rem");
+    localStorage.setItem(KEY, JSON.stringify(v));
+  }
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.show) v[b.dataset.show] = !v[b.dataset.show];
+    if (b.dataset.layout) v.layout = b.dataset.layout;
+    if (b.dataset.size) v.size = Math.min(3, Math.max(0.9, +(v.size + 0.15 * b.dataset.size).toFixed(2)));
+    if (b.id === "collapse-all") chant.querySelectorAll("details[open]").forEach((d) => (d.open = false));
+    apply();
+  });
+  function markFlow() {
+    chant.querySelectorAll(".fs").forEach((a) => a.classList.toggle("on", document.getElementById(a.dataset.seg).open));
+  }
+  chant.addEventListener("toggle", markFlow, true);
+  chant.addEventListener("click", (e) => {
+    const f = e.target.closest(".fs");
+    if (f) {
+      e.preventDefault();
+      const d = document.getElementById(f.dataset.seg);
+      d.open = !d.open;
+      if (d.open) d.scrollIntoView({block: "nearest", behavior: "smooth"});
+      return;
+    }
+    const c = e.target.closest("[data-close]");
+    if (!c) return;
+    e.preventDefault();
+    const d = c.closest("details.line");
+    d.open = false;
+    d.scrollIntoView({block: "nearest"});
+  });
+  // 從修正、解說回來時，自動展開那一句
+  if (location.hash.startsWith("#seg-")) {
+    const d = document.getElementById(location.hash.slice(1));
+    if (d) { d.open = true; setTimeout(() => d.scrollIntoView({block: "start"}), 50); }
+  }
+  apply();
+})();

@@ -161,6 +161,7 @@ class App:
         r("POST", r"/pick/(\w+)", self.pick_save)
         r("GET", r"/m/(\d+)", self.mantra_page)
         r("POST", r"/m/(\d+)/rename", self.mantra_rename)
+        r("GET", r"/m/(\d+)/versions", self.versions_page)
         r("POST", r"/m/(\d+)/versions", self.mantra_versions)
         r("POST", r"/m/(\d+)/reconstruct", self.mantra_reconstruct)
         r("GET", r"/m/(\d+)/report", self.mantra_report)
@@ -270,11 +271,7 @@ class App:
 
         db = DB()
         m = self._mantra(db, mid)
-        versions = []
-        for v in db.versions(m["id"], selected_only=False):
-            w = db.work(v["work"])
-            versions.append({**dict(v), "title": w["title"] if w else "", "byline": w["byline"] if w else "",
-                             "dynasty": w["dynasty"] if w else ""})
+        versions = self._versions_of(db, m)
         data = None
         if any(v["selected"] for v in versions):
             data = build_report(db, m["id"], compute_missing=False)
@@ -282,6 +279,19 @@ class App:
         llm_ok, llm_msg = llm_status()
         return render("mantra.html", q=q, m=m, versions=versions, data=data, running=running,
                       llm_ok=llm_ok, llm_msg=llm_msg, diff_labels=DIFF_LABELS, gap_mark=GAP_MARK)
+
+    def _versions_of(self, db, m) -> list[dict]:
+        out = []
+        for v in db.versions(m["id"], selected_only=False):
+            w = db.work(v["work"])
+            out.append({**dict(v), "title": w["title"] if w else "", "byline": w["byline"] if w else "",
+                        "dynasty": w["dynasty"] if w else ""})
+        return out
+
+    def versions_page(self, q, form, mid):
+        db = DB()
+        m = self._mantra(db, mid)
+        return render("versions.html", q=q, m=m, versions=self._versions_of(db, m))
 
     def mantra_rename(self, q, form, mid):
         name = (form.get("name") or [""])[0].strip()
@@ -293,10 +303,10 @@ class App:
     def mantra_versions(self, q, form, mid):
         keep = {int(x) for x in form.get("keep", []) if x.isdigit()}
         if not keep:
-            raise Redirect(with_msg(f"/m/{mid}#versions", "請至少勾選一個版本", "error"))
+            raise Redirect(with_msg(f"/m/{mid}/versions", "請至少勾選一個版本", "error"))
         service.pick_versions(DB(), int(mid), keep)
-        raise Redirect(with_msg(f"/m/{mid}#versions",
-                                f"現在納入 {len(keep)} 個版本。版本變了，建議重新按「開始還原」。"))
+        raise Redirect(with_msg(f"/m/{mid}/versions",
+                                f"現在納入 {len(keep)} 個版本。版本變了，建議回咒語頁按「⋯ → 重新還原」。"))
 
     def mantra_reconstruct(self, q, form, mid):
         mid = int(mid)
@@ -316,7 +326,7 @@ class App:
             sm = service.reconstruct_mantra(db, mid, use_llm=use_llm, use_reference=use_reference,
                                             on_segment=each, on_start=start)
             msg = f"還原完成，共 {sm.n_saved} 句。" + (f"其中 {sm.llm_used} 句用了 Claude。" if sm.llm_used else "")
-            return with_msg(f"/m/{mid}#sentences", msg)
+            return with_msg(f"/m/{mid}", msg)
 
         job = start_job("分句、對齊並還原梵語", f"/m/{mid}", work)
         raise Redirect(f"/job/{job.id}")
@@ -375,7 +385,7 @@ class App:
             raise Redirect(with_msg(back, f"沒有存檔：{e}", "error"))
         db.set_manual_splits(v["id"], spec, "手動分句（圖形介面）")
         raise Redirect(with_msg(f"/m/{v['mantra_id']}",
-                                "分句已存檔。請重新按「開始還原」讓還原結果跟上新的分句。"))
+                                "分句已存檔。請按「⋯ → 重新還原」讓還原結果跟上新的分句。"))
 
     # ---- 人工修正 ------------------------------------------------------------
     def _seg_back(self, db, sid, form) -> str:

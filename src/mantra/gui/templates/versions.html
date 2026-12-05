@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}版本｜{{ m.name }}{% endblock %}
+{% block content %}
+{% set n_sel = versions | selectattr("selected") | list | length %}
+<p class="small"><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
+<h1 id="versions">版本（{{ n_sel }} / {{ versions | length }} 納入比較）</h1>
+<p class="muted small">勾選要納入比較的版本；改了之後回咒語頁按「⋯ → 重新還原」。</p>
+<form method="post" action="/m/{{ m.id }}/versions" class="card">
+  <p class="small"><a href="#" onclick="toggleAll('keep',true);return false">全選</a>・<a href="#" onclick="toggleAll('keep',false);return false">全不選</a>　勾選後按「更新」。</p>
+  <table>
+    <tr><th>納入</th><th>經號</th><th>經名・譯者</th><th>相似度</th><th>原文</th><th></th></tr>
+    {% for v in versions %}
+    <tr class="{{ '' if v.selected else 'off' }}">
+      <td><input type="checkbox" name="keep" value="{{ v.id }}" {{ 'checked' if v.selected }}></td>
+      <td><b>{{ v.work }}</b><div class="muted small">版本 {{ v.id }}</div></td>
+      <td>《{{ v.title }}》<div class="muted small">{{ v.byline if v.dynasty and v.byline.startswith(v.dynasty) else v.dynasty ~ " " ~ v.byline }}</div><div class="muted small">{{ v.citation }}</div></td>
+      <td>{{ "%.2f" | format(v.score or 0) }}</td>
+      <td class="small"><details><summary>{{ v.text[:30] }}…</summary>{{ v.text }}</details></td>
+      <td class="small"><a href="/v/{{ v.id }}/split">調整分句</a>{% if v.manual_splits %}<br><span class="muted">（已手動）</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><button class="btn" type="submit">更新納入的版本</button></p>
+</form>
+
+{% endblock %}
