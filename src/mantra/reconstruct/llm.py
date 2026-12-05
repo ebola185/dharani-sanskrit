@@ -36,12 +36,64 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
+# 古典梵語連音規則摘要。寫進系統提示，要求 Claude 的 IAST 符合規則，並在佛教混合梵語／咒語慣用形與規則不同時說明。
+SANDHI_RULES = """\
+【古典梵語連音規則（Pāṇini）——IAST 必須符合，例外須說明】
+一、母音連音
+- 同類母音合長：a/ā+a/ā→ā；i/ī+i/ī→ī；u/ū+u/ū→ū；ṛ+ṛ→ṝ。
+- Guṇa／Vṛddhi：a/ā+i/ī→e；a/ā+u/ū→o；a/ā+ṛ→ar；a/ā+e/ai→ai；a/ā+o/au→au。
+- 半母音化：i/ī、u/ū、ṛ 遇異類母音→y、v、r。
+- 詞末 e/o 遇短 a：a 脫落，寫作 e '／o '（只有這種情況用 avagraha，以 ASCII 撇號 ' 表示）；
+  詞末 e 遇其他母音→a 並留空格；詞末 ai→ā、au→āv。
+二、止聲（visarga，-s／-ḥ）
+- -as+濁子音→-o（namas+ratna→namo ratna）；-as+短 a→-o '（namas+amitābhāya→namo 'mitābhāya）。
+- -as+a 以外的母音→-a 並留空格（namas+ārya→nama ārya），不可寫成 namo 'rya。
+- -ās+濁子音或母音→-ā 並留空格。
+- 其他母音後的 -s（-is、-us…）+濁子音或母音→-r；後面是 r 時 r 脫落、前母音延長。
+- 遇 c/ch→ś；遇 ṭ/ṭh→ṣ；遇 t/th→s；遇 k/kh/p/ph/ś/ṣ/s 或句末→ḥ。
+三、子音連音與詞內規則
+- 詞末清塞音（k、ṭ、t、p）遇母音或濁子音→g、ḍ、d、b；遇鼻音可變為同部位鼻音（-t+n/m→-n）。
+- 詞末 -m 遇子音→ṃ（或同部位鼻音），遇母音或句末保留 -m。
+- Ruki：詞內 s 在 i/ī/u/ū/ṛ/ṝ/e/ai/o/au/r/k 之後→ṣ（abhiṣeka）。
+- Nati：詞內 n 在 r/ṛ/ṝ/ṣ 之後、中間沒有齒音／顎音／捲舌音阻隔→ṇ（karuṇā、nārāyaṇa）。
+四、佛教咒語的慣例
+- 咒語常保留佛教混合梵語（BHS）或傳統咒語拼法（例如母音前仍作 namo、呼格 -e 連用），
+  可以採用，但要在理由中說明它與古典規則的差異，並依漢字音譯判斷譯者讀的是哪一種。
+"""
+
 SYSTEM = (
     "你是梵語與漢譯佛典音譯的研究助手。使用者給你一句咒語的漢字音譯（含夾注，如 引、二合）、"
     "其他譯本的對應句、以及規則法產生的候選。請提出 1 到 3 個最可能的梵語原文（IAST，含變音符號），"
-    "每個附 0 到 1 的信心與繁體中文理由（說明依據哪些字的音、哪些夾注、哪個梵語詞）。"
-    "不確定時給較低的信心，不要捏造出處；若是非梵語的咒語音節，照音轉寫並說明。"
+    "每個附 0 到 1 的信心與繁體中文理由（說明依據哪些字的音、哪些夾注、哪個梵語詞、套用了哪些連音規則）。"
+    "不確定時給較低的信心，不要捏造出處；若是非梵語的咒語音節，照音轉寫並說明。\n\n" + SANDHI_RULES
 )
+
+EXPLAIN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "pada_patha": {"type": "string", "description": "詞分本：連音前的各詞原形與格位，以 + 連接"},
+        "sandhi_breakdown": {"type": "string", "description": "逐步說明套用的連音規則（繁體中文）"},
+        "morphology": {"type": "string", "description": "每個詞的詞幹／詞根、詞性、格數性或動詞形式（繁體中文）"},
+        "meaning": {"type": "string", "description": "整句與各詞的語義（繁體中文）"},
+        "phonetic_notes": {"type": "string", "description": "梵漢對音考證：每個漢字對應的梵音、夾注的作用、各譯本差異（繁體中文）"},
+        "suggested_iast": {"type": "string", "description": "若認為目前的 IAST 應修改，給出建議寫法；同意則重複原寫法"},
+        "confidence": {"type": "number", "description": "對 suggested_iast 的信心，0 到 1"},
+    },
+    "required": ["pada_patha", "sandhi_breakdown", "morphology", "meaning", "phonetic_notes",
+                 "suggested_iast", "confidence"],
+    "additionalProperties": False,
+}
+
+EXPLAIN_SYSTEM = (
+    "你是專精古典梵語音韻（Pāṇini 連音規則）、佛教混合梵語、悉曇學與中古漢語對音的佛典校勘助手。"
+    "使用者給你一句咒語的漢字音譯（含夾注）、其他譯本的對應句，以及目前採用的 IAST 與它的來源。"
+    "請解說這一句：先給詞分本，再說明連音、詞法、語義與梵漢對音。IAST 一律用標準變音符號，"
+    "說明用繁體中文（台灣學術用語）。這是研究輔助：不確定就明說，不要捏造梵本出處或文獻。\n\n" + SANDHI_RULES
+)
+
+
+class LLMError(RuntimeError):
+    pass
 
 
 def available() -> bool:
@@ -94,3 +146,45 @@ def suggest(segment_text: str, parallels: list[str], rule_candidates: list[Candi
         out.append(Candidate(c["iast"].strip(), round(0.8 * conf, 3), "llm",
                              f"LLM 推測（{resp.model}）：{c.get('rationale', '')}"))
     return out
+
+
+def explain(segment_text: str, parallels: list[str], iast: str, source: str, client=None) -> tuple[dict, str]:
+    """請 Claude 解說一句咒語。回傳 (解說, 模型名稱)；失敗時拋出 LLMError（介面會顯示原因）。"""
+    try:
+        import anthropic
+    except ImportError as e:
+        raise LLMError("沒有安裝 anthropic 套件") from e
+
+    client = client or anthropic.Anthropic()
+    lines = [f"本句（含夾注）：{segment_text}"]
+    if parallels:
+        lines.append("其他譯本的對應句：" + "；".join(parallels))
+    lines.append(f"目前採用的 IAST：{iast or '（無）'}（來源：{source or '無'}）")
+    try:
+        resp = client.beta.messages.create(
+            model=MODEL,
+            max_tokens=8000,
+            system=EXPLAIN_SYSTEM,
+            messages=[{"role": "user", "content": "\n".join(lines)}],
+            output_config={"effort": "high", "format": {"type": "json_schema", "schema": EXPLAIN_SCHEMA}},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        )
+    except anthropic.AuthenticationError as e:
+        raise LLMError("API 金鑰無效，請到「設定」重新設定") from e
+    except anthropic.APIConnectionError as e:
+        raise LLMError("連不到 Claude API，請確認網路") from e
+    except anthropic.APIStatusError as e:
+        raise LLMError(f"Claude API 回傳錯誤（HTTP {e.status_code}）") from e
+    if resp.stop_reason == "refusal":
+        raise LLMError("Claude 沒有回答這一句")
+    if resp.stop_reason == "max_tokens":
+        raise LLMError("回答太長被截斷，請再試一次")
+    text = next((b.text for b in resp.content if b.type == "text"), "")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise LLMError("Claude 的回覆格式不正確，請再試一次") from e
+    data["suggested_iast"] = " ".join(str(data.get("suggested_iast", "")).split())
+    data["confidence"] = max(0.0, min(float(data.get("confidence", 0) or 0), 1.0))
+    return data, resp.model

@@ -54,6 +54,7 @@ class SegmentView:
     siddham: str = ""
     citation: str = ""
     computed_now: bool = False  # 資料庫沒有存，報告產生時現算
+    explanation: dict | None = None  # Claude 逐句解說（LLM 推測）
 
 
 def _font_css(embed: bool) -> str:
@@ -197,7 +198,7 @@ def build_report(db, mantra_id: int, *, reference: int | None = None, compute_mi
             sources_used.add(chosen["source"])
             if not chosen.get("split") or chosen["source"] == "human":
                 chosen["split"], chosen["split_rules"] = split_of(chosen["text"])
-        versions = [{"name": table.names[j], "html": _cell_html(c), "is_ref": j == r}
+        versions = [{"name": table.names[j], "html": _cell_html(c), "is_ref": j == r, "text": c.text}
                     for j, c in enumerate(row.cells)]
         wr = work_rows.get(ref_v["work"])
         cite = _cbeta_cite(wr["vol"] if wr else "", ref_v["work"], seg.lb if seg else "")
@@ -209,7 +210,8 @@ def build_report(db, mantra_id: int, *, reference: int | None = None, compute_mi
             split=chosen.get("split", []) if chosen else [],
             split_rules=chosen.get("split_rules", []) if chosen else [],
             words=word_infos(chosen.get("split") or chosen["text"].split()) if chosen else [],
-            citation=cite or ref_v["citation"], computed_now=computed)
+            citation=cite or ref_v["citation"], computed_now=computed,
+            explanation=db.explanation(ref_v["id"], idx, hanzi))
         if chosen:
             for key, val in _scripts(chosen["text"]).items():
                 setattr(view, key, val)

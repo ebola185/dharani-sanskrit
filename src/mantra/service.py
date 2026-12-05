@@ -189,6 +189,31 @@ def undo_edit(db, segment_id: int) -> tuple[str, str] | None:
 
 
 # ---------------------------------------------------------------------------
+# Claude 逐句解說（LLM 推測）
+# ---------------------------------------------------------------------------
+
+def explain_segment(db, segment_id: int, client=None) -> dict:
+    """請 Claude 解說一句，存進資料庫並回傳解說。需要 API 金鑰；失敗時拋出 llm.LLMError。"""
+    from mantra.reconstruct import llm
+    from mantra.report.html import build_report
+
+    seg = db.segment(segment_id)
+    if seg is None:
+        raise ValueError(f"找不到句子 {segment_id}（重新分句或還原後編號可能改變）")
+    v = db.version(seg["version_id"])
+    data = build_report(db, v["mantra_id"], compute_missing=False)
+    view = next((x for x in data["segments"] if x.segment_id == segment_id), None)
+    if view is None:
+        raise ValueError("這一句已經不在目前的分句裡，請重新整理頁面")
+    parallels = [f"{x['name']}：{x['text']}" for x in view.versions if not x["is_ref"] and x["text"]]
+    chosen = view.chosen or {}
+    detail, model = llm.explain(view.text, parallels, chosen.get("text", ""),
+                                SOURCE_LABEL.get(chosen.get("source", ""), ""), client=client)
+    db.add_explanation(seg["version_id"], seg["idx"], seg["hanzi"], chosen.get("text", ""), detail, model)
+    return {**detail, "model": model}
+
+
+# ---------------------------------------------------------------------------
 # 環境檢查
 # ---------------------------------------------------------------------------
 

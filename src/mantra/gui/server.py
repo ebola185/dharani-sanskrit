@@ -79,6 +79,10 @@ def friendly_error(e: Exception) -> str:
     from mantra.cbeta.http import FetchError
 
     msg = str(e) or type(e).__name__
+    from mantra.reconstruct.llm import LLMError
+
+    if isinstance(e, LLMError):
+        return f"Claude 解說失敗：{msg}"
     if isinstance(e, FetchError) or "ConnectError" in type(e).__name__:
         return f"{msg}。連不到 CBETA：請確認網路，或到「設定」頁測試連線。"
     if isinstance(e, OSError) and not isinstance(e, FileNotFoundError):
@@ -160,6 +164,9 @@ class App:
         r("POST", r"/m/(\d+)/versions", self.mantra_versions)
         r("POST", r"/m/(\d+)/reconstruct", self.mantra_reconstruct)
         r("GET", r"/m/(\d+)/report", self.mantra_report)
+        r("GET", r"/m/(\d+)/excel", self.mantra_excel)
+        r("POST", r"/seg/(\d+)/explain", self.seg_explain)
+        r("POST", r"/settings/zhuyin", self.settings_zhuyin)
         r("GET", r"/v/(\d+)/split", self.split_form)
         r("POST", r"/v/(\d+)/split", self.split_save)
         r("POST", r"/seg/(\d+)/edit", self.seg_edit)
@@ -325,6 +332,19 @@ class App:
             return Download(html_text.encode("utf-8"), name)
         return html_text
 
+    def mantra_excel(self, q, form, mid):
+        from mantra.report.html import build_report
+
+        try:
+            from mantra.report.excel import excel_bytes
+        except ImportError:
+            raise ValueError("沒有安裝 openpyxl 套件。請關閉程式後重新點兩下「啟動咒語工具.bat」，它會自動補裝。")
+        db = DB()
+        m = self._mantra(db, mid)
+        body = excel_bytes(build_report(db, m["id"]))
+        name = re.sub(r'[\\/:*?"<>|]', "_", m["name"])[:40] + ".xlsx"
+        return Download(body, name, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
     # ---- 手動分句 ------------------------------------------------------------
     def split_form(self, q, form, vid):
         from mantra.segment.splitter import segments_from_raw
@@ -386,6 +406,21 @@ class App:
             raise Redirect(with_msg(back, "這句沒有人工修正可以撤銷", "error"))
         raise Redirect(with_msg(back, f"已撤銷「{res[0]}」，現在採用：{res[1] or '（無）'}"))
 
+    def seg_explain(self, q, form, sid):
+        db = DB()
+        back = self._seg_back(db, sid, form)
+        ok, msg = llm_status()
+        if not ok:
+            raise Redirect(with_msg(back, f"沒辦法請 Claude 解說：{msg}。請到「設定」頁設定 API 金鑰。", "error"))
+
+        def work(job: Job) -> str:
+            job.say("已送出給 Claude，通常需要 20 秒到 1 分鐘…")
+            service.explain_segment(DB(), int(sid))
+            return with_msg(back, "Claude 解說完成（LLM 推測，請對照依據判斷）。")
+
+        job = start_job("請 Claude 解說這一句", back.split("#")[0], work)
+        raise Redirect(f"/job/{job.id}")
+
     # ---- 小工具 --------------------------------------------------------------
     def tools(self, q, form):
         tool = q.get("tool", "")
@@ -437,9 +472,25 @@ class App:
         from mantra.morphology.lexicon import MW_DB
         from mantra.paths import DB_PATH
 
+        from mantra import settings as st
+        from mantra.script.zhuyin import to_zhuyin
+
         llm_ok, llm_msg = llm_status()
+        styles = []
+        for key, (name, _, desc) in st.ZHUYIN_STYLES.items():
+            styles.append({"key": key, "name": name, "desc": desc,
+                           "sample": to_zhuyin("gate gate pāragate bodhi svāhā", style=key)})
         return render("settings.html", q=q, llm_ok=llm_ok, llm_msg=llm_msg, mw_db=MW_DB, db_path=DB_PATH,
-                      checks=q.get("checks"))
+                      styles=styles, current_style=st.load()["zhuyin_style"])
+
+    def settings_zhuyin(self, q, form):
+        from mantra import settings as st
+
+        style = (form.get("style") or [""])[0]
+        if style not in st.ZHUYIN_STYLES:
+            raise Redirect(with_msg("/settings#zhuyin", "請選一種注音寫法", "error"))
+        st.save(zhuyin_style=style)
+        raise Redirect(with_msg("/settings#zhuyin", f"注音改用「{st.ZHUYIN_STYLES[style][0]}」，報告與 Excel 都會跟著改。"))
 
     def settings_lexicon(self, q, form):
         def work(job: Job) -> str:
@@ -478,6 +529,7 @@ class App:
 class Download:
     body: bytes
     filename: str
+    content_type: str = "text/html; charset=utf-8"
 
 
 # ---------------------------------------------------------------------------
@@ -541,7 +593,7 @@ def make_handler(app: App, port_ref: dict):
                 return self._send(HTTPStatus.INTERNAL_SERVER_ERROR, "text/html; charset=utf-8", body.encode())
             if isinstance(out, Download):
                 self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Type", out.content_type)
                 self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(out.filename)}")
                 self.send_header("Content-Length", str(len(out.body)))
                 self.end_headers()

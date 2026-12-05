@@ -11,16 +11,28 @@
   <p class="muted small">位置：{{ mw_db }}</p>
 </div>
 
+<h2 id="zhuyin">注音寫法</h2>
+<form method="post" action="/settings/zhuyin" class="card">
+  <p class="small">梵語的濁音、長音、捲舌音在注音裡沒有標準寫法，這裡選一種當預設。畫面、報告和 Excel 都會用這種寫法。</p>
+  {% for st in styles %}
+  <label style="display:block;margin:.5em 0"><input type="radio" name="style" value="{{ st.key }}" {{ 'checked' if st.key == current_style }}>
+    <b>{{ st.name }}</b>　<span class="small muted">{{ st.desc }}</span><br>
+    <span style="margin-left:1.6em">gate gate pāragate bodhi svāhā → {{ st.sample }}</span></label>
+  {% endfor %}
+  <p><button class="btn" type="submit">儲存</button></p>
+  <p class="muted small">對照表在 config 資料夾（zhuyin_map.yaml、zhuyin_map_dakuten.yaml），可以自己修改個別字母。</p>
+</form>
+
 <h2>CBETA 連線</h2>
 <div class="card">
   <p>測試這台電腦能不能連到 CBETA 的資料來源（找版本、搜尋時需要）。</p>
   <form method="post" action="/settings/cbeta" data-busy="測試中…"><button class="btn light" type="submit">測試連線</button></form>
 </div>
 
-<h2>Claude 補充推測（選用）</h2>
+<h2>Claude 補充推測與逐句解說（選用）</h2>
 <div class="card">
   <p>狀態：{% if llm_ok %}✓ {{ llm_msg }}{% else %}{{ llm_msg }}{% endif %}</p>
-  <p class="small">規則法信心偏低的句子，可以請 Claude 補充推測，結果會標示為「LLM 推測」。這會使用你的 Anthropic API 帳號並產生費用。
+  <p class="small">規則法信心偏低的句子，可以請 Claude 補充推測；也可以在每句按「請 Claude 解說」，取得詞分本、連音、詞法與梵漢對音說明。結果都標示為「LLM 推測」。這會使用你的 Anthropic API 帳號並產生費用。
     API 金鑰在 <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> 取得。</p>
   <form method="post" action="/settings/apikey" class="row" autocomplete="off">
     <input type="password" name="key" placeholder="貼上 API 金鑰（sk-ant-…）" style="flex:1;min-width:16em;font:inherit;padding:.45em .6em;border:1px solid #cfc7b6;border-radius:6px">

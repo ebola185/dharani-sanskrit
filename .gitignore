@@ -9,3 +9,4 @@ data/mantra.db
 *.html.tmp
 data/lexicon/mw.txt
 data/lexicon/mw.sqlite
+data/settings.json

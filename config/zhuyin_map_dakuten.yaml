@@ -1,0 +1,64 @@
+# IAST → 注音對照表：「ﾞ ~ .」寫法（參考使用者先前另一個工具的慣例）。
+# 濁音在右上加半形濁音點 ﾞ；長音加 ~；捲舌音在後面加「.」；ṃ 用 ㆬ，ḥ 寫成 ㄏ(氣)。
+# 全部是一般字元，不用組合符號，貼到 Excel 也不會亂掉。
+# 音節之間用「-」，詞與詞之間用空格。
+vowels:
+  a: ㄚ
+  ā: ㄚ~
+  i: ㄧ
+  ī: ㄧ~
+  u: ㄨ
+  ū: ㄨ~
+  e: ㄝ
+  o: ㄛ
+  ai: ㄞ
+  au: ㄠ
+  ṛ: ㄖㄧ
+  ṝ: ㄖㄧ~
+  ḷ: ㄌㄧ
+  ḹ: ㄌㄧ~
+consonants:
+  k: ㄍ
+  kh: ㄎ
+  g: ㄍﾞ
+  gh: ㄎﾞ
+  ṅ: ㄫ
+  c: ㄐ
+  ch: ㄑ
+  j: ㄐﾞ
+  jh: ㄑﾞ
+  ñ: ㄋㄧ
+  ṭ: ㄉ.
+  ṭh: ㄊ.
+  ḍ: ㄉﾞ.
+  ḍh: ㄊﾞ.
+  ṇ: ㄋ.
+  t: ㄉ
+  th: ㄊ
+  d: ㄉﾞ
+  dh: ㄊﾞ
+  n: ㄋ
+  p: ㄅ
+  ph: ㄆ
+  b: ㄅﾞ
+  bh: ㄆﾞ
+  m: ㄇ
+  y: ㄧ
+  r: ㄖ
+  l: ㄌ
+  v: ㄨ
+  ś: ㄒ
+  ṣ: ㄕ.
+  s: ㄙ
+  h: ㄏﾞ
+modifiers:
+  ṃ: ㆬ
+  ḥ: ㄏ(氣)
+  m̐: ㆬ
+anusvara_assimilation: false
+anusvara_before:
+  labial: ㄇ
+  dental: ㄋ
+  velar: ㄥ
+syllable_separator: "-"
+word_separator: " "

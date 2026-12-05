@@ -39,6 +39,12 @@ CREATE TABLE IF NOT EXISTS analyses (
     id INTEGER PRIMARY KEY, reconstruction_id INTEGER REFERENCES reconstructions(id),
     word TEXT, stem TEXT, pos TEXT, inflection TEXT, meaning TEXT, sandhi_rule TEXT
 );
+CREATE TABLE IF NOT EXISTS explanations (
+    id INTEGER PRIMARY KEY, version_id INTEGER, seg_idx INTEGER, hanzi TEXT,
+    iast TEXT,              -- 解說時採用的 IAST
+    detail TEXT,            -- JSON：詞分本、連音、詞法、語義、對音考證（LLM 推測）
+    model TEXT, created_at REAL
+);
 CREATE TABLE IF NOT EXISTS human_edits (
     id INTEGER PRIMARY KEY, target TEXT, target_id INTEGER, field TEXT,
     old_value TEXT, new_value TEXT, note TEXT, created_at REAL
@@ -205,6 +211,25 @@ class DB:
     def analyses(self, reconstruction_id: int) -> list[sqlite3.Row]:
         return self.conn.execute(
             "SELECT * FROM analyses WHERE reconstruction_id=? ORDER BY id", (reconstruction_id,)).fetchall()
+
+    # -- Claude 逐句解說（LLM 推測，另存，不影響還原結果） --------------------
+    def add_explanation(self, version_id: int, seg_idx: int, hanzi: str, iast: str, detail: dict,
+                        model: str) -> int:
+        cur = self.conn.execute(
+            "INSERT INTO explanations (version_id, seg_idx, hanzi, iast, detail, model, created_at)"
+            " VALUES (?,?,?,?,?,?,?)",
+            (version_id, seg_idx, hanzi, iast, json.dumps(detail, ensure_ascii=False), model, time.time()))
+        self.conn.commit()
+        return cur.lastrowid
+
+    def explanation(self, version_id: int, seg_idx: int, hanzi: str) -> dict | None:
+        """這一句最新的解說；漢字不同（重新分句過）就不算。"""
+        row = self.conn.execute(
+            "SELECT * FROM explanations WHERE version_id=? AND seg_idx=? AND hanzi=? ORDER BY id DESC LIMIT 1",
+            (version_id, seg_idx, hanzi)).fetchone()
+        if row is None:
+            return None
+        return {**json.loads(row["detail"]), "iast": row["iast"], "model": row["model"], "id": row["id"]}
 
     # -- 人工修正紀錄 -------------------------------------------------------
     def log_edit(self, target: str, target_id: int, field: str, old, new, note: str = "") -> None:

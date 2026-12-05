@@ -57,7 +57,12 @@ def syllable_to_zhuyin(s: Syllable, m: dict, next_onset: str | None = None) -> s
     return "".join(out)
 
 
-def to_zhuyin(text: str, *, map_path: str | None = None) -> str:
+def to_zhuyin(text: str, *, map_path: str | None = None, style: str | None = None) -> str:
+    """style：注音寫法（見 mantra.settings.ZHUYIN_STYLES）；不指定時用設定頁選的預設寫法。"""
+    if map_path is None:
+        from mantra.settings import zhuyin_map_path
+
+        map_path = zhuyin_map_path(style)
     m = load_map(map_path)
     words = syllabify(text)
     # 攤平，方便查「下一個音節的聲母」（ṃ 同化用，可跨詞）

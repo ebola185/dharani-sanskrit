@@ -109,6 +109,14 @@ footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size
     {% else %}
     <div>IAST</div><div class="muted">（尚無還原結果）</div>
     {% endif %}
+    {% if s.explanation %}{% set e = s.explanation %}
+    <div>Claude 解說</div>
+    <div><details><summary><span class="badge b-llm">LLM 推測</span> <span class="small muted">{{ e.model }}</span></summary>
+      <div class="small"><p><b>詞分本：</b>{{ e.pada_patha }}</p><p><b>連音：</b>{{ e.sandhi_breakdown }}</p>
+        <p><b>詞法：</b>{{ e.morphology }}</p><p><b>語義：</b>{{ e.meaning }}</p><p><b>梵漢對音：</b>{{ e.phonetic_notes }}</p>
+        {% if e.suggested_iast and s.chosen and e.suggested_iast != s.chosen.text %}<p><b>建議寫法：</b><span class="iast">{{ e.suggested_iast }}</span>（信心 {{ "%.2f" | format(e.confidence) }}）</p>{% endif %}</div>
+    </details></div>
+    {% endif %}
     <div>出處</div><div class="small">{{ s.citation }}</div>
     {% if s.segment_id %}<div>人工修正</div><div><span class="edit">mantra edit {{ s.segment_id }} --iast "…"</span></div>{% endif %}
   </div>

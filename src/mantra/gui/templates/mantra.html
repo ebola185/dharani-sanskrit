@@ -28,6 +28,7 @@
       <button class="btn big" type="submit" {{ 'disabled' if not n_sel }}>{% if done %}重新還原{% else %}開始還原{% endif %}</button>
       <a class="btn big light" href="/m/{{ m.id }}/report" target="_blank">開啟完整報告</a>
       <a class="btn light" href="/m/{{ m.id }}/report?download=1">下載報告檔</a>
+      <a class="btn light" href="/m/{{ m.id }}/excel">下載 Excel</a>
     </div>
     <p class="small muted" style="margin:.5em 0 0">還原＝分句、跨版本對齊、逐句推測梵語。重新還原不會刪掉你的人工修正。</p>
     <details class="small"><summary>還原選項</summary>
@@ -94,6 +95,29 @@
     {% endif %}
     <div>出處</div><div class="small">{{ s.citation }}</div>
     {% if s.segment_id %}
+    <div>Claude 解說</div>
+    <div>
+      {% set e = s.explanation %}
+      {% if e %}
+      <details class="explain" open><summary><span class="badge b-llm">LLM 推測</span> <span class="small muted">{{ e.model }}；解說時的 IAST：{{ e.iast or "（無）" }}</span></summary>
+        <div class="kv small">
+          <div>詞分本</div><div class="iast-plain">{{ e.pada_patha }}</div>
+          <div>連音</div><div>{{ e.sandhi_breakdown }}</div>
+          <div>詞法</div><div>{{ e.morphology }}</div>
+          <div>語義</div><div>{{ e.meaning }}</div>
+          <div>梵漢對音</div><div>{{ e.phonetic_notes }}</div>
+          {% if e.suggested_iast and c and e.suggested_iast != c.text %}
+          <div>建議寫法</div><div><span class="iast">{{ e.suggested_iast }}</span> <span class="muted">信心 {{ "%.2f" | format(e.confidence) }}</span>
+            <form method="post" action="/seg/{{ s.segment_id }}/edit" style="display:inline"><input type="hidden" name="iast" value="{{ e.suggested_iast }}"><input type="hidden" name="note" value="採用 Claude 解說的建議（{{ e.model }}，LLM 推測，經人工確認）"><button class="btn small light" type="submit">採用這個寫法</button></form></div>
+          {% endif %}
+        </div>
+      </details>
+      {% endif %}
+      <form method="post" action="/seg/{{ s.segment_id }}/explain" style="margin:.2em 0">
+        <button class="btn small light" type="submit" {{ 'disabled' if not llm_ok }} title="{{ llm_msg }}">{% if e %}重新請 Claude 解說{% else %}請 Claude 解說這一句{% endif %}</button>
+        {% if not llm_ok %}<span class="small muted">（{{ llm_msg }}，<a href="/settings">到設定</a>）</span>{% endif %}
+      </form>
+    </div>
     <div>修正</div>
     <div>
       {% if s.others %}

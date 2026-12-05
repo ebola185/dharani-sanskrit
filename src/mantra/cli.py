@@ -125,13 +125,15 @@ def transliterate(
         "syllables,zhuyin,deva,siddham", "--to",
         help="目標，以逗號分隔：iast、syllables（音節）、zhuyin（注音）、deva（天城體）、siddham（悉曇體）",
     ),
+    zhuyin_style: str = typer.Option(None, "--zhuyin-style",
+                                     help="注音寫法：standard（擴充字母）或 dakuten（濁音點 ﾞ ~ .）；預設用設定頁選的"),
 ) -> None:
     """把 IAST 轉寫成注音、天城體、悉曇體。"""
     from mantra.script import TARGETS, transliterate as tr
     from mantra.script.zhuyin import ZhuyinError
 
     try:
-        result = tr(text, to.split(","))
+        result = tr(text, to.split(","), zhuyin_style=zhuyin_style)
     except (ValueError, ZhuyinError) as e:
         typer.echo(f"✗ {e}", err=True)
         raise typer.Exit(code=2)
@@ -534,8 +536,9 @@ def report(
     reference: int = typer.Option(None, "--reference", help="以哪個版本的分句為準（版本編號）"),
     no_embed: bool = typer.Option(False, "--no-embed-fonts", help="不內嵌字型，改連 Google Fonts（檔案較小，但需要網路）"),
     max_len: int = typer.Option(8, "--max-len", help="沒有句數或標點時，每句最多幾字"),
+    excel: str = typer.Option(None, "--excel", help="另存成 Excel 檔，例：--excel 心經咒.xlsx"),
 ) -> None:
-    """產生完整的 HTML 報告（版本對照、IAST、連音、詞法、注音、天城體、悉曇體、出處）。"""
+    """產生完整的 HTML 報告（版本對照、IAST、連音、詞法、注音、天城體、悉曇體、出處）；可另存 Excel。"""
     import re
     from pathlib import Path
 
@@ -554,6 +557,13 @@ def report(
         typer.echo(f"✗ {e}", err=True)
         raise typer.Exit(code=2)
     typer.echo(f"✓ 報告已存成 {out.resolve()}\n  用瀏覽器開啟即可（字型已內嵌，離線也能顯示悉曇體）。")
+    if excel:
+        from mantra.report.excel import excel_bytes
+        from mantra.report.html import build_report
+
+        xl = Path(excel)
+        xl.write_bytes(excel_bytes(build_report(db, mantra_id, reference=reference, max_len=max_len)))
+        typer.echo(f"✓ Excel 已存成 {xl.resolve()}（悉曇、天城體欄需安裝 Noto Sans Siddham／Devanagari 字型）")
 
 
 @app.command()
@@ -594,6 +604,29 @@ def edit(
     from mantra.script import to_devanagari
 
     typer.echo(f"  天城體：{to_devanagari(new)}")
+
+
+@app.command()
+def explain(segment_id: int = typer.Argument(..., help="句子編號（報告中每句下方有）")) -> None:
+    """請 Claude 解說一句：詞分本、連音、詞法、語義、梵漢對音（LLM 推測，需要 API 金鑰）。"""
+    from mantra import service
+    from mantra.db import DB
+    from mantra.reconstruct import llm
+
+    if not llm.available():
+        typer.echo("✗ 沒有設定 ANTHROPIC_API_KEY 或未安裝 anthropic 套件", err=True)
+        raise typer.Exit(code=2)
+    try:
+        e = service.explain_segment(DB(), segment_id)
+    except (ValueError, llm.LLMError) as err:
+        typer.echo(f"✗ {err}", err=True)
+        raise typer.Exit(code=2)
+    typer.echo(f"（LLM 推測，{e['model']}）")
+    for key, label in (("pada_patha", "詞分本"), ("sandhi_breakdown", "連音"), ("morphology", "詞法"),
+                       ("meaning", "語義"), ("phonetic_notes", "梵漢對音")):
+        typer.echo(f"■ {label}：{e[key]}")
+    typer.echo(f"■ 建議寫法：{e['suggested_iast']}（信心 {e['confidence']:.2f}）")
+    typer.echo("已存進資料庫，報告與 Excel 會一併顯示。")
 
 
 @app.command()

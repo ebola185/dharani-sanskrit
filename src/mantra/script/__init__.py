@@ -15,13 +15,13 @@ TARGETS = {
 ALIASES = {"devanagari": "deva", "sidd": "siddham", "bopomofo": "zhuyin", "syl": "syllables"}
 
 
-def transliterate(text: str, targets: list[str]) -> dict[str, str]:
+def transliterate(text: str, targets: list[str], *, zhuyin_style: str | None = None) -> dict[str, str]:
     out = {}
     for t in targets:
         key = ALIASES.get(t.strip().lower(), t.strip().lower())
         if key not in TARGETS:
             raise ValueError(f"不支援的目標：{t}（可用：{', '.join(TARGETS)}）")
-        out[key] = TARGETS[key][1](text)
+        out[key] = to_zhuyin(text, style=zhuyin_style) if key == "zhuyin" else TARGETS[key][1](text)
     return out
 
 
