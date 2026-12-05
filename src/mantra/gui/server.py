@@ -99,8 +99,14 @@ _env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_auto
 _env.globals.update(version=__version__, source_label=service.SOURCE_LABEL)
 
 
+def asset_version() -> str:
+    """樣式與程式檔的版本號（依修改時間）。網址帶上它，程式更新後瀏覽器就不會沿用舊的快取。"""
+    stamp = max((f.stat().st_mtime_ns for f in STATIC_DIR.glob("*.*")), default=0)
+    return format(stamp // 1_000_000 % 0xFFFFFFFF, "x")
+
+
 def render(name: str, **ctx) -> str:
-    return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), **ctx)
+    return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), asset_v=asset_version(), **ctx)
 
 
 def llm_status() -> tuple[bool, str]:
@@ -622,8 +628,9 @@ def make_handler(app: App, port_ref: dict):
             for base in (STATIC_DIR, FONT_DIR):
                 f = (base / name).resolve()
                 if f.is_file() and base.resolve() in f.parents and f.suffix in types:
-                    return self._send(HTTPStatus.OK, types[f.suffix], f.read_bytes(),
-                                      cache="max-age=86400")
+                    # 字型不會變，可以快取；樣式與程式每次都向程式確認，避免更新後還用舊檔
+                    cache = "max-age=86400" if f.suffix == ".ttf" else "no-cache"
+                    return self._send(HTTPStatus.OK, types[f.suffix], f.read_bytes(), cache=cache)
             self._send(HTTPStatus.NOT_FOUND, "text/plain", b"not found")
 
         def _send(self, status, ctype: str, body: bytes, cache: str = "no-store") -> None:

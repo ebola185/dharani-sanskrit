@@ -108,3 +108,11 @@ def test_only_local_requests(db, server):
     r = server.post(f"/m/{db.mid}/rename", data={"name": "x"}, headers={"Origin": "http://evil.example"})
     assert r.status_code == 403
     assert DB().mantra(db.mid)["name"] == "般若心經咒"
+
+
+def test_assets_not_stale(db, server):
+    """更新程式後瀏覽器不可沿用舊的樣式與程式檔。"""
+    page = server.get("/").text
+    assert "/static/style.css?v=" in page and "/static/app.js?v=" in page
+    assert server.get("/static/app.js").headers["cache-control"] == "no-cache"
+    assert "max-age" in server.get("/static/NotoSansSiddham-Regular.ttf").headers["cache-control"]
