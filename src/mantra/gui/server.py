@@ -106,8 +106,28 @@ def asset_version() -> str:
     return format(stamp // 1_000_000 % 0xFFFFFFFF, "x")
 
 
+_CODE_DIR = Path(__file__).resolve().parent.parent  # src/mantra
+
+
+def code_stamp() -> int:
+    """程式碼（.py）最新的修改時間。"""
+    return max((f.stat().st_mtime_ns for f in _CODE_DIR.rglob("*.py")), default=0)
+
+
+_STARTED_STAMP = code_stamp()
+
+
+def code_updated() -> bool:
+    """解壓縮新版覆蓋後，舊的伺服器還在跑：畫面是新的，但新功能的網址會找不到。"""
+    try:
+        return code_stamp() > _STARTED_STAMP
+    except OSError:
+        return False
+
+
 def render(name: str, **ctx) -> str:
-    return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), asset_v=asset_version(), **ctx)
+    return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), asset_v=asset_version(),
+                                          code_updated=code_updated(), **ctx)
 
 
 def llm_status() -> tuple[bool, str]:

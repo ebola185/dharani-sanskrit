@@ -136,3 +136,10 @@ def test_delete_mantra(db, server):
         assert d.conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] == 0, t
     assert d.conn.execute("SELECT COUNT(*) FROM human_edits WHERE target='segment'").fetchone()[0] == 0
     assert server.get(f"/m/{db.mid}").status_code == 404
+
+
+def test_stale_server_banner(db, server, monkeypatch):
+    from mantra.gui import server as srv
+    assert "舊版還在執行" not in server.get("/").text
+    monkeypatch.setattr(srv, "_STARTED_STAMP", 0)
+    assert "舊版還在執行" in server.get("/").text
