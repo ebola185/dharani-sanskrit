@@ -99,6 +99,9 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .chant .l-zy{font-size:calc(var(--fs)*.72)}
 .chant .l-deva{font-family:"Noto Sans Devanagari",sans-serif;font-size:calc(var(--fs)*.85)}
 .chant .l-sidd{font-family:"Noto Sans Siddham",sans-serif;font-size:calc(var(--fs)*1.05)}
+.chant .l-tr{display:none;color:#6b5a3a;font-size:calc(var(--fs)*.58);white-space:normal!important;max-width:40em}
+.chant.show-tr .l-tr{display:block}
+.tr-src{display:inline-block;font-size:.72em;border:1px solid #cdbf9f;border-radius:4px;padding:0 .3em;margin-right:.45em;color:#8a7650;vertical-align:.1em}
 .chant.show-hz .l-hz,.chant.show-zy .l-zy,.chant.show-deva .l-deva,.chant.show-sidd .l-sidd{display:block}
 .chant .detail{margin:.3em 0 1em 2.5em;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7em 1.1em 1em}
 .chant .dhead{display:flex;gap:.6em;align-items:baseline;margin-bottom:.6em;flex-wrap:wrap}
@@ -118,6 +121,13 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .chant.flow .line{display:none}
 .chant.flow .line[open]{display:block}
 .legendbox{margin-top:2em}
+
+/* 詞性分析直接放在每句右邊的空白處（逐句模式） */
+.chant .l-pos{display:none}
+.chant.show-pos .l-pos{display:flex;flex-direction:column;gap:.15em;margin-left:auto;width:min(46%,34em);flex-shrink:0;font-size:.88rem;line-height:1.45;color:#5d5446;padding-top:.35em;border-left:2px solid #eadfca;padding-left:.8em}
+.chant .pw{display:block}
+.chant .pw-w{font-weight:600;color:#2b2418;margin-right:.5em}
+@media (max-width:760px){.chant .line>summary{flex-wrap:wrap}.chant.show-pos .l-pos{width:100%;margin-left:2.5em}}
 
 /* 注音直書：每個音節一直行，詞與詞之間空開 */
 .zyv{display:inline-flex;flex-wrap:wrap;gap:.25em 1em;align-items:flex-start}

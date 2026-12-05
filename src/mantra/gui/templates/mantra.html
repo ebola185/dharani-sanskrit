@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import iast_keys, zhuyin_v %}
+{% from "_macros.html" import iast_keys, zhuyin_v, translation %}
 {% set active = "home" %}
 {% block title %}{{ m.name }}｜咒語研究工具{% endblock %}
 {% block content %}
@@ -45,7 +45,7 @@
 {% else %}
 <div class="viewbar" id="viewbar">
   <span class="grp"><span class="muted small">顯示</span>
-    <button type="button" data-show="hz">漢字</button><button type="button" data-show="zy">注音</button><button type="button" data-show="deva">天城體</button><button type="button" data-show="sidd">悉曇體</button></span>
+    <button type="button" data-show="hz">漢字</button><button type="button" data-show="zy">注音</button><button type="button" data-show="deva">天城體</button><button type="button" data-show="sidd">悉曇體</button><button type="button" data-show="tr" title="每句下面顯示中文意思">翻譯</button><button type="button" data-show="pos" title="在每句右邊直接顯示詞性分析（只在逐句模式）">詞性</button></span>
   <span class="grp"><button type="button" data-layout="lines">逐句</button><button type="button" data-layout="flow">連續</button></span>
   <span class="grp"><button type="button" data-size="-1" title="字小一點">A−</button><button type="button" data-size="1" title="字大一點">A＋</button></span>
   <span class="grp"><button type="button" id="collapse-all" title="收起所有展開的分析">全部收合</button></span>
@@ -53,7 +53,7 @@
 <p class="hint small muted">點任一句可展開分析與修正。<span class="dot"></span> 表示信心偏低、值得檢查。</p>
 
 <div id="chant" class="chant">
-<p class="flowtext">{% for s in data.segments %}{% set c = s.chosen %}<a href="#seg-{{ s.index }}" class="fs" data-seg="seg-{{ s.index }}"><span class="l-iast">{{ c.text if c else s.text }}{% if c and c.source in ('rule', 'llm') and c.score < 0.6 %}<span class="dot"></span>{% endif %}</span><span class="l-hz">{{ s.text }}</span>{% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span>{% endif %}</a> {% endfor %}</p>
+<p class="flowtext">{% for s in data.segments %}{% set c = s.chosen %}<a href="#seg-{{ s.index }}" class="fs" data-seg="seg-{{ s.index }}"><span class="l-iast">{{ c.text if c else s.text }}{% if c and c.source in ('rule', 'llm') and c.score < 0.6 %}<span class="dot"></span>{% endif %}</span><span class="l-hz">{{ s.text }}</span>{% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span><span class="l-tr">{{ translation(s) }}</span>{% endif %}</a> {% endfor %}</p>
 {% for s in data.segments %}
 {% set c = s.chosen %}
 <details class="line" id="seg-{{ s.index }}">
@@ -62,8 +62,9 @@
     <span class="txt">
       <span class="l-iast">{% if c %}{{ c.text }}{% else %}<span class="muted">（尚未還原）</span>{% endif %}{% if c and c.source in ('rule', 'llm') and c.score < 0.6 %}<span class="dot" title="信心 {{ '%.2f' | format(c.score) }}，值得檢查"></span>{% endif %}{% if c and c.source == 'human' %}<span class="mark-h" title="人工修正">✎</span>{% endif %}</span>
       <span class="l-hz">{{ s.text }}</span>
-      {% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span>{% endif %}
+      {% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span><span class="l-tr">{{ translation(s) }}</span>{% endif %}
     </span>
+    {% if c and s.words %}<span class="l-pos">{% for w in s.words %}<span class="pw"><span class="iast pw-w">{{ w.word }}</span>{% if w.readings %}{% set a = w.readings[0] %}<span class="pw-a">{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% elif a.en %}<span class="muted"> {{ a.en[:40] }}</span>{% endif %}{% if w.readings | length > 1 %}<span class="muted" title="展開這句可看全部解析"> 另有 {{ w.readings | length - 1 }} 種解析</span>{% endif %}</span>{% else %}<span class="pw-a muted">字典查不到</span>{% endif %}</span>{% endfor %}</span>{% endif %}
   </summary>
   <div class="detail">
     {% if c %}<div class="dhead"><span class="iast big">{{ c.text }}</span> <span class="badge b-{{ c.source }}">{{ source_label[c.source] }}</span> <span class="muted small">信心 {{ "%.2f" | format(c.score) }}</span>

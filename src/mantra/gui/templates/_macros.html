@@ -3,3 +3,13 @@
 {% endmacro %}
 
 {% macro zhuyin_v(s) %}{% if s.zhuyin_words %}<span class="zyv">{% for w in s.zhuyin_words %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span>{% else %}{{ s.zhuyin }}{% endif %}{% endmacro %}
+
+{# 翻譯：有 Claude 解說就用它的「語義」（標 LLM 推測），否則用字典逐詞直譯 #}
+{% macro translation(s) -%}
+{%- set e = s.explanation -%}
+{%- if e and e.meaning -%}<span class="tr-src" title="Claude 解說的語義，LLM 推測">LLM</span>{{ e.meaning }}
+{%- else -%}{%- set parts = [] -%}
+{%- for w in s.words -%}{%- if w.readings -%}{%- set a = w.readings[0] -%}{%- set _ = parts.append(a.zh or (a.en.split(';')[0].split(',')[0] if a.en else w.word)) -%}{%- else -%}{%- set _ = parts.append('〔' ~ w.word ~ '〕') -%}{%- endif -%}{%- endfor -%}
+{%- if parts -%}<span class="tr-src" title="依字典逐詞直譯，不是完整譯文">逐詞</span>{{ parts | join("・") }}{%- endif -%}
+{%- endif -%}
+{%- endmacro %}

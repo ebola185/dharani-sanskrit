@@ -52,15 +52,15 @@ document.addEventListener("submit", (e) => {
   const bar = document.getElementById("viewbar");
   if (!chant || !bar) return;
   const KEY = "mantra.view";
-  let v = {hz: false, zy: false, deva: false, sidd: false, layout: "lines", size: 1.45};
+  let v = {hz: false, zy: false, deva: false, sidd: false, tr: false, pos: true, layout: "lines", size: 1.45};
   try { Object.assign(v, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   function apply() {
-    for (const k of ["hz", "zy", "deva", "sidd"]) {
+    for (const k of ["hz", "zy", "deva", "sidd", "tr", "pos"]) {
       chant.classList.toggle("show-" + k, !!v[k]);
       bar.querySelector(`[data-show="${k}"]`).classList.toggle("on", !!v[k]);
     }
     chant.classList.toggle("flow", v.layout === "flow");
-    chant.classList.toggle("stacked", ["hz", "zy", "deva", "sidd"].some((k) => v[k]));
+    chant.classList.toggle("stacked", ["hz", "zy", "deva", "sidd", "tr"].some((k) => v[k]));
     bar.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("on", b.dataset.layout === v.layout));
     chant.style.setProperty("--fs", v.size + "rem");
     localStorage.setItem(KEY, JSON.stringify(v));
