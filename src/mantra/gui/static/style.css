@@ -110,6 +110,11 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .chant.flow .flowtext .fs{color:inherit;border-radius:4px;padding:0 .08em}
 .chant.flow .flowtext .fs:hover{background:#f3ecdd;text-decoration:none}
 .chant.flow .flowtext .fs.on{background:#efe4cc}
+.chant .flowtext .l-iast{font-size:inherit;line-height:inherit;color:inherit}
+/* 有加顯其他文字時，每句變成上下對照的一小塊，整段依然接著排 */
+.chant.flow.stacked .flowtext{line-height:1.35}
+.chant.flow.stacked .flowtext .fs{display:inline-flex;flex-direction:column;vertical-align:top;margin:0 .9em .9em 0;padding:.15em .3em}
+.chant.flow.stacked .flowtext .fs>span{white-space:nowrap;line-height:1.55}
 .chant.flow .line{display:none}
 .chant.flow .line[open]{display:block}
 .legendbox{margin-top:2em}

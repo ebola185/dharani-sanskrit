@@ -60,6 +60,7 @@ document.addEventListener("submit", (e) => {
       bar.querySelector(`[data-show="${k}"]`).classList.toggle("on", !!v[k]);
     }
     chant.classList.toggle("flow", v.layout === "flow");
+    chant.classList.toggle("stacked", ["hz", "zy", "deva", "sidd"].some((k) => v[k]));
     bar.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("on", b.dataset.layout === v.layout));
     chant.style.setProperty("--fs", v.size + "rem");
     localStorage.setItem(KEY, JSON.stringify(v));
