@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ mantra.name }}｜咒語研究報告</title>
+<title>{{ mantra.name | short }}｜咒語研究報告</title>
 <style>
 {{ font_css | safe }}
 :root{--ink:#222;--muted:#666;--line:#ddd;--accent:#8a6d3b;--bg:#fbf8f1}
@@ -41,7 +41,7 @@ footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em;font-size
 <body>
 <header>
   <p class="muted small">咒語研究報告｜產生時間 {{ generated }}</p>
-  <h1>{{ mantra.name }}</h1>
+  <h1>{{ mantra.name | short(40) }}</h1>
   {% if aliases %}<p class="muted">別名：{{ aliases | join("、") }}</p>{% endif %}
   <div class="warn">
     本報告的梵語（IAST）是<b>學術推測</b>：漢字音譯 → 梵語不是一對一的確定轉換。

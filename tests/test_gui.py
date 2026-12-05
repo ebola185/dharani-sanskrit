@@ -143,3 +143,14 @@ def test_stale_server_banner(db, server, monkeypatch):
     assert "舊版還在執行" not in server.get("/").text
     monkeypatch.setattr(srv, "_STARTED_STAMP", 0)
     assert "舊版還在執行" in server.get("/").text
+
+
+def test_long_name_is_shortened(db, server):
+    from mantra.names import short_name
+    long = "南無喝囉怛那哆囉夜耶(一) 南無阿唎耶(二) 婆盧羯帝爍鉢囉耶(三) 菩提薩埵婆耶(四)"
+    assert short_name(long) == "南無喝囉怛那哆囉夜耶南無阿唎耶婆…"
+    assert short_name("心經咒") == "心經咒"
+    server.post(f"/m/{db.mid}/rename", data={"name": long})
+    page = server.get(f"/m/{db.mid}/delete").text
+    assert "婆盧羯帝" not in page and "南無喝囉怛那哆囉夜耶南無阿唎耶婆…" in page
+    assert "婆盧羯帝" not in server.get("/").text.split('title="')[0]

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% set active = "home" %}
-{% block title %}刪除 {{ m.name }}｜咒語研究工具{% endblock %}
+{% block title %}刪除 {{ m.name | short }}｜咒語研究工具{% endblock %}
 {% block content %}
-<p><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
-<h1>刪除「{{ m.name }}」？</h1>
+<p><a href="/m/{{ m.id }}">← {{ m.name | short }}</a></p>
+<h1>刪除「{{ m.name | short }}」？</h1>
 <div class="card danger-box">
   <p>會一起刪掉：</p>
   <ul>
@@ -17,7 +17,7 @@
   <p class="warn">這個咒語還有「{{ running.title }}」在進行，等它結束後才能刪除。</p>
   {% else %}
   <form method="post" action="/m/{{ m.id }}/delete">
-    <label><input type="checkbox" name="confirm" value="yes" required> 我確定要刪除「{{ m.name }}」</label>
+    <label><input type="checkbox" name="confirm" value="yes" required> 我確定要刪除「{{ m.name | short }}」</label>
     <p class="row"><button class="btn danger" type="submit">刪除</button> <a class="btn light" href="/m/{{ m.id }}">取消</a></p>
   </form>
   {% endif %}

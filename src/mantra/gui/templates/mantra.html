@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_macros.html" import iast_keys, zhuyin_v, translation %}
 {% set active = "home" %}
-{% block title %}{{ m.name }}｜咒語研究工具{% endblock %}
+{% block title %}{{ m.name | short }}｜咒語研究工具{% endblock %}
 {% block content %}
 {% set n_sel = versions | selectattr("selected") | list | length %}
 {% set done = data and data.segments | selectattr("chosen") | list | length %}
 <div class="mhead">
   <a href="/" class="back" title="回我的咒語">←</a>
-  <h1>{{ m.name }}</h1>
+  <h1 title="{{ m.name }}">{{ m.name | short }}</h1>
   <div class="tools">
     <a class="btn small light" href="/m/{{ m.id }}/versions">版本 {{ n_sel }}/{{ versions | length }}</a>
     {% if done %}

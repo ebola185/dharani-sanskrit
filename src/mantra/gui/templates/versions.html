@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% set active = "home" %}
-{% block title %}版本｜{{ m.name }}{% endblock %}
+{% block title %}版本｜{{ m.name | short }}{% endblock %}
 {% block content %}
 {% set n_sel = versions | selectattr("selected") | list | length %}
-<p class="small"><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
+<p class="small"><a href="/m/{{ m.id }}">← {{ m.name | short }}</a></p>
 <h1 id="versions">版本（{{ n_sel }} / {{ versions | length }} 納入比較）</h1>
 <p class="muted small">勾選要納入比較的版本；改了之後回咒語頁按「⋯ → 重新還原」。</p>
 <form method="post" action="/m/{{ m.id }}/versions" class="card">

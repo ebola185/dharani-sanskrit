@@ -97,6 +97,8 @@ def friendly_error(e: Exception) -> str:
 _env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(["html", "j2"]),
                    trim_blocks=True, lstrip_blocks=True)
 _env.globals.update(version=__version__, source_label=service.SOURCE_LABEL)
+from mantra.names import short_name as _short_name  # noqa: E402
+_env.filters["short"] = _short_name
 _env.filters["zy_units"] = __import__("mantra.script.zhuyin", fromlist=["vertical_units"]).vertical_units
 
 
@@ -388,7 +390,7 @@ class App:
         m = self._mantra(db, mid)
         html_text = render_report(build_report(db, m["id"]), embed_fonts=True)
         if q.get("download"):
-            name = re.sub(r'[\\/:*?"<>|]', "_", m["name"])[:40] + ".html"
+            name = re.sub(r'[\\/:*?"<>|]', "_", _short_name(m["name"], 20)) + ".html"
             return Download(html_text.encode("utf-8"), name)
         return html_text
 
@@ -402,7 +404,7 @@ class App:
         db = DB()
         m = self._mantra(db, mid)
         body = excel_bytes(build_report(db, m["id"]))
-        name = re.sub(r'[\\/:*?"<>|]', "_", m["name"])[:40] + ".xlsx"
+        name = re.sub(r'[\\/:*?"<>|]', "_", _short_name(m["name"], 20)) + ".xlsx"
         return Download(body, name, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
     # ---- 手動分句 ------------------------------------------------------------

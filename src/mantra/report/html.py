@@ -251,6 +251,8 @@ def render_report(data: dict, embed_fonts: bool = True) -> str:
     from mantra.script.zhuyin import vertical_units
 
     env.filters["zy_units"] = vertical_units
+    from mantra.names import short_name
+    env.filters["short"] = short_name
     tpl = env.get_template("report.html.j2")
     return tpl.render(font_css=_font_css(embed_fonts), **data)
 

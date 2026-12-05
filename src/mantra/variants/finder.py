@@ -151,6 +151,9 @@ def resolve_seed(query: str, client: CbetaClient, aliases: dict | None = None) -
         return Seed(name, p.units, raw, f"{work} 卷{juan} {lb}", work, juan, par.start_lb,
                     _alternates(j, par), titles)
     p = parse_text(query)
+    if not alias:
+        from mantra.names import short_name
+        name = short_name(query)  # 貼整段咒文時，名稱只取開頭
     return Seed(name, p.units, query, "使用者輸入", work_titles=titles)
 
 
