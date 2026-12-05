@@ -11,16 +11,18 @@
   <div class="tools">
     <a class="btn small light" href="/m/{{ m.id }}/versions">版本 {{ n_sel }}/{{ versions | length }}</a>
     {% if done %}
+    <form method="post" action="/m/{{ m.id }}/reconstruct" data-busy="還原中…" style="display:inline"><button class="btn small light" type="submit" title="依目前勾選的版本重新分句、對齊與推測梵語；你的人工修正會保留。進階選項在「⋯」裡">重新還原</button></form>
     <a class="btn small light" href="/m/{{ m.id }}/report" target="_blank">完整報告</a>
     <a class="btn small light" href="/m/{{ m.id }}/excel">Excel</a>
     {% endif %}
     <details class="menu"><summary class="btn small light">⋯</summary>
       <div class="menu-body">
         <form method="post" action="/m/{{ m.id }}/reconstruct" data-busy="開始還原…">
-          <button class="btn small" type="submit" {{ 'disabled' if not n_sel }}>{% if done %}重新還原{% else %}開始還原{% endif %}</button>
+          <b class="small">{% if done %}重新還原（進階選項）{% else %}開始還原{% endif %}</b>
           <div class="small muted">重新還原不會刪掉你的人工修正。</div>
           <label class="small"><input type="checkbox" name="llm" {{ 'disabled' if not llm_ok }}> 信心偏低的句子請 Claude 補充（{{ llm_msg }}）</label><br>
-          <label class="small"><input type="checkbox" name="rules_only"> 不用已知梵本對照，只看規則法</label>
+          <label class="small"><input type="checkbox" name="rules_only"> 不用已知梵本對照，只看規則法</label><br>
+          <button class="btn small" type="submit" {{ 'disabled' if not n_sel }}>依這些選項{% if done %}重新還原{% else %}開始還原{% endif %}</button>
         </form>
         <hr>
         <a class="small" href="/m/{{ m.id }}/report?download=1">下載報告檔（HTML）</a>

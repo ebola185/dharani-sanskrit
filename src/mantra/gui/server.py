@@ -290,7 +290,7 @@ class App:
         name = (form.get("name") or [""])[0].strip() or None
         mid = service.save_variants(DB(), res, chosen, name)
         JOBS.pop(job_id, None)
-        raise Redirect(with_msg(f"/m/{mid}", f"已存檔，納入 {len(chosen)} 個版本。下一步：按「開始還原」。"))
+        raise Redirect(with_msg(f"/m/{mid}", f"已存檔，納入 {len(chosen)} 個版本。下一步：按上方的「重新還原」（第一次是「開始還原」）更新結果。"))
 
     # ---- 咒語頁 --------------------------------------------------------------
     def _mantra(self, db, mid):
