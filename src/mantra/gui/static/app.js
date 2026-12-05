@@ -76,6 +76,29 @@ document.addEventListener("submit", (e) => {
   });
   // 寬螢幕：點一句，分析搬到右邊欄；窄螢幕：照舊在那一句下面展開
   const side = document.getElementById("side");
+  // 右欄要停在「顯示」工具列下面：依工具列實際高度（會因視窗寬度換行而變）計算
+  function setStick() {
+    const top = parseFloat(getComputedStyle(bar).top) || 0;
+    document.documentElement.style.setProperty("--stick", top + bar.offsetHeight + "px");
+    if (typeof queueFit === "function") queueFit();
+  }
+  // 捲到頁尾時，容器底部會把黏住的右欄往上推、頂端被工具列蓋住；改成縮短右欄高度，頂端永遠露出來
+  const split = side.parentElement;
+  let raf = 0;
+  function fitSide() {
+    raf = 0;
+    if (!wide.matches) { side.style.maxHeight = ""; return; }
+    const stick = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stick")) || 0;
+    const gap = 10;
+    const room = Math.min(innerHeight, split.getBoundingClientRect().bottom) - stick - 2 * gap;
+    side.style.maxHeight = Math.max(160, room) + "px";
+  }
+  const queueFit = () => { if (!raf) raf = requestAnimationFrame(fitSide); };
+  setStick();
+  window.addEventListener("resize", setStick);
+  window.addEventListener("scroll", queueFit, {passive: true});
+  window.addEventListener("resize", queueFit);
+  if (window.ResizeObserver) new ResizeObserver(setStick).observe(bar);
   const wide = window.matchMedia("(min-width: 1000px)");
   let cur = null;
   function release() {
