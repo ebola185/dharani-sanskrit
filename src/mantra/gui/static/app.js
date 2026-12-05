@@ -80,24 +80,9 @@ document.addEventListener("submit", (e) => {
   function setStick() {
     const top = parseFloat(getComputedStyle(bar).top) || 0;
     document.documentElement.style.setProperty("--stick", top + bar.offsetHeight + "px");
-    if (typeof queueFit === "function") queueFit();
   }
-  // 捲到頁尾時，容器底部會把黏住的右欄往上推、頂端被工具列蓋住；改成縮短右欄高度，頂端永遠露出來
-  const split = side.parentElement;
-  let raf = 0;
-  function fitSide() {
-    raf = 0;
-    if (!wide.matches) { side.style.maxHeight = ""; return; }
-    const stick = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stick")) || 0;
-    const gap = 10;
-    const room = Math.min(innerHeight, split.getBoundingClientRect().bottom) - stick - 2 * gap;
-    side.style.maxHeight = Math.max(160, room) + "px";
-  }
-  const queueFit = () => { if (!raf) raf = requestAnimationFrame(fitSide); };
   setStick();
-  window.addEventListener("resize", setStick);
-  window.addEventListener("scroll", queueFit, {passive: true});
-  window.addEventListener("resize", queueFit);
+  window.addEventListener("resize", () => { setStick(); place(); });
   if (window.ResizeObserver) new ResizeObserver(setStick).observe(bar);
   const wide = window.matchMedia("(min-width: 1000px)");
   let cur = null;
@@ -107,6 +92,15 @@ document.addEventListener("submit", (e) => {
     if (cur._detail) cur.appendChild(cur._detail);
     cur = null;
     side.classList.remove("has");
+    side.style.paddingTop = "";
+  }
+  // 右欄不另外捲動：分析內容從被點那一句的高度開始，跟著整頁一起捲
+  function place() {
+    if (!cur || !wide.matches) { side.style.paddingTop = ""; return; }
+    const anchor = chant.classList.contains("flow")
+      ? chant.querySelector(`.fs[data-seg="${cur.id}"]`) : cur;
+    const off = anchor.getBoundingClientRect().top - side.getBoundingClientRect().top;
+    side.style.paddingTop = Math.max(0, off) + "px";
   }
   function select(d, scroll) {
     if (cur === d) { release(); markFlow(); return; }
@@ -116,12 +110,20 @@ document.addEventListener("submit", (e) => {
     if (!d._detail) return;
     side.appendChild(d._detail);
     side.classList.add("has");
-    side.scrollTop = 0;
     d.classList.add("sel");
     cur = d;
     history.replaceState(null, "", "#" + d.id);
     markFlow();
-    if (scroll) d.scrollIntoView({block: "nearest"});
+    place();
+    // 分析的開頭若不在畫面內，捲過去讓它露出來
+    const r = d._detail.getBoundingClientRect();
+    const stick = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stick")) || 0;
+    if (scroll) d.scrollIntoView({block: "start"});
+    else if (r.top < stick || r.top > innerHeight * 0.45) {
+      // 點的句子在畫面下半部：把它捲到工具列下面，分析就有足夠空間顯示
+      const a = chant.classList.contains("flow") ? chant.querySelector(`.fs[data-seg="${d.id}"]`) : d;
+      a.scrollIntoView({block: "start", behavior: "smooth"});
+    }
   }
   function markFlow() {
     chant.querySelectorAll(".fs").forEach((a) => {
@@ -153,7 +155,8 @@ document.addEventListener("submit", (e) => {
     d.open = false;
     d.scrollIntoView({block: "nearest"});
   });
-  bar.addEventListener("click", (e) => { if (e.target.id === "collapse-all") { release(); markFlow(); } });
+  bar.addEventListener("click", (e) => { if (e.target.id === "collapse-all") { release(); markFlow(); } else place(); });
+  window.addEventListener("load", place);
   // 從修正、解說回來時，自動顯示那一句
   if (location.hash.startsWith("#seg-")) {
     const d = document.getElementById(location.hash.slice(1));

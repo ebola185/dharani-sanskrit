@@ -172,7 +172,8 @@ main:has(.split2){max-width:1500px}
 .chant .line.sel>summary{background:#efe4cc;box-shadow:inset 3px 0 0 var(--accent)}
 @media (min-width:1000px){
   .split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6em;align-items:start}
-  .side{display:block;position:sticky;top:calc(var(--stick,7.5em) + .6em);max-height:calc(100vh - var(--stick,7.5em) - 1.2em);overflow:auto;border-left:2px solid #eadfca;padding-left:1.2em}
+  .side{display:block;border-left:2px solid #eadfca;padding-left:1.2em;align-self:stretch}
+  .side .detail{scroll-margin-top:calc(var(--stick,7.5em) + .6em)}
   .side .detail{margin:0}
   .side-ph{padding:1em 0}
   .side.has .side-ph{display:none}
