@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}刪除 {{ m.name }}｜咒語研究工具{% endblock %}
+{% block content %}
+<p><a href="/m/{{ m.id }}">← {{ m.name }}</a></p>
+<h1>刪除「{{ m.name }}」？</h1>
+<div class="card danger-box">
+  <p>會一起刪掉：</p>
+  <ul>
+    <li>{{ usage.versions }} 個經典版本與分句、對齊結果</li>
+    <li>{{ usage.sentences }} 句的梵語還原{% if usage.explanations %}、{{ usage.explanations }} 則 Claude 解說{% endif %}</li>
+    {% if usage.human %}<li><b>你親手做的 {{ usage.human }} 筆人工修正</b></li>{% endif %}
+  </ul>
+  <p><b>刪除後無法復原。</b>從 CBETA 抓下來的經文快取是各咒語共用的，不會刪，之後重新找這個咒語會比較快。</p>
+  {% if usage.human %}<p class="small muted">想保留人工修正，可以先回咒語頁下載 Excel 或報告檔留底。</p>{% endif %}
+  {% if running %}
+  <p class="warn">這個咒語還有「{{ running.title }}」在進行，等它結束後才能刪除。</p>
+  {% else %}
+  <form method="post" action="/m/{{ m.id }}/delete">
+    <label><input type="checkbox" name="confirm" value="yes" required> 我確定要刪除「{{ m.name }}」</label>
+    <p class="row"><button class="btn danger" type="submit">刪除</button> <a class="btn light" href="/m/{{ m.id }}">取消</a></p>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

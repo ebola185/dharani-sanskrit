@@ -26,6 +26,8 @@
         <a class="small" href="/m/{{ m.id }}/report?download=1">下載報告檔（HTML）</a>
         <form method="post" action="/m/{{ m.id }}/rename" class="row small" style="margin-top:.5em">
           <input type="text" name="name" value="{{ m.name }}"><button class="btn small light" type="submit">改名</button></form>
+        <hr>
+        <a class="small danger-link" href="/m/{{ m.id }}/delete">刪除這個咒語…</a>
       </div>
     </details>
   </div>

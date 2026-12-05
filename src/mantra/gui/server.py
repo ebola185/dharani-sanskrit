@@ -168,6 +168,8 @@ class App:
         r("POST", r"/pick/(\w+)", self.pick_save)
         r("GET", r"/m/(\d+)", self.mantra_page)
         r("POST", r"/m/(\d+)/rename", self.mantra_rename)
+        r("GET", r"/m/(\d+)/delete", self.mantra_delete_page)
+        r("POST", r"/m/(\d+)/delete", self.mantra_delete)
         r("GET", r"/m/(\d+)/versions", self.versions_page)
         r("POST", r"/m/(\d+)/versions", self.mantra_versions)
         r("POST", r"/m/(\d+)/reconstruct", self.mantra_reconstruct)
@@ -308,6 +310,25 @@ class App:
             raise Redirect(with_msg(f"/m/{mid}", "名稱不可空白", "error"))
         service.rename_mantra(DB(), int(mid), name)
         raise Redirect(with_msg(f"/m/{mid}", f"已改名為「{name}」"))
+
+    def _job_running(self, mid):
+        return next((j for j in JOBS.values() if j.status == "running" and j.back == f"/m/{mid}"), None)
+
+    def mantra_delete_page(self, q, form, mid):
+        db = DB()
+        m = self._mantra(db, mid)
+        return render("delete.html", q=q, m=m, usage=service.mantra_usage(db, int(mid)),
+                      running=self._job_running(mid))
+
+    def mantra_delete(self, q, form, mid):
+        if (form.get("confirm") or [""])[0] != "yes":
+            raise Redirect(with_msg(f"/m/{mid}/delete", "請勾選確認後再刪除", "error"))
+        if self._job_running(mid):
+            raise Redirect(with_msg(f"/m/{mid}", "這個咒語還有工作在進行，等它結束後再刪除", "error"))
+        db = DB()
+        self._mantra(db, mid)
+        name = service.delete_mantra(db, int(mid))
+        raise Redirect(with_msg("/", f"已刪除「{name}」。"))
 
     def mantra_versions(self, q, form, mid):
         keep = {int(x) for x in form.get("keep", []) if x.isdigit()}

@@ -76,6 +76,52 @@ def rename_mantra(db, mantra_id: int, name: str) -> None:
     db.conn.commit()
 
 
+def mantra_usage(db, mantra_id: int) -> dict:
+    """刪除前要讓使用者知道會一起刪掉哪些東西。"""
+    q = lambda sql: db.conn.execute(sql, (mantra_id,)).fetchone()[0]
+    return {
+        "versions": q("SELECT COUNT(*) FROM versions WHERE mantra_id=?"),
+        "sentences": q("SELECT COUNT(DISTINCT r.version_id || ':' || r.seg_idx) FROM reconstructions r "
+                       "JOIN versions v ON v.id=r.version_id WHERE v.mantra_id=?"),
+        "human": q("SELECT COUNT(*) FROM reconstructions r JOIN versions v ON v.id=r.version_id "
+                   "WHERE v.mantra_id=? AND r.source='human'"),
+        "explanations": q("SELECT COUNT(*) FROM explanations e JOIN versions v ON v.id=e.version_id "
+                          "WHERE v.mantra_id=?"),
+    }
+
+
+def delete_mantra(db, mantra_id: int) -> str:
+    """刪除一個咒語與它的版本、分句、還原結果、人工修正、解說。回傳咒語名稱。
+
+    經文快取（works、HTTP 快取）是各咒語共用的，不刪。
+    """
+    m = db.mantra(mantra_id)
+    if m is None:
+        raise ValueError(f"找不到咒語 #{mantra_id}")
+    c = db.conn
+    vids = [r[0] for r in c.execute("SELECT id FROM versions WHERE mantra_id=?", (mantra_id,))]
+    marks = ",".join("?" * len(vids))
+    with c:
+        if vids:
+            sids = [r[0] for r in c.execute(f"SELECT id FROM segments WHERE version_id IN ({marks})", vids)]
+            rids = [r[0] for r in c.execute(
+                f"SELECT id FROM reconstructions WHERE version_id IN ({marks})"
+                + (f" OR segment_id IN ({','.join('?' * len(sids))})" if sids else ""), vids + sids)]
+            if rids:
+                c.execute(f"DELETE FROM analyses WHERE reconstruction_id IN ({','.join('?' * len(rids))})", rids)
+                c.execute(f"DELETE FROM reconstructions WHERE id IN ({','.join('?' * len(rids))})", rids)
+            if sids:
+                c.execute(f"DELETE FROM human_edits WHERE target IN ('segment','segments') AND target_id IN "
+                          f"({','.join('?' * len(sids))})", sids)
+            c.execute(f"DELETE FROM human_edits WHERE target='versions' AND target_id IN ({marks})", vids)
+            c.execute(f"DELETE FROM explanations WHERE version_id IN ({marks})", vids)
+            c.execute(f"DELETE FROM segments WHERE version_id IN ({marks})", vids)
+            c.execute(f"DELETE FROM versions WHERE id IN ({marks})", vids)
+        c.execute("DELETE FROM human_edits WHERE target='mantras' AND target_id=?", (mantra_id,))
+        c.execute("DELETE FROM mantras WHERE id=?", (mantra_id,))
+    return m["name"]
+
+
 # ---------------------------------------------------------------------------
 # 還原
 # ---------------------------------------------------------------------------

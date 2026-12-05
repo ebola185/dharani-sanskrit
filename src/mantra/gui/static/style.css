@@ -177,3 +177,14 @@ main:has(.split2){max-width:1500px}
   .side-ph{padding:1em 0}
   .side.has .side-ph{display:none}
 }
+
+/* 刪除 */
+.mcard-wrap{position:relative}
+.mcard-wrap .mcard{height:100%}
+.mcard-del{position:absolute;top:.6em;right:.7em;font-size:.8em;color:#a33;opacity:0;border:1px solid #e3b9b9;border-radius:99px;padding:0 .6em;background:#fff;z-index:1}
+.mcard-wrap:hover .mcard-del,.mcard-del:focus{opacity:1;text-decoration:none}
+@media (hover:none){.mcard-del{opacity:1}}
+.mcard-del:hover{background:#a33;color:#fff;text-decoration:none}
+.danger-link{color:#a33}
+.danger-box{border-color:#e3b9b9}
+.btn.danger{background:#a33;border-color:#a33;color:#fff}

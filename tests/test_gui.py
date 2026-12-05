@@ -116,3 +116,23 @@ def test_assets_not_stale(db, server):
     assert "/static/style.css?v=" in page and "/static/app.js?v=" in page
     assert server.get("/static/app.js").headers["cache-control"] == "no-cache"
     assert "max-age" in server.get("/static/NotoSansSiddham-Regular.ttf").headers["cache-control"]
+
+
+def test_delete_mantra(db, server):
+    rh.build_report(db, db.mid)
+    seg = db.segments(db.vid)[1]
+    db.save_reconstructions(seg["id"], db.vid, 2, seg["hanzi"], [Candidate("pāragate", 0.9, "rule", "r")])
+    server.post(f"/seg/{seg['id']}/edit", data={"iast": "pāra gate"})
+    page = server.get(f"/m/{db.mid}/delete").text
+    assert "無法復原" in page and "1 筆人工修正" in page
+    # 沒勾確認不會刪
+    r = server.post(f"/m/{db.mid}/delete", data={})
+    assert httpx.URL(r.headers["location"]).params["kind"] == "error" and DB().mantra(db.mid) is not None
+    r = server.post(f"/m/{db.mid}/delete", data={"confirm": "yes"})
+    assert r.status_code == 303 and "已刪除" in httpx.URL(r.headers["location"]).params["msg"]
+    d = DB()
+    assert d.mantra(db.mid) is None
+    for t in ("versions", "segments", "reconstructions", "explanations"):
+        assert d.conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] == 0, t
+    assert d.conn.execute("SELECT COUNT(*) FROM human_edits WHERE target='segment'").fetchone()[0] == 0
+    assert server.get(f"/m/{db.mid}").status_code == 404

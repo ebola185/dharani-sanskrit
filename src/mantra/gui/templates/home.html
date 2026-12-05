@@ -7,6 +7,8 @@
 {% if mantras %}
 <div class="grid">
 {% for m in mantras %}
+  <div class="mcard-wrap">
+  <a class="mcard-del" href="/m/{{ m.id }}/delete" title="刪除這個咒語">刪除</a>
   <a class="mcard" href="/m/{{ m.id }}">
     <h3>{{ m.name }}</h3>
     <div class="small">{{ m.n_sel }} 個版本{% if m.n_all > m.n_sel %}（另有 {{ m.n_all - m.n_sel }} 個未納入）{% endif %}
@@ -14,6 +16,7 @@
       {% if m.n_human %}・人工修正 {{ m.n_human }} 筆{% endif %}</div>
     <div class="muted small">{{ m.preview }}…</div>
   </a>
+  </div>
 {% endfor %}
 </div>
 {% else %}
