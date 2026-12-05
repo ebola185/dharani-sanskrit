@@ -12,6 +12,8 @@
     <a class="btn small light" href="/m/{{ m.id }}/versions">版本 {{ n_sel }}/{{ versions | length }}</a>
     {% if done %}
     <form method="post" action="/m/{{ m.id }}/reconstruct" data-busy="還原中…" style="display:inline"><button class="btn small light" type="submit" title="依目前勾選的版本重新分句、對齊與推測梵語；你的人工修正會保留。進階選項在「⋯」裡">重新還原</button></form>
+    {% set refv = data.versions | selectattr("is_ref") | first %}
+    <a class="btn small light" href="/v/{{ (refv or data.versions[0]).id }}/split" title="句子切得不好時，在這裡重新切">調整分句</a>
     <a class="btn small light" href="/m/{{ m.id }}/report" target="_blank">完整報告</a>
     <a class="btn small light" href="/m/{{ m.id }}/excel">Excel</a>
     {% endif %}
@@ -91,6 +93,7 @@
     <div>悉曇體</div><div class="sidd">{{ s.siddham }}</div>
     {% endif %}
     <div>出處</div><div class="small">{{ s.citation }}</div>
+    <div>分句</div><div class="small">這句切得不對？<a href="/v/{{ ((data.versions | selectattr("is_ref") | first) or data.versions[0]).id }}/split">調整分句</a>（調整後按「儲存並重新還原」）</div>
     {% if s.segment_id %}
     <div>Claude 解說</div>
     <div>

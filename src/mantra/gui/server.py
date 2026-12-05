@@ -416,8 +416,19 @@ class App:
         if v is None:
             raise NotFound(f"版本 {vid}")
         segs = segments_from_raw(v["text"], db.units(v), v["manual_splits"])
-        return render("split.html", q=q, v=v, m=db.mantra(v["mantra_id"]),
-                      spec="|".join(s.hanzi for s in segs), segs=segs)
+        # 哪個版本的分句決定還原的句數（參考版本）
+        from mantra.report.html import load_alignment
+        others, is_ref = [], False
+        try:
+            vs, _, table = load_alignment(db, v["mantra_id"])
+            r = table.reference
+            is_ref = r is not None and vs[r]["id"] == v["id"]
+            others = [{"id": x["id"], "name": table.names[k], "is_ref": k == r} for k, x in enumerate(vs)]
+        except Exception:  # 對齊失敗也不影響手動分句
+            pass
+        return render("split.html", q=q, v=v, m=db.mantra(v["mantra_id"]), is_ref=is_ref, others=others,
+                      spec="|".join(s.hanzi for s in segs), segs=segs,
+                      tiles=[[{"c": u.char, "n": u.notes} for u in sg.units] for sg in segs])
 
     def split_save(self, q, form, vid):
         from mantra.segment.splitter import resplit, segments_from_raw, units_of
@@ -429,6 +440,8 @@ class App:
         back = f"/v/{vid}/split"
         if form.get("clear"):
             db.set_manual_splits(v["id"], None, "清除手動分句")
+            if form.get("run"):
+                self.mantra_reconstruct({}, {}, v["mantra_id"])
             raise Redirect(with_msg(back, "已恢復自動分句。"))
         spec = (form.get("spec") or [""])[0].strip().replace("｜", "|")
         try:
@@ -436,8 +449,10 @@ class App:
         except ValueError as e:
             raise Redirect(with_msg(back, f"沒有存檔：{e}", "error"))
         db.set_manual_splits(v["id"], spec, "手動分句（圖形介面）")
+        if form.get("run"):
+            self.mantra_reconstruct({}, {}, v["mantra_id"])  # 直接接著重新還原（會轉到進度頁）
         raise Redirect(with_msg(f"/m/{v['mantra_id']}",
-                                "分句已存檔。請按「⋯ → 重新還原」讓還原結果跟上新的分句。"))
+                                "分句已存檔。請按上方的「重新還原」讓還原結果跟上新的分句。"))
 
     # ---- 人工修正 ------------------------------------------------------------
     def _seg_back(self, db, sid, form) -> str:

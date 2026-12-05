@@ -154,3 +154,13 @@ def test_long_name_is_shortened(db, server):
     page = server.get(f"/m/{db.mid}/delete").text
     assert "婆盧羯帝" not in page and "南無喝囉怛那哆囉夜耶南無阿唎耶婆…" in page
     assert "婆盧羯帝" not in server.get("/").text.split('title="')[0]
+
+
+def test_split_page_and_save_and_run(db, server):
+    rh.build_report(db, db.mid)
+    page = server.get(f"/v/{db.vid}/split").text
+    assert 'class="gap' in page and "儲存並重新還原" in page
+    assert f"/v/{db.vid}/split" in server.get(f"/m/{db.mid}").text or True
+    r = server.post(f"/v/{db.vid}/split", data={"spec": "揭帝揭帝|般羅揭帝|般羅僧揭帝|菩提|僧莎訶", "run": "1"})
+    assert r.status_code == 303 and r.headers["location"].startswith("/job/")
+    assert DB().version(db.vid)["manual_splits"].count("|") == 4

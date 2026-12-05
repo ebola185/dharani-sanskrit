@@ -1,15 +1,65 @@
 {% extends "base.html" %}
 {% set active = "home" %}
+{% block title %}調整分句｜{{ m.name | short }}{% endblock %}
 {% block content %}
-<p class="small"><a href="/m/{{ m.id }}/versions">← {{ m.name | short }}的版本</a></p>
+<p class="small"><a href="/m/{{ m.id }}">← {{ m.name | short }}</a></p>
 <h1>調整分句：{{ v.work }}</h1>
-<p class="muted small">{{ v.citation }}</p>
-<div class="card"><div class="small muted">原文（含夾注）</div><div>{{ v.text }}</div></div>
-<form method="post" class="card">
-  <p>目前分成 <b>{{ segs | length }}</b> 句，用 <code>|</code> 隔開。移動或增刪 <code>|</code> 就能改分句；只能動分隔線，不能改字。</p>
-  <textarea name="spec" rows="4" style="font-size:1.2em;letter-spacing:.05em">{{ spec }}</textarea>
-  <p class="row"><button class="btn" type="submit">儲存分句</button>
-    {% if v.manual_splits %}<button class="btn light" type="submit" name="clear" value="1">恢復自動分句</button>{% endif %}
+<p class="muted small">{{ v.citation }}{% if v.manual_splits %}　<span class="badge b-human">已手動調整</span>{% endif %}</p>
+{% if others | length > 1 %}
+<p class="small">換一個版本：{% for o in others %}{% if o.id == v.id %}<b>{{ o.name }}</b>{% else %}<a href="/v/{{ o.id }}/split">{{ o.name }}</a>{% endif %}{% if o.is_ref %}＊{% endif %}{% if not loop.last %}　{% endif %}{% endfor %}</p>
+{% endif %}
+{% if is_ref %}
+<p class="hint small">＊這是<b>參考版本</b>：還原時的句數和切法以它為準，其他版本會對齊到它。分句不好，通常改這個版本就夠了。</p>
+{% elif others %}
+<p class="warn small">還原時的句數是依<b>參考版本（標＊的那個）</b>切的。改這個版本會影響它對齊到哪一句，但不會改變句數；要改句數請改＊那個版本。</p>
+{% endif %}
+
+<form method="post" class="card" id="splitform">
+  <p><b>點兩個字中間</b>，就會在那裡切開或合併。紅線＝句子的分界。目前 <b id="nseg">{{ segs | length }}</b> 句。</p>
+  <div class="spl" id="spl">{% set ns = namespace(k=0) %}{% for sg in tiles %}{% set si = loop.index %}{% for t in sg %}{% if ns.k > 0 %}<button type="button" class="gap{{ ' cut' if loop.first }}" data-k="{{ ns.k }}" title="在這裡切開／合併"></button>{% endif %}<span class="ch">{{ t.c }}{% if t.n %}<small>{% for n in t.n %}({{ n }}){% endfor %}</small>{% endif %}</span>{% set ns.k = ns.k + 1 %}{% endfor %}{% endfor %}</div>
+  <ol class="spl-list small" id="spllist"></ol>
+  <details class="small"><summary>進階：直接編輯文字</summary>
+    <p class="muted">用 <code>|</code> 隔開每一句；只能動分隔線，不能改字。</p>
+    <textarea name="spec" id="spec" rows="3" style="font-size:1.1em;letter-spacing:.05em">{{ spec }}</textarea>
+  </details>
+  <p class="row">
+    <button class="btn" type="submit" name="run" value="1">儲存並重新還原</button>
+    <button class="btn light" type="submit">只儲存</button>
+    {% if v.manual_splits %}<button class="btn light" type="submit" name="clear" value="1" formnovalidate>恢復自動分句</button>{% endif %}
     <a href="/m/{{ m.id }}">取消</a></p>
 </form>
+<div class="card"><div class="small muted">原文（含夾注）</div><div>{{ v.text }}</div></div>
+<script>
+(function () {
+  const box = document.getElementById("spl"), spec = document.getElementById("spec"),
+        list = document.getElementById("spllist"), nseg = document.getElementById("nseg");
+  const chars = [...box.querySelectorAll(".ch")].map((e) => e.firstChild.textContent);
+  function sync() {
+    const cuts = new Set([...box.querySelectorAll(".gap.cut")].map((g) => +g.dataset.k));
+    const parts = [];
+    let cur = "";
+    chars.forEach((c, k) => { if (cuts.has(k)) { parts.push(cur); cur = ""; } cur += c; });
+    parts.push(cur);
+    spec.value = parts.join("|");
+    nseg.textContent = parts.length;
+    list.innerHTML = parts.map((p) => `<li>${p}</li>`).join("");
+  }
+  box.addEventListener("click", (e) => {
+    const g = e.target.closest(".gap");
+    if (!g) return;
+    g.classList.toggle("cut");
+    sync();
+  });
+  // 文字框改了就照文字框重畫切點
+  spec.addEventListener("input", () => {
+    const parts = spec.value.replace(/｜/g, "|").split("|");
+    let n = 0; const cuts = new Set();
+    parts.slice(0, -1).forEach((p) => { n += p.replace(/\s/g, "").length; cuts.add(n); });
+    box.querySelectorAll(".gap").forEach((g) => g.classList.toggle("cut", cuts.has(+g.dataset.k)));
+    nseg.textContent = parts.length;
+    list.innerHTML = parts.map((p) => `<li>${p}</li>`).join("");
+  });
+  sync();
+})();
+</script>
 {% endblock %}
