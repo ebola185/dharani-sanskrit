@@ -45,13 +45,14 @@
 {% else %}
 <div class="viewbar" id="viewbar">
   <span class="grp"><span class="muted small">顯示</span>
-    <button type="button" data-show="hz">漢字</button><button type="button" data-show="zy">注音</button><button type="button" data-show="deva">天城體</button><button type="button" data-show="sidd">悉曇體</button><button type="button" data-show="tr" title="每句下面顯示中文意思">翻譯</button><button type="button" data-show="pos" title="在每句右邊直接顯示詞性分析（只在逐句模式）">詞性</button></span>
+    <button type="button" data-show="hz">漢字</button><button type="button" data-show="zy">注音</button><button type="button" data-show="deva">天城體</button><button type="button" data-show="sidd">悉曇體</button><button type="button" data-show="tr" title="每句下面顯示中文意思">翻譯</button></span>
   <span class="grp"><button type="button" data-layout="lines">逐句</button><button type="button" data-layout="flow">連續</button></span>
   <span class="grp"><button type="button" data-size="-1" title="字小一點">A−</button><button type="button" data-size="1" title="字大一點">A＋</button></span>
   <span class="grp"><button type="button" id="collapse-all" title="收起所有展開的分析">全部收合</button></span>
 </div>
-<p class="hint small muted">點任一句可展開分析與修正。<span class="dot"></span> 表示信心偏低、值得檢查。</p>
+<p class="hint small muted">點任一句，分析與修正會顯示在右邊（視窗較窄時顯示在那一句下面）。<span class="dot"></span> 表示信心偏低、值得檢查。</p>
 
+<div class="split2">
 <div id="chant" class="chant">
 <p class="flowtext">{% for s in data.segments %}{% set c = s.chosen %}<a href="#seg-{{ s.index }}" class="fs" data-seg="seg-{{ s.index }}"><span class="l-iast">{{ c.text if c else s.text }}{% if c and c.source in ('rule', 'llm') and c.score < 0.6 %}<span class="dot"></span>{% endif %}</span><span class="l-hz">{{ s.text }}</span>{% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span><span class="l-tr">{{ translation(s) }}</span>{% endif %}</a> {% endfor %}</p>
 {% for s in data.segments %}
@@ -64,7 +65,6 @@
       <span class="l-hz">{{ s.text }}</span>
       {% if c %}<span class="l-zy">{{ zhuyin_v(s) }}</span><span class="l-deva">{{ s.deva }}</span><span class="l-sidd">{{ s.siddham }}</span><span class="l-tr">{{ translation(s) }}</span>{% endif %}
     </span>
-    {% if c and s.words %}<span class="l-pos">{% for w in s.words %}<span class="pw"><span class="iast pw-w">{{ w.word }}</span>{% if w.readings %}{% set a = w.readings[0] %}<span class="pw-a">{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% elif a.en %}<span class="muted"> {{ a.en[:40] }}</span>{% endif %}{% if w.readings | length > 1 %}<span class="muted" title="展開這句可看全部解析"> 另有 {{ w.readings | length - 1 }} 種解析</span>{% endif %}</span>{% else %}<span class="pw-a muted">字典查不到</span>{% endif %}</span>{% endfor %}</span>{% endif %}
   </summary>
   <div class="detail">
     {% if c %}<div class="dhead"><span class="iast big">{{ c.text }}</span> <span class="badge b-{{ c.source }}">{{ source_label[c.source] }}</span> <span class="muted small">信心 {{ "%.2f" | format(c.score) }}</span>
@@ -136,6 +136,8 @@
   </div>
 </details>
 {% endfor %}
+</div>
+<aside id="side" class="side"><p class="side-ph muted">← 點左邊任一句，這裡會顯示那一句的版本對照、連音拆解、詞性分析、注音與修正。</p></aside>
 </div>
 <details class="legendbox small muted"><summary>來源與對照顏色說明</summary>
   <p>梵語是<b>學術推測</b>：漢字音譯 → 梵語不是一對一的確定轉換。

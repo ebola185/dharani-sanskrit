@@ -52,10 +52,10 @@ document.addEventListener("submit", (e) => {
   const bar = document.getElementById("viewbar");
   if (!chant || !bar) return;
   const KEY = "mantra.view";
-  let v = {hz: false, zy: false, deva: false, sidd: false, tr: false, pos: true, layout: "lines", size: 1.45};
+  let v = {hz: false, zy: false, deva: false, sidd: false, tr: false, layout: "lines", size: 1.45};
   try { Object.assign(v, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   function apply() {
-    for (const k of ["hz", "zy", "deva", "sidd", "tr", "pos"]) {
+    for (const k of ["hz", "zy", "deva", "sidd", "tr"]) {
       chant.classList.toggle("show-" + k, !!v[k]);
       bar.querySelector(`[data-show="${k}"]`).classList.toggle("on", !!v[k]);
     }
@@ -74,15 +74,50 @@ document.addEventListener("submit", (e) => {
     if (b.id === "collapse-all") chant.querySelectorAll("details[open]").forEach((d) => (d.open = false));
     apply();
   });
-  function markFlow() {
-    chant.querySelectorAll(".fs").forEach((a) => a.classList.toggle("on", document.getElementById(a.dataset.seg).open));
+  // 寬螢幕：點一句，分析搬到右邊欄；窄螢幕：照舊在那一句下面展開
+  const side = document.getElementById("side");
+  const wide = window.matchMedia("(min-width: 1000px)");
+  let cur = null;
+  function release() {
+    if (!cur) return;
+    cur.classList.remove("sel");
+    if (cur._detail) cur.appendChild(cur._detail);
+    cur = null;
+    side.classList.remove("has");
   }
+  function select(d, scroll) {
+    if (cur === d) { release(); markFlow(); return; }
+    release();
+    d.open = false;
+    d._detail = d._detail || d.querySelector(".detail");
+    if (!d._detail) return;
+    side.appendChild(d._detail);
+    side.classList.add("has");
+    side.scrollTop = 0;
+    d.classList.add("sel");
+    cur = d;
+    history.replaceState(null, "", "#" + d.id);
+    markFlow();
+    if (scroll) d.scrollIntoView({block: "nearest"});
+  }
+  function markFlow() {
+    chant.querySelectorAll(".fs").forEach((a) => {
+      const d = document.getElementById(a.dataset.seg);
+      a.classList.toggle("on", d.open || d === cur);
+    });
+  }
+  wide.addEventListener("change", () => {
+    if (!wide.matches && cur) { const d = cur; release(); d.open = true; }
+  });
   chant.addEventListener("toggle", markFlow, true);
-  chant.addEventListener("click", (e) => {
-    const f = e.target.closest(".fs");
+  document.addEventListener("click", (e) => {
+    const sm = e.target.closest("#chant .line>summary");
+    if (sm && wide.matches) { e.preventDefault(); select(sm.parentElement); return; }
+    const f = e.target.closest("#chant .fs");
     if (f) {
       e.preventDefault();
       const d = document.getElementById(f.dataset.seg);
+      if (wide.matches) { select(d); return; }
       d.open = !d.open;
       if (d.open) d.scrollIntoView({block: "nearest", behavior: "smooth"});
       return;
@@ -90,14 +125,19 @@ document.addEventListener("submit", (e) => {
     const c = e.target.closest("[data-close]");
     if (!c) return;
     e.preventDefault();
+    if (cur && side.contains(c)) { release(); markFlow(); return; }
     const d = c.closest("details.line");
     d.open = false;
     d.scrollIntoView({block: "nearest"});
   });
-  // 從修正、解說回來時，自動展開那一句
+  bar.addEventListener("click", (e) => { if (e.target.id === "collapse-all") { release(); markFlow(); } });
+  // 從修正、解說回來時，自動顯示那一句
   if (location.hash.startsWith("#seg-")) {
     const d = document.getElementById(location.hash.slice(1));
-    if (d) { d.open = true; setTimeout(() => d.scrollIntoView({block: "start"}), 50); }
+    if (d) {
+      if (wide.matches) select(d, true);
+      else { d.open = true; setTimeout(() => d.scrollIntoView({block: "start"}), 50); }
+    }
   }
   apply();
 })();
