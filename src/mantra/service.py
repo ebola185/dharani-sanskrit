@@ -59,6 +59,41 @@ def save_variants(db, search: VariantSearch, chosen: set[int], name: str | None 
     return mid
 
 
+def add_manual_version(db, mantra_id: int, text: str, *, label: str = "", source: str = "",
+                       cbeta=None) -> int:
+    """手動新增一個版本。text 可以是一段咒文（含夾注），或 CBETA 位置（如 T0251:0848c21、T1060:1:0107b25）。"""
+    from mantra.segment.splitter import parse_text
+    from mantra.variants.finder import LOC_RE, resolve_seed
+
+    if db.mantra(mantra_id) is None:
+        raise ValueError(f"找不到咒語 #{mantra_id}")
+    text = text.strip()
+    if not text:
+        raise ValueError("請貼上咒文，或輸入 CBETA 位置")
+    if LOC_RE.match(text.replace(" ", "")):
+        seed = resolve_seed(text.replace(" ", ""), cbeta or client(), aliases={})
+        units, raw = seed.units, seed.raw
+        work = seed.work
+        citation = source or seed.source
+        juan, lb = seed.juan, seed.lb_start
+        found = "手動新增（CBETA 位置）"
+    else:
+        units = parse_text(text).units
+        raw = text
+        work = (label or "自訂").strip()[:20]
+        citation = source.strip() or "使用者輸入"
+        juan, lb = 0, ""
+        found = "手動新增（貼上咒文）"
+    if not units:
+        raise ValueError("這段文字裡沒有可用的漢字")
+    vid = db.add_version(mantra_id, work=work, juan=juan, lb_start=lb, lb_end="", citation=citation,
+                         units=units, score=0.0, found_by=found, selected=True)
+    db.conn.execute("UPDATE versions SET text=? WHERE id=?", (raw, vid))
+    db.log_edit("versions", vid, "added", None, raw[:200], found)
+    db.conn.commit()
+    return vid
+
+
 def pick_versions(db, mantra_id: int, keep: set[int]) -> None:
     allv = db.versions(mantra_id, selected_only=False)
     ids = {v["id"] for v in allv}

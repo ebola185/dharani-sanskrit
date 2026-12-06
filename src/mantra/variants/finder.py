@@ -285,4 +285,5 @@ class VariantFinder:
             key = (c.work, c.juan, c.lb_start, c.hanzi)
             if key not in uniq or c.score > uniq[key].score:
                 uniq[key] = c
-        return sorted(uniq.values(), key=lambda c: (not c.is_seed, -c.score, c.work, c.lb_start))
+        from mantra.cbeta.client import canon_rank
+        return sorted(uniq.values(), key=lambda c: (canon_rank(c.work), not c.is_seed, -c.score, c.work, c.lb_start))

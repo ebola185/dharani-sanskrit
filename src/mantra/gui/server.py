@@ -194,6 +194,7 @@ class App:
         r("POST", r"/m/(\d+)/delete", self.mantra_delete)
         r("GET", r"/m/(\d+)/versions", self.versions_page)
         r("POST", r"/m/(\d+)/versions", self.mantra_versions)
+        r("POST", r"/m/(\d+)/versions/add", self.mantra_version_add)
         r("POST", r"/m/(\d+)/reconstruct", self.mantra_reconstruct)
         r("GET", r"/m/(\d+)/report", self.mantra_report)
         r("GET", r"/m/(\d+)/excel", self.mantra_excel)
@@ -320,6 +321,8 @@ class App:
             w = db.work(v["work"])
             out.append({**dict(v), "title": w["title"] if w else "", "byline": w["byline"] if w else "",
                         "dynasty": w["dynasty"] if w else ""})
+        from mantra.cbeta.client import canon_rank
+        out.sort(key=lambda v: (canon_rank(v["work"]), v["id"]))
         return out
 
     def versions_page(self, q, form, mid):
@@ -360,6 +363,17 @@ class App:
         service.pick_versions(DB(), int(mid), keep)
         raise Redirect(with_msg(f"/m/{mid}/versions",
                                 f"現在納入 {len(keep)} 個版本。版本變了，建議回咒語頁按「⋯ → 重新還原」。"))
+
+    def mantra_version_add(self, q, form, mid):
+        from mantra.cbeta.http import FetchError
+
+        f = lambda k: (form.get(k) or [""])[0]
+        back = f"/m/{mid}/versions"
+        try:
+            vid = service.add_manual_version(DB(), int(mid), f("text"), label=f("label"), source=f("source"))
+        except (ValueError, FetchError) as e:
+            raise Redirect(with_msg(back + "#add", f"沒有新增：{friendly_error(e) if isinstance(e, FetchError) else e}", "error"))
+        raise Redirect(with_msg(back, f"已新增版本 {vid} 並納入比較。回咒語頁按「重新還原」就會把它一起對齊、還原。"))
 
     def mantra_reconstruct(self, q, form, mid):
         mid = int(mid)

@@ -1,11 +1,24 @@
 {% extends "base.html" %}
 {% set active = "home" %}
-{% block title %}版本｜{{ m.name | short }}{% endblock %}
+{% block title %}版本｜{{ m.name | short }}<form method="post" action="/m/{{ m.id }}/versions/add" class="card" id="add" data-busy="新增中…">
+  <h2 style="margin-top:0">手動新增版本</h2>
+  <p class="small muted">兩種方式擇一：<br>
+    ① 貼上一段咒文，夾注用括號，例如「唵(引)麼抳鉢訥銘(二合)吽(引)」。<br>
+    ② 輸入 CBETA 位置：經號:行號 或 經號:卷:行號，例如 <code>T0251:0848c21</code>、<code>T1060:1:0107b25</code>，會自動抓那一段。</p>
+  <textarea name="text" rows="4" required placeholder="貼上咒文，或輸入 CBETA 位置"></textarea>
+  <div class="row small" style="margin-top:.5em">
+    <label>版本名稱 <input type="text" name="label" placeholder="例如：敦煌本、日本傳本" maxlength="20"></label>
+    <label style="flex:1">出處／說明 <input type="text" name="source" placeholder="例如：某書第幾頁（可不填）" style="width:100%"></label>
+  </div>
+  <p class="small muted">用 CBETA 位置時，版本名稱自動用經號。</p>
+  <p><button class="btn" type="submit">新增並納入比較</button></p>
+</form>
+{% endblock %}
 {% block content %}
 {% set n_sel = versions | selectattr("selected") | list | length %}
 <p class="small"><a href="/m/{{ m.id }}">← {{ m.name | short }}</a></p>
 <h1 id="versions">版本（{{ n_sel }} / {{ versions | length }} 納入比較）</h1>
-<p class="muted small">勾選要納入比較的版本；改了之後回咒語頁按「⋯ → 重新還原」。</p>
+<p class="muted small">勾選要納入比較的版本；改了之後回咒語頁按「重新還原」。排列順序：大正藏（T）→ 卍續藏（X）→ 其他。<a href="#add">＋ 手動新增版本</a></p>
 <form method="post" action="/m/{{ m.id }}/versions" class="card">
   <p class="small"><a href="#" onclick="toggleAll('keep',true);return false">全選</a>・<a href="#" onclick="toggleAll('keep',false);return false">全不選</a>　勾選後按「更新」。</p>
   <table>
@@ -14,7 +27,7 @@
     <tr class="{{ '' if v.selected else 'off' }}">
       <td><input type="checkbox" name="keep" value="{{ v.id }}" {{ 'checked' if v.selected }}></td>
       <td><b>{{ v.work }}</b><div class="muted small">版本 {{ v.id }}</div></td>
-      <td>《{{ v.title }}》<div class="muted small">{{ v.byline if v.dynasty and v.byline.startswith(v.dynasty) else v.dynasty ~ " " ~ v.byline }}</div><div class="muted small">{{ v.citation }}</div></td>
+      <td>{% if v.found_by and v.found_by.startswith("手動新增") %}<span class="badge b-human">手動新增</span> {% endif %}{% if v.title %}《{{ v.title }}》{% endif %}<div class="muted small">{{ v.byline if v.dynasty and v.byline.startswith(v.dynasty) else v.dynasty ~ " " ~ v.byline }}</div><div class="muted small">{{ v.citation }}</div></td>
       <td>{{ "%.2f" | format(v.score or 0) }}</td>
       <td class="small"><details><summary>{{ v.text[:30] }}…</summary>{{ v.text }}</details></td>
       <td class="small"><a href="/v/{{ v.id }}/split">調整分句</a>{% if v.manual_splits %}<br><span class="muted">（已手動）</span>{% endif %}</td>
@@ -24,4 +37,17 @@
   <p><button class="btn" type="submit">更新納入的版本</button></p>
 </form>
 
+<form method="post" action="/m/{{ m.id }}/versions/add" class="card" id="add" data-busy="新增中…">
+  <h2 style="margin-top:0">手動新增版本</h2>
+  <p class="small muted">兩種方式擇一：<br>
+    ① 貼上一段咒文，夾注用括號，例如「唵(引)麼抳鉢訥銘(二合)吽(引)」。<br>
+    ② 輸入 CBETA 位置：經號:行號 或 經號:卷:行號，例如 <code>T0251:0848c21</code>、<code>T1060:1:0107b25</code>，會自動抓那一段。</p>
+  <textarea name="text" rows="4" required placeholder="貼上咒文，或輸入 CBETA 位置"></textarea>
+  <div class="row small" style="margin-top:.5em">
+    <label>版本名稱 <input type="text" name="label" placeholder="例如：敦煌本、日本傳本" maxlength="20"></label>
+    <label style="flex:1">出處／說明 <input type="text" name="source" placeholder="例如：某書第幾頁（可不填）" style="width:100%"></label>
+  </div>
+  <p class="small muted">用 CBETA 位置時，版本名稱自動用經號。</p>
+  <p><button class="btn" type="submit">新增並納入比較</button></p>
+</form>
 {% endblock %}

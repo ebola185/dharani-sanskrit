@@ -182,3 +182,19 @@ def test_reconstruct_single_segment(db, server):
     server.post(f"/v/{db.vid}/split", data={"spec": "揭帝|揭帝|般羅揭帝般羅僧揭帝|菩提僧莎訶"})
     r = server.post(f"/seg/{seg['id']}/reconstruct", data={})
     assert httpx.URL(r.headers["location"]).params["kind"] == "error"
+
+
+def test_add_manual_version_and_canon_order(db, server):
+    from mantra.cbeta.client import canon_rank
+    assert [canon_rank(w) for w in ("T0251", "X0526", "F1056", "K1234")] == [0, 1, 2, 2]
+    r = server.post(f"/m/{db.mid}/versions/add", data={"text": "揭諦揭諦(引) 波羅揭諦 波羅僧揭諦 菩提薩婆訶",
+                                                         "label": "日本傳本", "source": "測試"})
+    assert r.status_code == 303 and "已新增版本" in httpx.URL(r.headers["location"]).params["msg"]
+    vs = DB().versions(db.mid)
+    new = [v for v in vs if v["work"] == "日本傳本"]
+    assert new and new[0]["selected"] and new[0]["citation"] == "測試" and "(引)" in new[0]["text"]
+    page = server.get(f"/m/{db.mid}/versions").text
+    assert "手動新增" in page and "日本傳本" in page
+    assert page.index("T0251") < page.index("日本傳本")  # T 排在其他前面
+    r = server.post(f"/m/{db.mid}/versions/add", data={"text": "   "})
+    assert httpx.URL(r.headers["location"]).params["kind"] == "error"

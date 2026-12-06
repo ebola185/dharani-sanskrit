@@ -24,6 +24,15 @@ from mantra.paths import DATA_DIR
 WORK_RE = re.compile(r"^([A-Z]+)(\d+[A-Za-z]?)$")
 
 
+CANON_ORDER = {"T": 0, "X": 1}  # 大正藏優先，卍續藏次之，其他藏經在後
+
+
+def canon_rank(work: str) -> int:
+    """排序用：T（大正藏）→ X（卍續藏）→ 其他。"""
+    m = re.match(r"^([A-Za-z]+)", work or "")
+    return CANON_ORDER.get(m.group(1).upper(), 2) if m else 3
+
+
 def normalize_work(work: str) -> str:
     """'t251' → 'T0251'；'T0251' 不變。"""
     w = work.strip().upper()
@@ -106,6 +115,7 @@ class CbetaClient:
             if self.xml_dir:
                 self.log.append(f"CBETA API 無法連線，改用本機 XML：{self.xml_dir}")
                 hits = self.search_local(keyword, limit=rows)
+                hits.sort(key=lambda h: canon_rank(h.work))
                 return len(hits), hits
             raise
         self.log.append("來源：CBETA API")
@@ -124,6 +134,7 @@ class CbetaClient:
             if contexts:
                 hit.contexts = self.kwic(keyword, hit.work, hit.juan, around)
             hits.append(hit)
+        hits.sort(key=lambda h: canon_rank(h.work))  # 穩定排序：同一部藏經內維持原本順序
         return int(data.get("num_found", len(hits))), hits
 
     def search_title(self, title: str, rows: int = 30) -> list[dict]:
