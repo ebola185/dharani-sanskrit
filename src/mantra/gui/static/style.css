@@ -70,6 +70,11 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 /* ---- 咒語頁：持咒為主的精簡版面 ---- */
 .mhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:.2em 0 .6em}
 .mhead h1{margin:0;font-size:1.45em;flex:1;min-width:8em}
+#mtitle{cursor:pointer}
+#mtitle .mt-edit{border:none;background:none;color:var(--muted);font-size:.6em;cursor:pointer;margin-left:.4em;opacity:.35;vertical-align:.25em}
+#mtitle:hover .mt-edit{opacity:1;color:var(--accent)}
+.mrename{flex:1;display:flex;gap:.4em;align-items:center;flex-wrap:wrap;min-width:12em}
+.mrename input{font-size:1.2em;flex:1;min-width:12em}
 .mhead .back{font-size:1.4em;color:var(--muted);padding:0 .2em}
 .mhead .tools{display:flex;gap:.4em;align-items:center}
 .menu{position:relative}
@@ -205,3 +210,4 @@ main:has(.split2){max-width:1500px}
 .spl .gap.cut{width:1.3em}
 .spl .gap.cut::after{content:"";position:absolute;left:50%;top:5%;bottom:5%;border-left:3px solid #c0392b}
 .spl-list{columns:3 12em;color:#5d5446;margin:0 0 1em}
+[hidden]{display:none!important}

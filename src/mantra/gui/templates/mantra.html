@@ -7,7 +7,22 @@
 {% set done = data and data.segments | selectattr("chosen") | list | length %}
 <div class="mhead">
   <a href="/" class="back" title="回我的咒語">←</a>
-  <h1 title="{{ m.name }}">{{ m.name | short }}</h1>
+  <h1 id="mtitle" title="{{ m.name }}（點一下改名）"><span class="mt-name">{{ m.name | short }}</span><button type="button" class="mt-edit" title="改名">✎</button></h1>
+  <form id="mrename" class="mrename" method="post" action="/m/{{ m.id }}/rename" hidden>
+    <input type="text" name="name" value="{{ m.name }}" required maxlength="200" aria-label="咒語名稱">
+    <button class="btn small" type="submit">儲存</button><button class="btn small light" type="button" data-cancel>取消</button>
+    <span class="small muted">名稱也會用在下載的報告與 Excel 檔名。</span>
+  </form>
+  <script>
+  (function () {
+    const h = document.getElementById("mtitle"), f = document.getElementById("mrename"), i = f.querySelector("input");
+    const open = () => { h.hidden = true; f.hidden = false; i.focus(); i.select(); };
+    const close = () => { f.hidden = true; h.hidden = false; };
+    h.addEventListener("click", open);
+    f.querySelector("[data-cancel]").addEventListener("click", close);
+    i.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  })();
+  </script>
   <div class="tools">
     <a class="btn small light" href="/m/{{ m.id }}/versions">版本 {{ n_sel }}/{{ versions | length }}</a>
     {% if done %}
