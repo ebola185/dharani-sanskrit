@@ -164,3 +164,21 @@ def test_split_page_and_save_and_run(db, server):
     r = server.post(f"/v/{db.vid}/split", data={"spec": "揭帝揭帝|般羅揭帝|般羅僧揭帝|菩提|僧莎訶", "run": "1"})
     assert r.status_code == 303 and r.headers["location"].startswith("/job/")
     assert DB().version(db.vid)["manual_splits"].count("|") == 4
+
+
+def test_reconstruct_single_segment(db, server):
+    rh.build_report(db, db.mid)
+    segs = db.segments(db.vid)
+    other = segs[0]
+    db.save_reconstructions(other["id"], db.vid, other["idx"], other["hanzi"], [Candidate("XX", 0.5, "rule", "r")])
+    seg = segs[2]
+    r = server.post(f"/seg/{seg['id']}/reconstruct", data={})
+    msg = httpx.URL(r.headers["location"]).params["msg"]
+    assert r.status_code == 303 and "這一句已重新還原" in msg, msg
+    d = DB()
+    assert d.reconstructions(db.vid, seg["idx"])  # 這句有結果
+    assert d.reconstructions(db.vid, other["idx"])[0]["iast"] == "XX"  # 其他句不動
+    # 分句改過、對不上時會提示整個重新還原
+    server.post(f"/v/{db.vid}/split", data={"spec": "揭帝|揭帝|般羅揭帝般羅僧揭帝|菩提僧莎訶"})
+    r = server.post(f"/seg/{seg['id']}/reconstruct", data={})
+    assert httpx.URL(r.headers["location"]).params["kind"] == "error"

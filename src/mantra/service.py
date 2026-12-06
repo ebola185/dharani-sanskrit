@@ -194,6 +194,37 @@ def reconstruct_mantra(db, mantra_id: int, *, top: int = 5, use_llm: bool = Fals
     return summary
 
 
+def reconstruct_segment(db, segment_id: int, *, top: int = 5, use_llm: bool = False, use_reference: bool = True,
+                        max_len: int = 8):
+    """只重新還原一句（參考版本的某一句），其他句子不動。人工修正保留。
+
+    分句若在上次還原後改過，句子對不上，會要求先整個重新還原。回傳 (seg_idx, result)。
+    """
+    from mantra.reconstruct.pipeline import reconstruct_units
+    from mantra.report.html import load_alignment
+
+    seg = db.segment(segment_id)
+    if seg is None:
+        raise ValueError("找不到這一句，可能已重新分句，請重新整理頁面")
+    v = db.version(seg["version_id"])
+    vs, segs, table = load_alignment(db, v["mantra_id"], None, max_len)
+    ids = [x["id"] for x in vs]
+    r = table.reference
+    if r is None or ids[r] != v["id"]:
+        raise ValueError("參考版本已經改變，請按「重新還原」把整個咒語重新還原一次")
+    k = next((n for n, sg in enumerate(segs[r]) if sg.index == seg["idx"]), None)
+    if k is None or k >= len(table.rows) or segs[r][k].hanzi != seg["hanzi"]:
+        raise ValueError("分句在上次還原之後改過，這一句對不上了，請按「重新還原」把整個咒語重新還原一次")
+    row = table.rows[k]
+    units = [u for u in row.cells[r].units if u is not None]
+    names = table.names
+    parallels = [f"{names[j]}：{c.text}" for j, c in enumerate(row.cells) if j != r and c.text]
+    res = reconstruct_units(units, parallels, top=max(top, 5), use_llm=use_llm, use_reference=use_reference)
+    analyses = word_analyses(res.candidates[0].split) if res.candidates and res.candidates[0].split else []
+    db.save_reconstructions(segment_id, v["id"], seg["idx"], res.hanzi, res.candidates, analyses)
+    return seg["idx"], res
+
+
 # ---------------------------------------------------------------------------
 # 人工修正
 # ---------------------------------------------------------------------------

@@ -205,6 +205,7 @@ class App:
         r("POST", r"/v/(\d+)/split", self.split_save)
         r("POST", r"/seg/(\d+)/edit", self.seg_edit)
         r("POST", r"/seg/(\d+)/undo", self.seg_undo)
+        r("POST", r"/seg/(\d+)/reconstruct", self.seg_reconstruct)
         r("GET", r"/tools", self.tools)
         r("GET", r"/settings", self.settings)
         r("POST", r"/settings/lexicon", self.settings_lexicon)
@@ -474,6 +475,25 @@ class App:
                                     "可以用輸入框下方的按鈕插入特殊字母。", "error"))
         old, new = service.edit_segment(db, int(sid), iast, note)
         raise Redirect(with_msg(back, f"已存：{old or '（無）'} → {new}。原本的推測仍保留，可隨時撤銷。"))
+
+    def seg_reconstruct(self, q, form, sid):
+        db = DB()
+        back = self._seg_back(db, sid, form)
+        use_llm = bool(form.get("llm"))
+        try:
+            _, res = service.reconstruct_segment(db, int(sid), use_llm=use_llm,
+                                                 use_reference=not form.get("rules_only"))
+        except ValueError as e:
+            raise Redirect(with_msg(back, str(e), "error"))
+        best = res.candidates[0] if res.candidates else None
+        human = any(r["source"] == "human" for r in db.reconstructions(db.segment(int(sid))["version_id"],
+                                                                         db.segment(int(sid))["idx"]))
+        msg = f"這一句已重新還原：{best.text}（信心 {best.score:.2f}）" if best else "這一句沒有找到候選"
+        if res.llm_used:
+            msg += "，有用 Claude 補充"
+        if human:
+            msg += "。你的人工修正仍然優先採用，可在下面「撤銷」改用新的推測"
+        raise Redirect(with_msg(back, msg + "。"))
 
     def seg_undo(self, q, form, sid):
         db = DB()

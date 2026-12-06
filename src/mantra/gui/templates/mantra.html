@@ -109,6 +109,12 @@
     <div>悉曇體</div><div class="sidd">{{ s.siddham }}</div>
     {% endif %}
     <div>出處</div><div class="small">{{ s.citation }}</div>
+    {% if s.segment_id %}
+    <div>重新還原</div><div><form method="post" action="/seg/{{ s.segment_id }}/reconstruct" class="row small" data-busy="還原中…">
+      <button class="btn small light" type="submit">只重新還原這一句</button>
+      <label><input type="checkbox" name="llm" {{ 'disabled' if not llm_ok }}> 請 Claude 補充</label>
+      <label><input type="checkbox" name="rules_only"> 只看規則法</label></form></div>
+    {% endif %}
     <div>分句</div><div class="small">這句切得不對？<a href="/v/{{ ((data.versions | selectattr("is_ref") | first) or data.versions[0]).id }}/split">調整分句</a>（調整後按「儲存並重新還原」）</div>
     {% if s.segment_id %}
     <div>Claude 解說</div>
