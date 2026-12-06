@@ -166,14 +166,19 @@ footer{margin-top:3em;color:var(--muted);font-size:.85em}
 .abc-actions{margin:1em 0}
 .zyv.big .zys{font-size:1.35em}
 
-/* 左右分欄：左邊持咒文，右邊顯示點選那一句的分析 */
+/* 左右分欄：左邊持咒文，右邊顯示點選那一句的分析。寬螢幕時整頁不捲動，左右各自有捲軸 */
 main:has(.split2){max-width:1500px}
 .side{display:none}
+.pane-foot{display:none}
 .chant .line.sel>summary{background:#efe4cc;box-shadow:inset 3px 0 0 var(--accent)}
 @media (min-width:1000px){
-  .split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6em;align-items:start}
-  .side{display:block;border-left:2px solid #eadfca;padding-left:1.2em;align-self:stretch}
-  .side .detail{scroll-margin-top:calc(var(--stick,7.5em) + .6em)}
+  body.appmode{overflow:hidden}
+  body.appmode main{padding-bottom:0}
+  body.appmode main>footer{display:none}
+  body.appmode .pane-foot{display:block;margin-top:1.5em}
+  .split2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.2em;height:var(--paneh,70vh)}
+  .pane-l,.side{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding-right:.6em}
+  .side{display:block;border-left:2px solid #eadfca;padding-left:1.2em}
   .side .detail{margin:0}
   .side-ph{padding:1em 0}
   .side.has .side-ph{display:none}
@@ -189,7 +194,6 @@ main:has(.split2){max-width:1500px}
 .danger-link{color:#a33}
 .danger-box{border-color:#e3b9b9}
 .btn.danger{background:#a33;border-color:#a33;color:#fff}
-.chant .line,.chant .fs{scroll-margin-top:calc(var(--stick,7.5em) + .5em)}
 
 /* 圖形分句 */
 .spl{font-size:1.5em;line-height:2.4;margin:.6em 0 1em;display:flex;flex-wrap:wrap;align-items:center}
