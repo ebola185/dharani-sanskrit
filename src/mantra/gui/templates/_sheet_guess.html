@@ -1,0 +1,5 @@
+{% if msg %}<div class="muted">{{ msg }}</div>{% else %}
+<ul class="cands">{% for c in cands %}<li><span class="iast"><b>{{ c.text }}</b></span> <span class="badge b-{{ c.source }}">{{ {'rule': '規則推測', 'reference': '已知對照', 'llm': 'LLM 推測'}.get(c.source, c.source) }}</span> <span class="muted">信心 {{ "%.2f" | format(c.score) }}</span>
+  {% if iast_col %}<button type="button" class="btn small light" data-fill="{{ c.text }}">填入 IAST</button>{% endif %}
+  {% if c.rationale %}<div class="muted">{{ c.rationale | short(120) }}</div>{% endif %}</li>{% endfor %}</ul>
+{% endif %}

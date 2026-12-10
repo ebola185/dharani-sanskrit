@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}匯入 Excel｜咒語研究工具{% endblock %}
+{% block content %}
+<p class="small"><a href="/">← 我的咒語</a></p>
+<h1>匯入自己整理的 Excel</h1>
+<div class="card">
+  <p>把你用 Excel 整理的咒語對照表匯入成一張工作表。程式會這樣判讀：</p>
+  <ul class="small">
+    <li>第一個工作表是主表，第一列是欄標題。</li>
+    <li>標題以經號開頭（例如 <code>T0945…</code>）或含「經」「版」的欄＝版本欄；「IAST」＝梵語欄；「簡譯／翻譯」＝翻譯欄；「註解／備註」＝註解欄；沒有標題但有內容的欄也會保留。</li>
+    <li>最左邊沒有標題、內容很少的欄（例如「禮敬諸佛菩薩」）＝段落；「次序」欄會自動重新編號。</li>
+    <li>合併儲存格會保留；其他工作表（例如「八格位」）會變成右側的參考表。</li>
+  </ul>
+  <form method="post" action="/import" id="impform">
+    <p><input type="file" id="impfile" accept=".xlsx" required></p>
+    <p class="row"><label>咒語名稱 <input type="text" name="name" id="impname" placeholder="預設用檔名"></label></p>
+    <input type="hidden" name="data" id="impdata"><input type="hidden" name="filename" id="impfn">
+    <p><button class="btn" type="submit" id="impbtn">匯入</button></p>
+  </form>
+</div>
+<script>
+document.getElementById("impform").addEventListener("submit", (e) => {
+  const f = document.getElementById("impfile").files[0];
+  if (!f) return;
+  if (document.getElementById("impdata").value) return;  // 已經讀好了，直接送出
+  e.preventDefault();
+  const btn = document.getElementById("impbtn");
+  btn.disabled = true; btn.textContent = "匯入中…";
+  const rd = new FileReader();
+  rd.onload = () => {
+    document.getElementById("impdata").value = rd.result;
+    document.getElementById("impfn").value = f.name;
+    if (!document.getElementById("impname").value)
+      document.getElementById("impname").value = f.name.replace(/\.xlsx$/i, "").replace(/ 的複本$/, "");
+    e.target.submit();
+  };
+  rd.readAsDataURL(f);
+});
+</script>
+{% endblock %}

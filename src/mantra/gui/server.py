@@ -127,6 +127,22 @@ def code_updated() -> bool:
         return False
 
 
+def _scripts_for(text: str) -> dict:
+    """工作表 IAST 格下方的轉寫：注音（逐音節，直書用）、天城體、悉曇體。失敗就略過。"""
+    if not text:
+        return {}
+    from mantra.script import to_devanagari, to_siddham
+    from mantra.script.zhuyin import zhuyin_words
+
+    d = {}
+    for key, fn in (("deva", to_devanagari), ("sidd", to_siddham), ("zy", zhuyin_words)):
+        try:
+            d[key] = fn(text)
+        except Exception:  # noqa: BLE001 — 自由書寫的格子轉寫失敗就不顯示
+            pass
+    return d
+
+
 def render(name: str, **ctx) -> str:
     return _env.get_template(name).render(lexicon_ready=service.lexicon_ready(), asset_v=asset_version(),
                                           code_updated=code_updated(), **ctx)
@@ -188,7 +204,18 @@ class App:
         r("GET", r"/job/(\w+)", self.job_page)
         r("GET", r"/pick/(\w+)", self.pick_form)
         r("POST", r"/pick/(\w+)", self.pick_save)
-        r("GET", r"/m/(\d+)", self.mantra_page)
+        r("GET", r"/m/(\d+)", self.sheet_page)
+        r("GET", r"/m/(\d+)/classic", self.mantra_page)
+        r("POST", r"/m/(\d+)/sheet/op", self.sheet_op)
+        r("GET", r"/m/(\d+)/sheet/grid", self.sheet_grid)
+        r("POST", r"/m/(\d+)/sheet/rebuild", self.sheet_rebuild)
+        r("POST", r"/m/(\d+)/sheet/restore", self.sheet_restore)
+        r("GET", r"/m/(\d+)/sheet\.xlsx", self.sheet_xlsx)
+        r("GET", r"/sheet/row/(\d+)", self.sheet_row_panel)
+        r("GET", r"/sheet/row/(\d+)/guess", self.sheet_row_guess)
+        r("POST", r"/sheet/row/(\d+)/explain", self.sheet_row_explain)
+        r("GET", r"/import", self.import_page)
+        r("POST", r"/import", self.import_save)
         r("POST", r"/m/(\d+)/rename", self.mantra_rename)
         r("GET", r"/m/(\d+)/delete", self.mantra_delete_page)
         r("POST", r"/m/(\d+)/delete", self.mantra_delete)
@@ -236,8 +263,16 @@ class App:
                 "SELECT COUNT(*) FROM reconstructions r JOIN versions v ON v.id=r.version_id "
                 "WHERE v.mantra_id=? AND r.source='human'", (m["id"],)).fetchone()[0]
             first = next((v for v in vs if v["selected"]), vs[0] if vs else None)
-            items.append({"id": m["id"], "name": m["name"], "n_sel": n_sel, "n_all": len(vs),
-                          "n_rec": n_rec, "n_human": n_human, "preview": (first["text"] if first else "")[:60]})
+            preview = (first["text"] if first else "")[:60]
+            from mantra import sheet as sh
+            n_rows = 0
+            if sh.has_sheet(db, m["id"]):
+                n_rows = db.conn.execute("SELECT COUNT(*) FROM sheet_rows WHERE mantra_id=?", (m["id"],)).fetchone()[0]
+                if not preview:
+                    c1 = sh.first_col(sh.cols(db, m["id"]), "version") or sh.cols(db, m["id"])[0]
+                    preview = " ".join(r.get(c1.id) for r in sh.rows(db, m["id"])[:6])[:60]
+            items.append({"id": m["id"], "name": m["name"], "n_sel": n_sel, "n_all": len(vs), "n_rows": n_rows,
+                          "n_rec": n_rec, "n_human": n_human, "preview": preview})
         return render("home.html", q=q, mantras=items, examples=EXAMPLES)
 
     # ---- 找新咒語 ------------------------------------------------------------
@@ -300,6 +335,198 @@ class App:
         if m is None:
             raise NotFound(f"咒語 #{mid}")
         return m
+
+    # ---- 工作表（主畫面）------------------------------------------------------
+    def _sheet_ctx(self, db, m) -> dict:
+        from mantra import sheet as sh
+
+        cs = sh.cols(db, m["id"])
+        rs = sh.rows(db, m["id"])
+        iast_col = sh.first_col(cs, "iast")
+        scripts = {}
+        if iast_col:
+            for r in rs:
+                d = _scripts_for(sh.clean_iast(r.get(iast_col.id)))
+                if d:
+                    scripts[r.id] = d
+        return dict(cols=cs, rows=rs, covered=sh.covered(rs), sec_span=sh.sections(rs), scripts=scripts,
+                    iast_col=iast_col, kind_label=sh.KIND_LABEL)
+
+    def sheet_page(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        m = self._mantra(db, mid)
+        if not sh.has_sheet(db, m["id"]):
+            versions = db.versions(m["id"])
+            done = versions and db.conn.execute(
+                "SELECT 1 FROM reconstructions r JOIN versions v ON v.id=r.version_id WHERE v.mantra_id=? LIMIT 1",
+                (m["id"],)).fetchone()
+            if not done:
+                return self.mantra_page(q, form, mid)  # 還沒還原：沿用原本的「開始還原」畫面
+            sh.build_from_versions(db, m["id"])
+        llm_ok, llm_msg = llm_status()
+        running = self._job_running(m["id"])
+        return render("sheet.html", q=q, m=m, n_versions=len(db.versions(m["id"], selected_only=False)),
+                      n_sel=len(db.versions(m["id"])), refs=sh.refs(db, m["id"]), snaps=sh.snapshots(db, m["id"])[:10],
+                      llm_ok=llm_ok, llm_msg=llm_msg, running=running, **self._sheet_ctx(db, m))
+
+    def sheet_grid(self, q, form, mid):
+        db = DB()
+        m = self._mantra(db, mid)
+        return render("_sheet_grid.html", m=m, **self._sheet_ctx(db, m))
+
+    def sheet_op(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        self._mantra(db, mid)
+        try:
+            op = json.loads((form.get("json") or ["{}"])[0])
+            out = sh.apply_op(db, int(mid), op)
+        except (sh.SheetError, ValueError) as e:
+            return {"ok": False, "error": str(e)}
+        if op.get("op") == "set":
+            iast = sh.first_col(sh.cols(db, int(mid)), "iast")
+            if iast and int(op.get("col") or 0) == iast.id:
+                out["html"] = str(_env.get_template("_sheet_macros.html").module.iast_inner(
+                    out.get("text", ""), _scripts_for(sh.clean_iast(out.get("text", "")))))
+        return {"ok": True, **out}
+
+    def sheet_rebuild(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        self._mantra(db, mid)
+        if not db.versions(int(mid)):
+            raise Redirect(with_msg(f"/m/{mid}", "這個咒語沒有納入任何版本，無法從版本產生", "error"))
+        n = sh.build_from_versions(db, int(mid))
+        raise Redirect(with_msg(f"/m/{mid}", f"已從版本重新產生工作表（{n} 列）。原本的表已備份，可在「⋯ → 備份」還原。"))
+
+    def sheet_restore(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        try:
+            sh.restore(db, int(mid), int((form.get("snap") or ["0"])[0]))
+        except ValueError as e:
+            raise Redirect(with_msg(f"/m/{mid}", str(e), "error"))
+        raise Redirect(with_msg(f"/m/{mid}", "已還原備份（還原前的表也另外備份了）。"))
+
+    def sheet_xlsx(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        m = self._mantra(db, mid)
+        name = re.sub(r'[\\/:*?"<>|]', "_", _short_name(m["name"], 20)) + ".xlsx"
+        return Download(sh.export_xlsx(db, m["id"]), name,
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+    def _sheet_row(self, db, rid):
+        from mantra import sheet as sh
+
+        r = sh.row(db, int(rid))
+        if r is None:
+            raise NotFound(f"第 {rid} 列")
+        mid = sh.row_mantra(db, r.id)
+        return r, mid, sh.cols(db, mid), sh.rows(db, mid)
+
+    def sheet_row_panel(self, q, form, rid):
+        from mantra import sheet as sh
+        from mantra.report.html import _scripts, split_of, word_infos
+
+        db = DB()
+        r, mid, cs, rs = self._sheet_row(db, rid)
+        no = next(i for i, x in enumerate(rs) if x.id == r.id) + 1
+        cov = sh.covered(rs)
+        # 被合併格蓋住的版本文字：取合併範圍最上面那一格
+        def text_of(c):
+            if (r.id, c.id) not in cov:
+                return r.get(c.id)
+            i = no - 1
+            for j in range(i, -1, -1):
+                if rs[j].spans.get(c.id, 1) > 1 and j + rs[j].spans[c.id] - 1 >= i:
+                    return rs[j].get(c.id) + "（合併格）"
+            return ""
+        iast_col = sh.first_col(cs, "iast")
+        raw = text_of(iast_col) if iast_col else ""
+        clean = sh.clean_iast(raw)
+        info = {}
+        if clean:
+            info = _scripts(clean)
+            words, rules = split_of(clean)
+            info["split"], info["rules"] = words, rules
+            info["words"] = word_infos(words)
+        section = next((x.section for x in reversed(rs[:no]) if x.section), "")
+        edits = db.conn.execute("SELECT * FROM human_edits WHERE target='sheet_rows' AND target_id=? "
+                                "ORDER BY id DESC LIMIT 12", (r.id,)).fetchall()
+        colname = {f"col{c.id}": c.title for c in cs}
+        llm_ok, llm_msg = llm_status()
+        return render("_sheet_panel.html", r=r, no=no, section=section, cols=cs, iast_col=iast_col, raw=raw,
+                      clean=clean, info=info, texts={c.id: text_of(c) for c in cs}, edits=edits, colname=colname,
+                      llm_ok=llm_ok, llm_msg=llm_msg)
+
+    def sheet_row_guess(self, q, form, rid):
+        """用某一欄（版本）的漢字推測 IAST 候選。"""
+        from mantra import sheet as sh
+        from mantra.reconstruct.pipeline import reconstruct_units
+        from mantra.segment.splitter import parse_text
+
+        db = DB()
+        r, mid, cs, rs = self._sheet_row(db, rid)
+        cid = int(q.get("col") or 0)
+        col = next((c for c in cs if c.id == cid), None)
+        text = r.get(cid) if col else ""
+        text = re.sub(r"[（(][^)）]*[一二三四五六七八九十百千]+[)）]", "", text or "")  # 句數夾注不參與推測
+        units = [u for u in parse_text(text).units if re.match(r"[\u3400-\u9fff\U00020000-\U0002ffff]", u.char)]
+        if not units:
+            return render("_sheet_guess.html", r=r, col=col, cands=[], msg="這一格沒有可以推測的漢字")
+        others = [f"{c.title[:12]}：{r.get(c.id)}" for c in cs if c.kind == "version" and c.id != cid
+                  and r.get(c.id) not in ("", sh.DASH)]
+        res = reconstruct_units(units, others, top=6, use_llm=False, use_reference=True)
+        return render("_sheet_guess.html", r=r, col=col, cands=[c.to_dict() for c in res.candidates], msg="",
+                      iast_col=sh.first_col(cs, "iast"))
+
+    def sheet_row_explain(self, q, form, rid):
+        from mantra import sheet as sh
+        from mantra.reconstruct import llm
+
+        db = DB()
+        r, mid, cs, rs = self._sheet_row(db, rid)
+        vers = [(c, r.get(c.id)) for c in cs if c.kind == "version" and r.get(c.id) not in ("", sh.DASH)]
+        iast_col = sh.first_col(cs, "iast")
+        if not vers:
+            return {"ok": False, "error": "這一列沒有任何版本的漢字可以解說"}
+        main = vers[0]
+        try:
+            detail, model = llm.explain(main[1], [f"{c.title[:12]}：{t}" for c, t in vers[1:]],
+                                        r.get(iast_col.id) if iast_col else "", "工作表")
+        except llm.LLMError as e:
+            return {"ok": False, "error": str(e)}
+        r.extra["explain"] = {**detail, "model": model}
+        sh.apply_op(db, mid, {"op": "set_extra", "row": r.id, "extra": {"explain": r.extra["explain"]}})
+        return {"ok": True}
+
+    def import_page(self, q, form):
+        return render("import.html", q=q)
+
+    def import_save(self, q, form):
+        import base64
+
+        from mantra import sheet as sh
+
+        name = (form.get("name") or [""])[0].strip()
+        b64 = (form.get("data") or [""])[0]
+        fname = (form.get("filename") or [""])[0]
+        if not b64:
+            raise Redirect(with_msg("/import", "請選一個 Excel 檔（.xlsx）", "error"))
+        try:
+            data = base64.b64decode(b64.split(",", 1)[-1])
+            mid, st = sh.import_xlsx(DB(), data, name or re.sub(r"\.xlsx$", "", fname) or "匯入的咒語")
+        except Exception as e:  # noqa: BLE001
+            raise Redirect(with_msg("/import", f"無法匯入：{e}", "error"))
+        raise Redirect(with_msg(f"/m/{mid}", f"已匯入 {st['rows']} 列、{st['cols']} 欄、{st['sections']} 個段落"
+                                + (f"、{st['refs']} 張參考表" if st["refs"] else "") + "。"))
 
     def mantra_page(self, q, form, mid):
         from mantra.report.html import DIFF_LABELS, GAP_MARK, build_report
@@ -475,7 +702,7 @@ class App:
         v = db.version(seg["version_id"]) if seg else None
         if v is None:
             raise Redirect(with_msg("/", "找不到這一句，可能已重新分句，請重新整理頁面", "error"))
-        return f"/m/{v['mantra_id']}#seg-{seg['idx']}"
+        return f"/m/{v['mantra_id']}/classic#seg-{seg['idx']}"
 
     def seg_edit(self, q, form, sid):
         db = DB()

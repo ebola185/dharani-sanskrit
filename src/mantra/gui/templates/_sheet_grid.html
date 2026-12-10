@@ -1,0 +1,8 @@
+{% import "_sheet_macros.html" as mm %}
+<table class="sheet" id="sheet" data-m="{{ m.id }}">
+<colgroup><col class="c-sec"><col class="c-no">{% for c in cols %}<col data-c="{{ c.id }}" style="width:{{ c.width or (300 if c.kind == 'iast' else 220) }}px">{% endfor %}</colgroup>
+<thead><tr><th class="h-sec">段落</th><th class="h-no">#</th>{% for c in cols %}<th data-c="{{ c.id }}" data-kind="{{ c.kind }}" class="k-{{ c.kind }}" title="{{ c.title }}（點一下：改欄名、移動、隱藏）"><div class="ht">{{ c.title }}</div><span class="rz" title="拖曳調整欄寬"></span></th>{% endfor %}</tr></thead>
+<tbody>
+{% for r in rows %}<tr data-r="{{ r.id }}">{% if r.id in sec_span %}<td class="sec" rowspan="{{ sec_span[r.id] }}" data-sec="{{ r.id }}" title="段落（點一下改名）"><div>{{ r.section }}</div></td>{% endif %}<td class="no" title="第 {{ loop.index }} 列（點一下選整列）">{{ loop.index }}</td>{% for c in cols %}{% if (r.id, c.id) not in covered %}{% set t = r.get(c.id) %}<td data-c="{{ c.id }}" class="cell k-{{ c.kind }}{{ ' dash' if t == '-' }}{{ ' merged' if r.spans.get(c.id, 1) > 1 }}"{% if r.spans.get(c.id, 1) > 1 %} rowspan="{{ r.spans[c.id] }}"{% endif %}>{% if c.kind == 'iast' %}{{ mm.iast_inner(t, scripts.get(r.id)) }}{% else %}<div class="ct">{{ t }}</div>{% endif %}</td>{% endif %}{% endfor %}</tr>
+{% endfor %}
+</tbody></table>

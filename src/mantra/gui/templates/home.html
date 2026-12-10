@@ -3,7 +3,7 @@
 {% block content %}
 <h1>我的咒語</h1>
 <p class="muted">每個咒語會整理出各經典的版本、逐句對照，並推測梵語原文。點一個咒語開始，或找一個新的。</p>
-<p><a class="btn big" href="/new">＋ 找新的咒語</a></p>
+<p class="row"><a class="btn big" href="/new">＋ 找新的咒語</a> <a class="btn big light" href="/import">匯入自己的 Excel</a></p>
 {% if mantras %}
 <div class="grid">
 {% for m in mantras %}
@@ -11,8 +11,8 @@
   <a class="mcard-del" href="/m/{{ m.id }}/delete" title="刪除這個咒語">刪除</a>
   <a class="mcard" href="/m/{{ m.id }}">
     <h3 title="{{ m.name }}">{{ m.name | short }}</h3>
-    <div class="small">{{ m.n_sel }} 個版本{% if m.n_all > m.n_sel %}（另有 {{ m.n_all - m.n_sel }} 個未納入）{% endif %}
-      ・{% if m.n_rec %}已還原 {{ m.n_rec }} 句{% else %}<b>尚未還原</b>{% endif %}
+    <div class="small">{% if m.n_rows %}工作表 {{ m.n_rows }} 列・{% endif %}{% if m.n_all or not m.n_rows %}{{ m.n_sel }} 個版本{% if m.n_all > m.n_sel %}（另有 {{ m.n_all - m.n_sel }} 個未納入）{% endif %}
+      ・{% if m.n_rec %}已還原 {{ m.n_rec }} 句{% else %}<b>尚未還原</b>{% endif %}{% endif %}
       {% if m.n_human %}・人工修正 {{ m.n_human }} 筆{% endif %}</div>
     <div class="muted small">{{ m.preview }}…</div>
   </a>

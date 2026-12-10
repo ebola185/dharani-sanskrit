@@ -7,12 +7,13 @@
 <div class="card danger-box">
   <p>會一起刪掉：</p>
   <ul>
-    <li>{{ usage.versions }} 個經典版本與分句、對齊結果</li>
+    {% if usage.sheet_rows %}<li><b>工作表 {{ usage.sheet_rows }} 列（包含你在表上的所有修改、段落與註解）</b></li>{% endif %}
+    {% if usage.versions %}<li>{{ usage.versions }} 個經典版本與分句、對齊結果</li>{% endif %}
     <li>{{ usage.sentences }} 句的梵語還原{% if usage.explanations %}、{{ usage.explanations }} 則 Claude 解說{% endif %}</li>
     {% if usage.human %}<li><b>你親手做的 {{ usage.human }} 筆人工修正</b></li>{% endif %}
   </ul>
   <p><b>刪除後無法復原。</b>從 CBETA 抓下來的經文快取是各咒語共用的，不會刪，之後重新找這個咒語會比較快。</p>
-  {% if usage.human %}<p class="small muted">想保留人工修正，可以先回咒語頁下載 Excel 或報告檔留底。</p>{% endif %}
+  {% if usage.human or usage.sheet_rows %}<p class="small muted">想留底的話，可以先回咒語頁按「匯出 Excel」。</p>{% endif %}
   {% if running %}
   <p class="warn">這個咒語還有「{{ running.title }}」在進行，等它結束後才能刪除。</p>
   {% else %}

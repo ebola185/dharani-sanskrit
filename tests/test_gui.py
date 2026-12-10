@@ -79,7 +79,7 @@ def test_edit_and_undo(db, server):
     db.save_reconstructions(seg["id"], db.vid, 2, seg["hanzi"], [Candidate("pāragate", 0.9, "rule", "r")])
     r = server.post(f"/seg/{seg['id']}/edit", data={"iast": "pāra gate", "note": "測試"})
     assert r.status_code == 303 and f"/m/{db.mid}" in r.headers["location"]
-    page = server.get(f"/m/{db.mid}").text
+    page = server.get(f"/m/{db.mid}/classic").text
     assert "pāra gate" in page and "撤銷這句的人工修正" in page
     rows = DB().reconstructions(db.vid, 2)
     assert rows[0]["source"] == "human" and rows[1]["iast"] == "pāragate"

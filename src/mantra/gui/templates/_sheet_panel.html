@@ -1,0 +1,48 @@
+{% import "_sheet_macros.html" as mm %}
+<div class="rp" data-r="{{ r.id }}">
+  <div class="rp-head"><b>第 {{ no }} 列</b>{% if section %}<span class="muted small">　{{ section }}</span>{% endif %}</div>
+  {% if iast_col %}
+  <h4>IAST</h4>
+  {% if raw %}<div class="iast big">{{ raw }}</div>{% else %}<div class="muted">（這一列還沒有 IAST，可以用下面的版本推測）</div>{% endif %}
+  {% if clean %}
+  {% if clean != raw %}<div class="small muted">轉寫依據：<span class="iast">{{ clean }}</span>（括號內、「/」之後與漢字說明不轉寫）</div>{% endif %}
+  <div class="kv small">
+    <div>注音</div><div>{% if info.zhuyin_words %}{{ mm.zy_words(info.zhuyin_words) }}{% else %}{{ info.zhuyin }}{% endif %}</div>
+    <div>天城體</div><div class="deva">{{ info.deva }}</div>
+    <div>悉曇體</div><div class="sidd">{{ info.siddham }}</div>
+    {% if info.split | length > 1 %}<div>連音拆解</div><div><span class="iast">{{ info.split | join(" + ") }}</span>{% if info.rules %}<div class="muted">{{ info.rules | join("；") }}</div>{% endif %}</div>{% endif %}
+    <div>詞法</div>
+    <div>{% for w in info.words %}<div><span class="iast"><b>{{ w.word }}</b></span>：{% if w.readings %}{% set a = w.readings[0] %}{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% endif %}{% if a.en %}<span class="muted"> {{ a.en[:70] }}</span>{% endif %}
+      {% for b in w.readings[1:] %}<div class="muted" style="margin-left:1.2em">或：{{ b.stem }}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
+      {% else %}<span class="muted">字典查不到（可能是咒語音節）</span>{% endif %}</div>{% endfor %}</div>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <h4>用版本推測 IAST <span class="small muted">（規則推測，僅供參考）</span></h4>
+  <div class="small">{% for c in cols if c.kind == 'version' %}{% set t = texts[c.id] %}
+    <div class="rp-ver"><div class="muted">{{ c.title | short(28) }}</div><div>{{ t or "（空）" }}</div>
+      {% if t and t != '-' %}<button type="button" class="btn small light" data-guess="{{ c.id }}">用這個版本推測</button>{% endif %}
+      <div class="guess" data-guess-out="{{ c.id }}"></div></div>
+  {% endfor %}</div>
+
+  <h4>Claude 解說 <span class="small muted">（LLM 推測）</span></h4>
+  {% set e = r.extra.explain %}
+  {% if e %}<div class="kv small">
+    <div>詞分本</div><div class="iast-plain">{{ e.pada_patha }}</div>
+    <div>連音</div><div>{{ e.sandhi_breakdown }}</div>
+    <div>詞法</div><div>{{ e.morphology }}</div>
+    <div>語義</div><div>{{ e.meaning }}</div>
+    <div>梵漢對音</div><div>{{ e.phonetic_notes }}</div>
+    {% if e.suggested_iast %}<div>建議寫法</div><div><span class="iast">{{ e.suggested_iast }}</span> <span class="muted">信心 {{ "%.2f" | format(e.confidence or 0) }}</span>
+      {% if iast_col %}<button type="button" class="btn small light" data-fill="{{ e.suggested_iast }}">填入 IAST</button>{% endif %}</div>{% endif %}
+  </div>
+  <div class="small muted">{{ e.model }}</div>{% endif %}
+  <button type="button" class="btn small light" data-explain="{{ r.id }}" {{ 'disabled' if not llm_ok }}>{{ '重新解說' if e else '請 Claude 解說這一列' }}</button>
+  {% if not llm_ok %}<span class="small muted">（{{ llm_msg }}，<a href="/settings">到設定</a>）</span>{% endif %}
+
+  {% if edits %}
+  <h4>修改紀錄</h4>
+  <ul class="small edits">{% for x in edits %}<li><span class="muted">{{ colname.get(x.field, x.field) }}</span>：{% if x.old_value %}<s>{{ x.old_value | short(40) }}</s> → {% endif %}{{ (x.new_value or "（清空）") | short(40) }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>

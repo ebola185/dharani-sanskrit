@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}{{ m.name | short }}｜咒語研究工具{% endblock %}
+{% block bodyclass %}sheetmode{% endblock %}
+{% block head %}<script src="/static/sheet.js?v={{ asset_v }}" defer></script>{% endblock %}
+{% block content %}
+<div class="mhead">
+  <a href="/" class="back" title="回我的咒語">←</a>
+  <h1 id="mtitle" title="{{ m.name }}（點一下改名）"><span class="mt-name">{{ m.name | short(30) }}</span><button type="button" class="mt-edit" title="改名">✎</button></h1>
+  <form id="mrename" class="mrename" method="post" action="/m/{{ m.id }}/rename" hidden>
+    <input type="text" name="name" value="{{ m.name }}" required maxlength="200" aria-label="咒語名稱">
+    <button class="btn small" type="submit">儲存</button><button class="btn small light" type="button" data-cancel>取消</button>
+    <span class="small muted">名稱也會用在匯出的檔名。</span>
+  </form>
+  <div class="tools">
+    {% if n_versions %}<a class="btn small light" href="/m/{{ m.id }}/versions" title="CBETA 找到的版本、手動新增版本">版本 {{ n_sel }}/{{ n_versions }}</a>{% endif %}
+    <a class="btn small light" href="/m/{{ m.id }}/sheet.xlsx" title="匯出成和你的 Excel 一樣的版面">匯出 Excel</a>
+    <details class="menu"><summary class="btn small light">⋯</summary>
+      <div class="menu-body">
+        {% if n_sel %}
+        <form method="post" action="/m/{{ m.id }}/sheet/rebuild" onsubmit="return confirm('用目前的版本與還原結果重新產生整張表？\n你在表上的修改會被取代，但原本的表會先自動備份，可以還原。')">
+          <button class="btn small light" type="submit">從版本重新產生工作表…</button>
+          <div class="small muted">重新還原後想把新結果套進表時用。原本的表會先備份。</div>
+        </form>
+        <hr>{% endif %}
+        <div class="small"><b>備份</b>{% if not snaps %}<span class="muted">：還沒有。重新產生、刪除欄之前會自動備份。</span>{% endif %}</div>
+        {% for s in snaps %}<form method="post" action="/m/{{ m.id }}/sheet/restore" class="row small" onsubmit="return confirm('把整張表換成這份備份？目前的表也會先備份。')">
+          <input type="hidden" name="snap" value="{{ s.id }}"><span class="muted">{{ s.note }}</span><button class="btn small light" type="submit">還原</button></form>{% endfor %}
+        <hr>
+        {% if n_sel %}<a class="small" href="/m/{{ m.id }}/classic">舊版逐句畫面（重新還原、單句修正）</a><br>
+{% endif %}
+        <a class="small danger-link" href="/m/{{ m.id }}/delete">刪除這個咒語…</a>
+      </div>
+    </details>
+  </div>
+</div>
+{% if running %}<div class="warn"><span class="spinner"></span>{{ running.title }}正在進行中。<a href="/job/{{ running.id }}">看進度</a></div>{% endif %}
+
+<div class="sbar" id="sbar">
+  <span class="grp" title="快速切換要看哪些欄"><span class="muted small">模式</span>
+    <button type="button" data-preset="chant" title="只看 IAST（持咒用）">持咒</button><button type="button" data-preset="compare" title="各版本＋IAST">對照</button><button type="button" data-preset="all" title="所有欄位">全部</button></span>
+  <span class="grp"><span class="muted small">IAST 下方</span>
+    <button type="button" data-sub="zy">注音</button><button type="button" data-sub="deva">天城體</button><button type="button" data-sub="sidd">悉曇體</button></span>
+  <details class="menu colmenu"><summary class="btnlike">欄位 ▾</summary>
+    <div class="menu-body" id="colmenu">
+      <div class="small muted">勾選要顯示的欄：</div>
+      {% for c in cols %}<label class="small"><input type="checkbox" data-colvis="{{ c.id }}" checked> {{ c.title | short(24) }}</label><br>{% endfor %}
+      <hr>
+      <form id="addcol" class="row small"><input type="text" name="title" placeholder="新欄名稱，例如：連音" required>
+        <select name="kind"><option value="custom">一般欄</option><option value="version">版本欄</option><option value="note">註解欄</option><option value="tr">翻譯欄</option></select>
+        <button class="btn small light" type="submit">＋新增欄</button></form>
+    </div>
+  </details>
+  <span class="grp" title="對選取的那一格或那一列操作"><span class="muted small">列</span>
+    <button type="button" data-op="insert_above" title="在上方插入一列">↑插入</button><button type="button" data-op="insert_below" title="在下方插入一列">↓插入</button><button type="button" data-op="merge_rows" title="把下一列整列併進這一列">併下一列</button><button type="button" data-op="delete_row" title="刪除這一列">刪除列</button><button type="button" data-op="section" title="設定從這一列開始的段落名稱">段落…</button></span>
+  <span class="grp"><span class="muted small">格</span>
+    <button type="button" data-op="merge_down" title="和下面一格合併（文字接在後面）">合併下一格</button><button type="button" data-op="unmerge" title="取消合併">取消合併</button></span>
+  <span class="grp"><button type="button" data-size="-1" title="字小一點">A−</button><button type="button" data-size="1" title="字大一點">A＋</button></span>
+  <span class="grp"><button type="button" id="sidetoggle" title="顯示／隱藏右側面板">右側面板</button></span>
+</div>
+<p class="hint small muted" id="shint">點一格選取（右側會顯示這一列的分析）；<b>Enter</b> 或連點兩下編輯，<b>Enter</b> 存檔、<b>Shift+Enter</b> 換行、<b>Esc</b> 取消；方向鍵移動；<b>Ctrl+Z</b> 復原上一次修改。</p>
+
+<div class="sheet-split" id="ssplit">
+  <div class="sheet-wrap" id="swrap">{% include "_sheet_grid.html" %}</div>
+  <aside class="sheet-side" id="sside">
+    <div class="tabs small"><button type="button" class="on" data-tab="row">這一列</button>{% for ref in refs %}<button type="button" data-tab="ref{{ ref.id }}">{{ ref.title }}</button>{% endfor %}</div>
+    <div class="tabpane" data-pane="row" id="rowpane"><p class="muted">點左邊任一格，這裡會顯示那一列的注音、天城體、悉曇體、連音拆解、詞法分析，也可以用某個版本推測 IAST、請 Claude 解說。</p></div>
+    {% for ref in refs %}<div class="tabpane" data-pane="ref{{ ref.id }}" hidden><h3>{{ ref.title }}</h3>
+      <table class="reftable">{% for row in ref.data %}{% set head = loop.first %}<tr>{% for v in row %}{% if head or loop.first %}<th>{{ v }}</th>{% else %}<td>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</table></div>{% endfor %}
+  </aside>
+</div>
+<p class="small muted pane-foot">經文出自 CBETA（CC BY-NC-SA）。IAST 是學術推測，不是確定答案。</p>
+<textarea id="ceditor" class="ceditor" hidden></textarea>
+<div id="toast" class="toast" hidden></div>
+<script>
+  (function () {
+    const h = document.getElementById("mtitle"), f = document.getElementById("mrename"), i = f.querySelector("input");
+    const open = () => { h.hidden = true; f.hidden = false; i.focus(); i.select(); };
+    const close = () => { f.hidden = true; h.hidden = false; };
+    h.addEventListener("click", open);
+    f.querySelector("[data-cancel]").addEventListener("click", close);
+    i.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  })();
+</script>
+{% endblock %}

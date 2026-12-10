@@ -6,8 +6,9 @@
 <title>{% block title %}咒語研究工具{% endblock %}</title>
 <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
 <script src="/static/app.js?v={{ asset_v }}" defer></script>
+{% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block bodyclass %}{% endblock %}">
 <nav class="top">
   <span class="brand">咒語研究工具</span>
   <a href="/" class="{{ 'on' if active == 'home' }}">我的咒語</a>

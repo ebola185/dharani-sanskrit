@@ -122,7 +122,14 @@ def mantra_usage(db, mantra_id: int) -> dict:
                    "WHERE v.mantra_id=? AND r.source='human'"),
         "explanations": q("SELECT COUNT(*) FROM explanations e JOIN versions v ON v.id=e.version_id "
                           "WHERE v.mantra_id=?"),
+        "sheet_rows": _sheet_rows(db, mantra_id),
     }
+
+
+def _sheet_rows(db, mantra_id: int) -> int:
+    from mantra import sheet as sh
+    sh.ensure_schema(db)
+    return db.conn.execute("SELECT COUNT(*) FROM sheet_rows WHERE mantra_id=?", (mantra_id,)).fetchone()[0]
 
 
 def delete_mantra(db, mantra_id: int) -> str:
@@ -153,6 +160,12 @@ def delete_mantra(db, mantra_id: int) -> str:
             c.execute(f"DELETE FROM segments WHERE version_id IN ({marks})", vids)
             c.execute(f"DELETE FROM versions WHERE id IN ({marks})", vids)
         c.execute("DELETE FROM human_edits WHERE target='mantras' AND target_id=?", (mantra_id,))
+        from mantra import sheet as sh
+        sh.ensure_schema(db)
+        c.execute("DELETE FROM human_edits WHERE target='sheet_rows' AND target_id IN "
+                  "(SELECT id FROM sheet_rows WHERE mantra_id=?)", (mantra_id,))
+        for t in ("sheet_cols", "sheet_rows", "sheet_refs", "sheet_snapshots"):
+            c.execute(f"DELETE FROM {t} WHERE mantra_id=?", (mantra_id,))
         c.execute("DELETE FROM mantras WHERE id=?", (mantra_id,))
     return m["name"]
 

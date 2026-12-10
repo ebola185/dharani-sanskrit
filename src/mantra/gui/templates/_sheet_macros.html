@@ -1,0 +1,3 @@
+{% macro zy_words(ws) %}<span class="zyv">{% for w in ws %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span>{% endmacro %}
+
+{% macro iast_inner(text, sc) %}<div class="ct">{{ text }}</div>{% if sc %}{% if sc.zy %}<div class="sub s-zy">{{ zy_words(sc.zy) }}</div>{% endif %}{% if sc.deva %}<div class="sub s-deva">{{ sc.deva }}</div>{% endif %}{% if sc.sidd %}<div class="sub s-sidd">{{ sc.sidd }}</div>{% endif %}{% endif %}{% endmacro %}
