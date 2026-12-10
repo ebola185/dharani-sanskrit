@@ -340,8 +340,17 @@
   // 工具列「Claude 還原」：只有一列時直接在右側做，其他範圍交給背景工作
   const aiform = document.getElementById("aiform");
   if (aiform) aiform.addEventListener("submit", (e) => {
-    const scope = aiform.querySelector("input[name=scope]:checked").value;
+    const mode = (e.submitter && e.submitter.dataset.mode) || "chat";
+    const radio = aiform.querySelector("input[name=scope]:checked");
+    const scope = radio.value;
     if ((scope === "row" || scope === "section") && !sel) { e.preventDefault(); return say("請先點一格，選好要還原的列", true); }
+    const full = scope === "row" ? "row:" + rowOf(sel) : scope === "section" ? "section:" + rowOf(sel) : scope;
+    if (mode === "chat") {
+      e.preventDefault();
+      const redo = aiform.querySelector("input[name=redo]").checked ? "1" : "";
+      location.href = `/m/${mid()}/sheet/chat?` + new URLSearchParams({scope: full, redo: scope === "row" ? "1" : redo});
+      return;
+    }
     if (scope === "row") {
       e.preventDefault();
       aiform.closest("details").open = false;
@@ -351,9 +360,9 @@
       loadPanel.force = true; loadPanel(rowOf(sel)).then(go);
       return;
     }
-    if (scope === "section") aiform.querySelector("input[name=scope]:checked").value = "section:" + rowOf(sel);
-    if (!confirm(scope === "all" ? "請 Claude 還原全部的列？列數多時會花一些時間與 API 額度。" : "開始請 Claude 還原？會在背景進行。")) {
-      e.preventDefault(); aiform.querySelector("input[name=scope]:checked").value = scope;
+    radio.value = full;
+    if (!confirm(scope === "all" ? "用 API 請 Claude 還原全部的列？列數多時會花一些時間與 API 額度。" : "用 API 請 Claude 還原？會在背景進行。")) {
+      e.preventDefault(); radio.value = scope;
     }
   });
   function showTab(name) {

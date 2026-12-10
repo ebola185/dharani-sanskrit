@@ -57,19 +57,23 @@
     <button type="button" data-op="merge_down" title="和下面一格合併（文字接在後面）">合併下一格</button><button type="button" data-op="unmerge" title="取消合併">取消合併</button></span>
   <details class="menu aimenu"><summary class="btnlike ai-btn" title="請 Claude 綜合各版本還原 IAST">Claude 還原 ▾</summary>
     <div class="menu-body">
-      {% if llm_ok %}
       <form method="post" action="/m/{{ m.id }}/sheet/ai" id="aiform" class="small">
         <div><b>範圍</b></div>
-        <label><input type="radio" name="scope" value="row" checked> 選取的這一列（結果馬上顯示在右側）</label><br>
+        <label><input type="radio" name="scope" value="row" checked> 選取的這一列</label><br>
         <label><input type="radio" name="scope" value="section"> 選取的這一列所在的整個段落</label><br>
         <label><input type="radio" name="scope" value="empty"> 所有 IAST 還是空白的列</label><br>
         <label><input type="radio" name="scope" value="all"> 全部的列</label>
         <div style="margin-top:.4em"><label><input type="checkbox" name="fill" value="1" checked> IAST 空白的格子直接填入 Claude 的第一候選（會標「AI」）</label><br>
         <label><input type="checkbox" name="redo" value="1"> 已經還原過的列也重新還原</label></div>
-        <div class="muted">已經有內容的 IAST 不會被改動；Claude 的建議和目前不同時，格子會標「≠」，點開右側就能比對、按「填入」。多列會在背景進行，每列約 10–30 秒，會使用你的 API 額度。</div>
-        <button class="btn small" type="submit">開始</button>
+        <div class="muted">已經有內容的 IAST 不會被改動；Claude 的建議和目前不同時，格子會標「≠」，點開右側就能比對、按「填入」。</div>
+        <hr>
+        <div><b>方法一：不用 API</b>　產生提示，你複製到 Claude 對話，再把回答貼回來（每批 25 列）。</div>
+        <button class="btn small" type="submit" data-mode="chat">匯出提示／匯入結果…</button>
+        <hr>
+        <div><b>方法二：用 API</b>　程式直接問 Claude，在背景進行，每列約 10–30 秒，會使用 API 額度。</div>
+        {% if llm_ok %}<button class="btn small light" type="submit" data-mode="api">用 API 開始</button>
+        {% else %}<div class="muted">{{ llm_msg }}。要用這個方法，請到<a href="/settings">設定</a>填入 Claude API 金鑰。</div>{% endif %}
       </form>
-      {% else %}<div class="small">{{ llm_msg }}。<a href="/settings">到設定</a>填入 Claude API 金鑰後就能使用。</div>{% endif %}
     </div>
   </details>
   <span class="grp"><button type="button" data-size="-1" title="字小一點">A−</button><button type="button" data-size="1" title="字大一點">A＋</button></span>

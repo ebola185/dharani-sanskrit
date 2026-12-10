@@ -216,6 +216,8 @@ class App:
         r("POST", r"/sheet/row/(\d+)/explain", self.sheet_row_explain)
         r("POST", r"/sheet/row/(\d+)/ai", self.sheet_row_ai)
         r("POST", r"/m/(\d+)/sheet/ai", self.sheet_ai_batch)
+        r("GET", r"/m/(\d+)/sheet/chat", self.sheet_chat_page)
+        r("POST", r"/m/(\d+)/sheet/chat", self.sheet_chat_import)
         r("GET", r"/import", self.import_page)
         r("POST", r"/import", self.import_save)
         r("POST", r"/m/(\d+)/rename", self.mantra_rename)
@@ -467,7 +469,7 @@ class App:
                                 "ORDER BY id DESC LIMIT 12", (r.id,)).fetchall()
         colname = {f"col{c.id}": c.title for c in cs}
         llm_ok, llm_msg = llm_status()
-        return render("_sheet_panel.html", r=r, no=no, section=section, cols=cs, iast_col=iast_col, raw=raw,
+        return render("_sheet_panel.html", r=r, mid=mid, no=no, section=section, cols=cs, iast_col=iast_col, raw=raw,
                       clean=clean, info=info, texts={c.id: text_of(c) for c in cs}, edits=edits, colname=colname,
                       llm_ok=llm_ok, llm_msg=llm_msg)
 
@@ -551,20 +553,10 @@ class App:
         redo = bool(form.get("redo"))
         cs, rs = sh.cols(db, m["id"]), sh.rows(db, m["id"])
         iast_col = sh.first_col(cs, "iast")
-        idx = list(range(len(rs)))
-        if scope.startswith("section:"):
-            rid = int(scope.split(":", 1)[1] or 0)
-            start = next((k for k, x in enumerate(rs) if x.id == rid), None)
-            if start is None:
-                raise Redirect(with_msg(f"/m/{mid}", "找不到這一列", "error"))
-            while start > 0 and not rs[start].section:
-                start -= 1
-            end = start + 1
-            while end < len(rs) and not rs[end].section:
-                end += 1
-            idx = list(range(start, end))
-        elif scope == "empty":
-            idx = [k for k in idx if not (iast_col and sh.cell_text(rs, k, iast_col.id).strip())]
+        try:
+            idx = sh.scope_rows(rs, cs, scope)
+        except sh.SheetError as e:
+            raise Redirect(with_msg(f"/m/{mid}", str(e), "error"))
         jobs = []
         for k in idx:
             if not redo and (rs[k].extra or {}).get("ai"):
@@ -608,6 +600,63 @@ class App:
 
         job = start_job(f"請 Claude 還原「{_short_name(m['name'], 20)}」{len(jobs)} 列", f"/m/{mid}", work)
         raise Redirect(f"/job/{job.id}")
+
+    def _chat_batches(self, db, m, scope: str, redo: bool):
+        from mantra import sheet as sh
+
+        cs, rs = sh.cols(db, m["id"]), sh.rows(db, m["id"])
+        idx = [k for k in sh.scope_rows(rs, cs, scope)
+               if (redo or not (rs[k].extra or {}).get("ai")) and sh.row_inputs(rs, cs, k, 0)["versions"]]
+        n = sh.BATCH_SIZE
+        return cs, rs, [idx[i:i + n] for i in range(0, len(idx), n)]
+
+    def sheet_chat_page(self, q, form, mid):
+        """不用 API：分批產生提示，使用者貼到 Claude 對話，再把回答貼回來。"""
+        from mantra import sheet as sh
+
+        db = DB()
+        m = self._mantra(db, mid)
+        scope = q.get("scope") or "empty"
+        redo = q.get("redo") == "1"
+        try:
+            cs, rs, batches = self._chat_batches(db, m, scope, redo)
+        except sh.SheetError as e:
+            raise Redirect(with_msg(f"/m/{mid}", str(e), "error"))
+        part = max(1, min(int(q.get("part") or 1), max(1, len(batches))))
+        prompt = sh.chat_prompt(rs, cs, batches[part - 1], m["name"], (part, len(batches))) if batches else ""
+        rows_of = [(b[0] + 1, b[-1] + 1) for b in batches]
+        n_ai = sum(1 for r in rs if (r.extra or {}).get("ai"))
+        return render("sheet_chat.html", q=q, m=m, scope=scope, redo=redo, part=part, batches=rows_of,
+                      prompt=prompt, n_rows=sum(len(b) for b in batches), n_ai=n_ai)
+
+    def sheet_chat_import(self, q, form, mid):
+        from mantra import sheet as sh
+
+        db = DB()
+        m = self._mantra(db, mid)
+        scope = (form.get("scope") or ["empty"])[0]
+        part = int((form.get("part") or ["1"])[0] or 1)
+        redo = (form.get("redo") or [""])[0] == "1"
+        fill = bool(form.get("fill"))
+        back = f"/m/{mid}/sheet/chat?" + urlencode({"scope": scope, "part": part, "redo": "1" if redo else ""})
+        try:
+            res = sh.parse_chat_reply((form.get("reply") or [""])[0])
+            st = sh.apply_ai_results(db, m["id"], res, "Claude 對話（手動貼上）", fill)
+        except sh.SheetError as e:
+            raise Redirect(with_msg(back, str(e), "error"))
+        msg = f"已匯入 {st['saved']} 列的 Claude 回答" + (f"，{st['filled']} 列空白的 IAST 已填入" if st["filled"] else "")
+        if st["unknown"]:
+            msg += f"；有 {len(st['unknown'])} 個編號不在這張表（已略過）"
+        # 沒有勾「重新還原」時，已匯入的列會從清單消失，所以下一批還是同一個 part 編號
+        nxt = part if not redo else part + 1
+        try:
+            _, _, batches = self._chat_batches(db, m, scope, redo)
+        except sh.SheetError:
+            batches = []
+        if nxt <= len(batches):
+            raise Redirect(with_msg(f"/m/{mid}/sheet/chat?" + urlencode(
+                {"scope": scope, "part": nxt, "redo": "1" if redo else ""}), msg + "。下面是下一批。"))
+        raise Redirect(with_msg(f"/m/{mid}", msg + "。這個範圍都完成了；有「AI」或「≠」標記的格子可以點開右側比對。"))
 
     def import_page(self, q, form):
         return render("import.html", q=q)

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}用 Claude 對話還原｜{{ m.name | short }}{% endblock %}
+{% block content %}
+<p class="small"><a href="/m/{{ m.id }}">← 回工作表「{{ m.name | short(30) }}」</a></p>
+<h1>用 Claude 對話還原 IAST（不用 API）</h1>
+
+<form method="get" class="row small chat-scope">
+  <span>範圍</span>
+  <select name="scope" onchange="this.form.submit()">
+    {% for v, t in [("empty", "IAST 空白的列"), ("all", "全部的列")] %}<option value="{{ v }}" {{ 'selected' if scope == v }}>{{ t }}</option>{% endfor %}
+    {% if scope.startswith("section:") %}<option value="{{ scope }}" selected>選取的段落</option>{% endif %}
+    {% if scope.startswith("row:") %}<option value="{{ scope }}" selected>選取的這一列</option>{% endif %}
+  </select>
+  <label><input type="checkbox" name="redo" value="1" {{ 'checked' if redo }} onchange="this.form.submit()"> 已經還原過的列也重新還原</label>
+  <span class="muted">已有 Claude 結果的列：{{ n_ai }}</span>
+</form>
+
+{% if not batches %}
+<div class="card"><p>這個範圍沒有需要還原的列（沒有漢字，或都已經有 Claude 的結果）。可以勾「已經還原過的列也重新還原」，或換範圍。</p></div>
+{% else %}
+<div class="card">
+  <p class="small">共 {{ n_rows }} 列，分成 {{ batches | length }} 批（每批最多 25 列，避免回答太長被截斷）。
+    {% if batches | length > 1 %}批次：{% for a, b in batches %}{% if loop.index == part %}<b>第 {{ loop.index }} 批（第 {{ a }}–{{ b }} 列）</b>{% else %}<a href="?{{ {'scope': scope, 'part': loop.index, 'redo': '1' if redo else ''} | urlencode }}">{{ loop.index }}</a>{% endif %}{{ '、' if not loop.last }}{% endfor %}{% endif %}</p>
+  <h3>步驟 1　複製提示，貼到 Claude 對話</h3>
+  <p class="small muted">按「複製」，到 <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai 開新對話</a>貼上送出。提示裡已經包含還原規則、這一批每列的各版本漢字，以及回答格式。</p>
+  <textarea id="chatprompt" class="chatbox" readonly rows="12">{{ prompt }}</textarea>
+  <p><button type="button" class="btn" id="copybtn">複製提示</button> <span class="small muted" id="copymsg"></span></p>
+
+  <h3>步驟 2　把 Claude 的回答整段貼回來</h3>
+  <form method="post" action="/m/{{ m.id }}/sheet/chat">
+    <input type="hidden" name="scope" value="{{ scope }}"><input type="hidden" name="part" value="{{ part }}"><input type="hidden" name="redo" value="{{ '1' if redo }}">
+    <textarea name="reply" class="chatbox" rows="10" required placeholder="把 Claude 的整段回答貼在這裡（含 { } 的 JSON；有 ```json 也沒關係）"></textarea>
+    <p class="small"><label><input type="checkbox" name="fill" value="1" checked> IAST 空白的格子直接填入第一候選（會標「AI」）</label></p>
+    <p class="small muted">已經有內容的 IAST 不會被改動；Claude 的建議和目前不同時，格子會標「≠」，在工作表點開右側就能比對、按「填入」。</p>
+    <p><button class="btn" type="submit">匯入這一批</button></p>
+  </form>
+</div>
+{% endif %}
+<script>
+  (function () {
+    const b = document.getElementById("copybtn");
+    if (!b) return;
+    b.addEventListener("click", async () => {
+      const t = document.getElementById("chatprompt");
+      try { await navigator.clipboard.writeText(t.value); }
+      catch (e) { t.focus(); t.select(); document.execCommand("copy"); }
+      document.getElementById("copymsg").textContent = "已複製，到 Claude 對話貼上（Ctrl+V）即可。";
+    });
+  })();
+</script>
+{% endblock %}

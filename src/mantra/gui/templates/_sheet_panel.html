@@ -14,8 +14,8 @@
   {% if a.caution %}<div class="small warnline">留意：{{ a.caution }}</div>{% endif %}
   <div class="small muted">{{ a.model }}</div>
   {% endif %}
-  <button type="button" class="btn small{{ ' light' if a }}" data-ai="{{ r.id }}" {{ 'disabled' if not llm_ok }}>{{ '請 Claude 重新還原' if a else '請 Claude 還原這一列' }}</button>
-  {% if not llm_ok %}<span class="small muted">（{{ llm_msg }}，<a href="/settings">到設定</a>）</span>{% endif %}
+  <a class="btn small{{ ' light' if a }}" href="/m/{{ mid }}/sheet/chat?scope=row:{{ r.id }}&amp;redo=1" title="複製提示到 Claude 對話，再把回答貼回來">{{ '用 Claude 對話重新還原' if a else '用 Claude 對話還原（不用 API）' }}</a>
+  {% if llm_ok %}<button type="button" class="btn small light" data-ai="{{ r.id }}">用 API 還原</button>{% endif %}
   </section>
 
   {% if iast_col %}

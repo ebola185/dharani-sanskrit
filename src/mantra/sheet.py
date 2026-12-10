@@ -806,3 +806,144 @@ def ai_mark(r: Row, iast_text: str) -> str:
     if iast_text and ex.get("ai_filled") == iast_text:
         return "filled"
     return "diff" if iast_text and ai_differs(r, iast_text) else ""
+
+
+# ---------------------------------------------------------------------------
+# 不用 API：匯出提示 → 貼到 Claude 對話 → 把回答貼回來匯入
+# ---------------------------------------------------------------------------
+
+BATCH_SIZE = 25
+
+CHAT_FORMAT = """\
+【回答格式（很重要）】
+只回傳一個 JSON（可以放在 ```json 程式碼區塊裡），不要其他文字。格式：
+{"rows": [
+  {"row": 列編號（題目裡的 #後面的數字，原樣照抄）,
+   "candidates": [
+     {"iast": "IAST，標準變音符號，詞間空格", "confidence": 0 到 1,
+      "words": "逐詞：詞（詞幹、格數性或詞性）意義；用；分隔",
+      "rationale": "依據：哪個版本的哪些字對應哪些梵音、夾注作用、版本差異、連音（150 字內）"}
+   ],
+   "caution": "需要特別留意的不確定處，沒有就空字串"}
+]}
+每一列都要回答，候選 1 到 3 個、最可能的放第一個。"""
+
+
+def scope_rows(rs: list[Row], cs: list[Col], scope: str) -> list[int]:
+    """依範圍取列的索引：section:<列id>、empty（IAST 空白）、all。"""
+    iast = first_col(cs, "iast")
+    idx = list(range(len(rs)))
+    if scope.startswith("row:"):
+        rid = int(scope.split(":", 1)[1] or 0)
+        idx = [k for k, x in enumerate(rs) if x.id == rid]
+        if not idx:
+            raise SheetError("找不到這一列")
+    elif scope.startswith("section:"):
+        rid = int(scope.split(":", 1)[1] or 0)
+        start = next((k for k, x in enumerate(rs) if x.id == rid), None)
+        if start is None:
+            raise SheetError("找不到這一列")
+        while start > 0 and not rs[start].section:
+            start -= 1
+        end = start + 1
+        while end < len(rs) and not rs[end].section:
+            end += 1
+        idx = list(range(start, end))
+    elif scope == "empty":
+        idx = [k for k in idx if not (iast and cell_text(rs, k, iast.id).strip())]
+    return idx
+
+
+def chat_prompt(rs: list[Row], cs: list[Col], idx: list[int], name: str, part: tuple[int, int] = (1, 1)) -> str:
+    """一批列的完整提示（含規則與回答格式），讓使用者貼到 Claude 對話。"""
+    from mantra.reconstruct.llm import RESTORE_SYSTEM
+
+    out = [RESTORE_SYSTEM, "",
+           f"以下是咒語「{name}」工作表的 {len(idx)} 列（第 {part[0]}/{part[1]} 批），依原本順序排列，"
+           "前後列可以互相當作上下文。每列都有編號（#後面的數字），回答時原樣照抄。", ""]
+    for k in idx:
+        inp = row_inputs(rs, cs, k, ctx=0)
+        out.append(f"#{inp['row_id']}（第 {k + 1} 列）")
+        out += [f"  {v}" for v in inp["versions"]] or ["  （沒有版本文字）"]
+        if inp["current_iast"]:
+            out.append(f"  目前 IAST：{inp['current_iast']}")
+        if inp["translation"]:
+            out.append(f"  簡譯：{inp['translation']}")
+        if inp["note"]:
+            out.append(f"  註解：{inp['note'][:300]}")
+    # 批次第一列之前、最後一列之後的 IAST 當作上下文
+    iast = first_col(cs, "iast")
+    if iast and idx:
+        before = [clean_iast(cell_text(rs, j, iast.id)) for j in range(max(0, idx[0] - 2), idx[0])]
+        after = [clean_iast(cell_text(rs, j, iast.id)) for j in range(idx[-1] + 1, min(len(rs), idx[-1] + 3))]
+        if any(before) or any(after):
+            out += ["", "【這一批前後的列（只供參考，不用回答）】"]
+            out += [f"  前：{t}" for t in before if t] + [f"  後：{t}" for t in after if t]
+    out += ["", CHAT_FORMAT]
+    return "\n".join(out)
+
+
+def parse_chat_reply(text: str) -> dict[int, dict]:
+    """解析使用者貼回來的 Claude 回答。回傳 {列 id: {candidates, caution}}；格式不對拋出 SheetError。"""
+    t = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
+    if m:
+        t = m.group(1).strip()
+    starts = [i for i in (t.find("{"), t.find("[")) if i >= 0]
+    if not starts:
+        raise SheetError("找不到 JSON。請把 Claude 的整段回答（含 { } ）貼上來")
+    t = t[min(starts):]
+    end = max(t.rfind("}"), t.rfind("]"))
+    try:
+        data = json.loads(t[:end + 1])
+    except json.JSONDecodeError as e:
+        raise SheetError(f"JSON 格式有誤（第 {e.lineno} 行附近）。回答可能被截斷，請請 Claude 重新完整輸出") from e
+    items = data.get("rows", []) if isinstance(data, dict) else data
+    out = {}
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict):
+            continue
+        try:
+            rid = int(str(it.get("row", "")).lstrip("#").strip())
+        except ValueError:
+            continue
+        cands = []
+        for c in (it.get("candidates") or [])[:3]:
+            if not isinstance(c, dict):
+                continue
+            iast = " ".join(str(c.get("iast", "")).split())
+            if not iast:
+                continue
+            try:
+                conf = max(0.0, min(float(c.get("confidence", 0) or 0), 1.0))
+            except (TypeError, ValueError):
+                conf = 0.0
+            cands.append({"iast": iast, "confidence": conf, "words": str(c.get("words", "") or ""),
+                          "rationale": str(c.get("rationale", "") or "")})
+        if cands:
+            out[rid] = {"candidates": cands, "caution": str(it.get("caution", "") or "")}
+    if not out:
+        raise SheetError("回答裡沒有可用的列（需要 rows → row、candidates → iast）")
+    return out
+
+
+def apply_ai_results(db, mid: int, results: dict[int, dict], model: str, fill: bool) -> dict:
+    """把 Claude 的結果存進各列；fill=True 時，IAST 空白的格子填入第一候選並標「AI」。"""
+    rs, cs = rows(db, mid), cols(db, mid)
+    ids = {r.id: k for k, r in enumerate(rs)}
+    iast = first_col(cs, "iast")
+    cov = covered(rs)
+    saved = filled = 0
+    unknown = []
+    for rid, res in results.items():
+        if rid not in ids:
+            unknown.append(rid)
+            continue
+        save_ai(db, mid, rid, res, model)
+        saved += 1
+        if fill and iast and (rid, iast.id) not in cov and not cell_text(rs, ids[rid], iast.id).strip():
+            top = res["candidates"][0]["iast"]
+            apply_op(db, mid, {"op": "set", "row": rid, "col": iast.id, "text": top})
+            apply_op(db, mid, {"op": "set_extra", "row": rid, "extra": {"ai_filled": top}})
+            filled += 1
+    return {"saved": saved, "filled": filled, "unknown": unknown}

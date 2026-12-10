@@ -193,3 +193,55 @@ def test_restore_row_request_and_parsing():
     assert "Ruki" in calls["system"]
     with pytest.raises(llm.LLMError):
         llm.restore_row([], client=fake)
+
+
+def test_chat_prompt_parse_and_import(db, server):  # noqa: F811
+    mid, _ = sheet.import_xlsx(db, _xlsx(), "對話測試")
+    rs, cs = sheet.rows(db, mid), sheet.cols(db, mid)
+    iast = sheet.first_col(cs, "iast").id
+    sheet.apply_op(db, mid, {"op": "set", "row": rs[2].id, "col": iast, "text": ""})
+    rs = sheet.rows(db, mid)
+
+    # 提示：包含規則、每列編號與各版本（合併格取最上面那格）、回答格式
+    p = sheet.chat_prompt(rs, cs, [0, 1], "對話測試")
+    assert f"#{rs[0].id}（第 1 列）" in p and f"#{rs[1].id}（第 2 列）" in p
+    assert "T0945《楞嚴經》：蘇伽多耶" in p and "簡譯：禮敬如來" in p and "Ruki" in p and '"rows"' in p
+    assert sheet.scope_rows(rs, cs, "empty") == [2]
+    assert sheet.scope_rows(rs, cs, f"section:{rs[1].id}") == [0, 1]
+    assert sheet.scope_rows(rs, cs, f"row:{rs[2].id}") == [2]
+
+    # 解析：容許前後說明文字與 ```json 區塊、#編號、信心超出範圍
+    reply = ('好的，以下是結果：\n```json\n{"rows": [{"row": "#%d", "candidates": [{"iast": " oṃ ", "confidence": 2, '
+             '"words": "oṃ 種子字", "rationale": "唵"}], "caution": ""}, {"row": 999999, "candidates": '
+             '[{"iast": "x", "confidence": 0.1, "words": "", "rationale": ""}], "caution": ""}]}\n```\n希望有幫助' % rs[2].id)
+    parsed = sheet.parse_chat_reply(reply)
+    assert parsed[rs[2].id]["candidates"][0] == {"iast": "oṃ", "confidence": 1.0, "words": "oṃ 種子字", "rationale": "唵"}
+    for bad in ("沒有 JSON", '{"rows": [', '{"rows": []}'):
+        with pytest.raises(sheet.SheetError):
+            sheet.parse_chat_reply(bad)
+
+    # 網頁：產生提示 → 貼回答 → 空白 IAST 填入並標 AI，未知編號略過
+    page = server.get(f"/m/{mid}/sheet/chat", params={"scope": "empty"}).text
+    assert "複製提示" in page and f"#{rs[2].id}" in page and "共 1 列" in page
+    r = server.post(f"/m/{mid}/sheet/chat", data={"scope": "empty", "part": "1", "reply": reply, "fill": "1"})
+    msg = httpx.URL(r.headers["location"]).params["msg"]
+    assert r.headers["location"].startswith(f"/m/{mid}?") and "已匯入 1 列" in msg and "1 列空白的 IAST 已填入" in msg
+    assert "1 個編號不在這張表" in msg
+    d = DB()
+    r2 = sheet.row(d, rs[2].id)
+    assert r2.get(iast) == "oṃ" and sheet.ai_mark(r2, "oṃ") == "filled"
+    assert r2.extra["ai"]["model"] == "Claude 對話（手動貼上）"
+    assert "沒有需要還原的列" in server.get(f"/m/{mid}/sheet/chat", params={"scope": "empty"}).text
+    # 格式錯誤：回到同一批並顯示原因
+    r = server.post(f"/m/{mid}/sheet/chat", data={"scope": "all", "part": "1", "reply": "hello"})
+    loc = httpx.URL(r.headers["location"])
+    assert loc.path == f"/m/{mid}/sheet/chat" and loc.params["kind"] == "error"
+    # 面板：沒有 API 也有「用 Claude 對話還原」
+    assert f"/m/{mid}/sheet/chat?scope=row:{rs[0].id}" in server.get(f"/sheet/row/{rs[0].id}").text
+
+
+def test_chat_batches_split():
+    rs = [sheet.Row(id=i + 1, pos=i, section="", cells={1: "南無"}, spans={}) for i in range(60)]
+    cs = [sheet.Col(id=1, pos=0, kind="version", title="T1")]
+    idx = sheet.scope_rows(rs, cs, "all")
+    assert len(idx) == 60 and [idx[i:i + sheet.BATCH_SIZE] for i in range(0, 60, sheet.BATCH_SIZE)][-1] == list(range(50, 60))

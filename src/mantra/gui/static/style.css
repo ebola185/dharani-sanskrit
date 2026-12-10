@@ -291,3 +291,5 @@ body.sheetmode .pane-foot{display:block;margin:.3em 0 0}
 .sheet td.k-iast.ai-filled::after,.sheet td.k-iast.ai-diff::after{position:absolute;top:2px;right:3px;font-size:10px;line-height:1;padding:2px 4px;border-radius:4px;color:#fff;font-weight:600}
 .sheet td.k-iast.ai-filled::after{content:"AI";background:#b26a00}
 .sheet td.k-iast.ai-diff::after{content:"≠";background:#a33}
+.chatbox{width:100%;font-family:inherit;font-size:.9em;line-height:1.5;padding:.6em;border:1px solid var(--line);border-radius:6px;box-sizing:border-box}
+.chat-scope{gap:.8em;align-items:center;margin-bottom:.8em}
