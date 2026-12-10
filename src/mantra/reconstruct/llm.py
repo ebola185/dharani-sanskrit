@@ -188,3 +188,100 @@ def explain(segment_text: str, parallels: list[str], iast: str, source: str, cli
     data["suggested_iast"] = " ".join(str(data.get("suggested_iast", "")).split())
     data["confidence"] = max(0.0, min(float(data.get("confidence", 0) or 0), 1.0))
     return data, resp.model
+
+
+# ---------------------------------------------------------------------------
+# 工作表用：請 Claude 直接還原一列的 IAST（綜合所有版本、夾注、上下文）
+# ---------------------------------------------------------------------------
+
+RESTORE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "candidates": {
+            "type": "array",
+            "description": "1 到 3 個候選，最可能的放第一個",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "iast": {"type": "string", "description": "IAST（標準變音符號），詞與詞之間用空格；複合詞可用連字號"},
+                    "confidence": {"type": "number", "description": "0 到 1"},
+                    "words": {"type": "string", "description": "逐詞：詞（詞幹、格數性或詞性）意義；用；分隔（繁體中文）"},
+                    "rationale": {"type": "string", "description": "依據：哪個版本的哪些字對應哪些梵音、夾注的作用、版本差異、連音（繁體中文，150 字內）"},
+                },
+                "required": ["iast", "confidence", "words", "rationale"],
+                "additionalProperties": False,
+            },
+        },
+        "caution": {"type": "string", "description": "需要使用者特別留意的不確定處；沒有就留空字串"},
+    },
+    "required": ["candidates", "caution"],
+    "additionalProperties": False,
+}
+
+RESTORE_SYSTEM = (
+    "你是專精漢譯佛典咒語梵漢對音、佛教混合梵語、悉曇學與古典梵語（Pāṇini 連音規則）的校勘助手。"
+    "使用者給你工作表中的一列：同一句咒語在各譯本的漢字音譯（含夾注，如 引、二合、半音、去、上、反切；"
+    "括號中的國字數字是句數，不發音），可能還有使用者目前的 IAST、簡譯、註解，以及前後幾列的 IAST 作為上下文。"
+    "請綜合所有版本還原這一句的梵語原文：\n"
+    "- 以對音最完整、最早或有夾注的版本為主，用其他版本互相印證；版本間有增減字時說明採用哪一種。\n"
+    "- 儘量對應到真實的梵語詞（佛名、菩薩名、咒語常用詞），並符合連音規則；咒語音節（oṃ、hūṃ、phaṭ、svāhā 等）照慣例寫。\n"
+    "- 上下文中同樣的詞要寫法一致。若使用者目前的 IAST 已正確，就把它列為第一候選並說明理由。\n"
+    "- 這是學術推測：不確定時降低信心並在 caution 說明，不要捏造梵本、出處或文獻。\n"
+    "IAST 一律用標準變音符號（ā ī ū ṛ ṃ ḥ ṅ ñ ṭ ḍ ṇ ś ṣ），不要用 â 之類的替代寫法。說明用繁體中文（台灣學術用語）。\n\n"
+    + SANDHI_RULES
+)
+
+
+def restore_row(versions: list[str], *, current_iast: str = "", translation: str = "", note: str = "",
+                context: list[str] | None = None, client=None) -> tuple[dict, str]:
+    """請 Claude 還原工作表的一列。回傳 ({candidates, caution}, 模型名稱)；失敗拋出 LLMError。"""
+    try:
+        import anthropic
+    except ImportError as e:
+        raise LLMError("沒有安裝 anthropic 套件") from e
+    if not versions:
+        raise LLMError("這一列沒有任何版本的漢字")
+    client = client or anthropic.Anthropic()
+    lines = ["【這一列各版本的漢字音譯】"] + [f"- {v}" for v in versions]
+    if current_iast:
+        lines.append(f"【使用者目前的 IAST】{current_iast}")
+    if translation:
+        lines.append(f"【簡譯】{translation}")
+    if note:
+        lines.append(f"【註解】{note[:600]}")
+    if context:
+        lines.append("【上下文（前後列）】\n" + "\n".join(context))
+    try:
+        resp = client.beta.messages.create(
+            model=MODEL,
+            max_tokens=8000,
+            system=RESTORE_SYSTEM,
+            messages=[{"role": "user", "content": "\n".join(lines)}],
+            output_config={"effort": "high", "format": {"type": "json_schema", "schema": RESTORE_SCHEMA}},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        )
+    except anthropic.AuthenticationError as e:
+        raise LLMError("API 金鑰無效，請到「設定」重新設定") from e
+    except anthropic.APIConnectionError as e:
+        raise LLMError("連不到 Claude API，請確認網路") from e
+    except anthropic.APIStatusError as e:
+        raise LLMError(f"Claude API 回傳錯誤（HTTP {e.status_code}）") from e
+    if resp.stop_reason == "refusal":
+        raise LLMError("Claude 沒有回答這一句")
+    if resp.stop_reason == "max_tokens":
+        raise LLMError("回答太長被截斷，請再試一次")
+    text = next((b.text for b in resp.content if b.type == "text"), "")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        raise LLMError("Claude 的回覆格式不正確，請再試一次") from e
+    cands = []
+    for c in data.get("candidates", [])[:3]:
+        iast = " ".join(str(c.get("iast", "")).split())
+        if iast:
+            cands.append({"iast": iast, "confidence": max(0.0, min(float(c.get("confidence", 0) or 0), 1.0)),
+                          "words": str(c.get("words", "")), "rationale": str(c.get("rationale", ""))})
+    if not cands:
+        raise LLMError("Claude 沒有給出候選，請再試一次")
+    return {"candidates": cands, "caution": str(data.get("caution", ""))}, resp.model

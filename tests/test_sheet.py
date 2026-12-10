@@ -108,3 +108,88 @@ def test_sheet_gui_routes(db, server):  # noqa: F811
     # 不是 Excel 的檔案要給清楚的錯誤
     r = server.post("/import", data={"data": "data:text/plain;base64,aGVsbG8=", "name": "x", "filename": "x.txt"})
     assert httpx.URL(r.headers["location"]).params["kind"] == "error"
+
+
+def test_claude_restore_row_and_batch(db, server, monkeypatch):  # noqa: F811
+    import time
+
+    import mantra.gui.server as gs
+    from mantra.reconstruct import llm
+
+    seen = []
+
+    def fake_restore(versions, *, current_iast="", translation="", note="", context=None, client=None):
+        seen.append((versions, current_iast, translation, context))
+        return {"candidates": [{"iast": "oṃ namaḥ", "confidence": 0.8, "words": "oṃ（種子字）",
+                                "rationale": "依 T0945"}], "caution": "第二字待考"}, "claude-test"
+
+    monkeypatch.setattr(llm, "restore_row", fake_restore)
+    monkeypatch.setattr(gs, "llm_status", lambda: (True, ""))
+    mid, _ = sheet.import_xlsx(db, _xlsx(), "Claude 測試")
+    rs, cs = sheet.rows(db, mid), sheet.cols(db, mid)
+    iast = sheet.first_col(cs, "iast").id
+
+    # 單列：送出所有版本（合併格取最上面那格）、目前 IAST、簡譯、前後文；結果存在列上，不改 IAST 格
+    assert server.post(f"/sheet/row/{rs[1].id}/ai").json()["ok"]
+    versions, cur, tr, ctx = seen[-1]
+    assert versions == ["T0945《楞嚴經》：蘇伽多耶"] and cur == "sugatāya" and tr == "禮敬如來"
+    assert ctx and ctx[0].startswith("前1 列：namo")
+    d = DB()
+    r1 = sheet.row(d, rs[1].id)
+    assert r1.extra["ai"]["candidates"][0]["iast"] == "oṃ namaḥ" and r1.get(iast) == "sugatāya"
+    assert sheet.ai_mark(r1, r1.get(iast)) == "diff"
+    panel = server.get(f"/sheet/row/{rs[1].id}").text
+    assert "oṃ namaḥ" in panel and "第二字待考" in panel and "填入 IAST" in panel
+    assert "ai-diff" in server.get(f"/m/{mid}/sheet/grid").text
+
+    # 批次：只還原 IAST 空白的列，並直接填入（標「AI」）；已有內容的 IAST 不動
+    sheet.apply_op(d, mid, {"op": "set", "row": rs[2].id, "col": iast, "text": ""})
+    r = server.post(f"/m/{mid}/sheet/ai", data={"scope": "empty", "fill": "1"})
+    assert r.status_code == 303 and r.headers["location"].startswith("/job/")
+    job = r.headers["location"]
+    for _ in range(100):
+        st = server.get(job, params={"format": "json"}).json()
+        if st["status"] != "running":
+            break
+        time.sleep(0.05)
+    assert st["status"] == "done", st
+    d = DB()
+    r2 = sheet.row(d, rs[2].id)
+    assert r2.get(iast) == "oṃ namaḥ" and sheet.ai_mark(r2, r2.get(iast)) == "filled"
+    assert sheet.row(d, rs[0].id).get(iast) == "namo tathāgatāya"
+    # 手動改過之後，「AI」標記消失
+    sheet.apply_op(d, mid, {"op": "set", "row": rs[2].id, "col": iast, "text": "oṃ"})
+    assert sheet.ai_mark(sheet.row(d, rs[2].id), "oṃ") == "diff"
+    # 沒有設定 API 金鑰時給清楚的訊息
+    monkeypatch.setattr(gs, "llm_status", lambda: (False, "還沒有設定 Claude API 金鑰"))
+    res = server.post(f"/sheet/row/{rs[1].id}/ai").json()
+    assert not res["ok"] and "金鑰" in res["error"]
+
+
+def test_restore_row_request_and_parsing():
+    pytest.importorskip("anthropic")
+    from types import SimpleNamespace
+
+    from mantra.reconstruct import llm
+
+    calls = {}
+    body = {"candidates": [{"iast": " namo   ratna trayāya ", "confidence": 1.4, "words": "w", "rationale": "r"},
+                           {"iast": "", "confidence": 0.2, "words": "", "rationale": ""}], "caution": ""}
+
+    def create(**kw):
+        calls.update(kw)
+        return SimpleNamespace(stop_reason="end_turn", model="claude-x",
+                               content=[SimpleNamespace(type="text", text=json.dumps(body, ensure_ascii=False))])
+
+    fake = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create)))
+    res, model = llm.restore_row(["T0945：南無喝囉怛那哆囉夜耶", "T0944A：曩謨囉怛曩怛囉夜野"],
+                                 current_iast="namo ratna", translation="禮敬三寶",
+                                 context=["前1 列：namo buddhāya"], client=fake)
+    assert model == "claude-x" and res["candidates"] == [
+        {"iast": "namo ratna trayāya", "confidence": 1.0, "words": "w", "rationale": "r"}]
+    msg = calls["messages"][0]["content"]
+    assert "曩謨囉怛曩怛囉夜野" in msg and "namo ratna" in msg and "禮敬三寶" in msg and "namo buddhāya" in msg
+    assert calls["model"] == llm.MODEL and calls["output_config"]["format"]["schema"] is llm.RESTORE_SCHEMA
+    assert "Ruki" in calls["system"]
+    with pytest.raises(llm.LLMError):
+        llm.restore_row([], client=fake)

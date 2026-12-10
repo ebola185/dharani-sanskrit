@@ -142,6 +142,7 @@
     if (res.html !== undefined) td.innerHTML = res.html;
     else (td.querySelector(".ct") || td).textContent = res.text ?? text;
     td.classList.toggle("dash", (res.text ?? text) === "-");
+    if (res.ai !== undefined) { td.classList.toggle("ai-filled", res.ai === "filled"); td.classList.toggle("ai-diff", res.ai === "diff"); }
     say("已存檔");
     if (sel === td) loadPanel(row);
   }
@@ -332,6 +333,29 @@
     const html = await (await fetch(`/sheet/row/${row}`)).text();
     if (panelRow === row) { pane.innerHTML = html; pane.scrollTop = 0; side.scrollTop = 0; }
   }
+  async function refreshMark(row) {
+    // Claude 的結果可能讓「≠」標記改變：重新載入表格（保留捲動位置與選取）
+    await reloadGrid(sel ? {row: rowOf(sel), col: colOf(sel)} : {row, col: null});
+  }
+  // 工具列「Claude 還原」：只有一列時直接在右側做，其他範圍交給背景工作
+  const aiform = document.getElementById("aiform");
+  if (aiform) aiform.addEventListener("submit", (e) => {
+    const scope = aiform.querySelector("input[name=scope]:checked").value;
+    if ((scope === "row" || scope === "section") && !sel) { e.preventDefault(); return say("請先點一格，選好要還原的列", true); }
+    if (scope === "row") {
+      e.preventDefault();
+      aiform.closest("details").open = false;
+      if (!view.side) document.getElementById("sidetoggle").click();
+      let tries = 0;
+      const go = () => { const b = side.querySelector(`[data-ai="${rowOf(sel)}"]`); if (b) b.click(); else if (tries++ < 25) setTimeout(go, 200); };
+      loadPanel.force = true; loadPanel(rowOf(sel)).then(go);
+      return;
+    }
+    if (scope === "section") aiform.querySelector("input[name=scope]:checked").value = "section:" + rowOf(sel);
+    if (!confirm(scope === "all" ? "請 Claude 還原全部的列？列數多時會花一些時間與 API 額度。" : "開始請 Claude 還原？會在背景進行。")) {
+      e.preventDefault(); aiform.querySelector("input[name=scope]:checked").value = scope;
+    }
+  });
   function showTab(name) {
     side.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
     side.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== name));
@@ -354,6 +378,15 @@
       const before = cellText(td);
       if (before && !confirm(`把 IAST 從\n${before}\n換成\n${f.dataset.fill}？（可以按 Ctrl+Z 復原）`)) return;
       await setCell(td, f.dataset.fill, before);
+      loadPanel.force = true;
+      return loadPanel(panelRow);
+    }
+    const ai = e.target.closest("[data-ai]");
+    if (ai) {
+      ai.disabled = true; ai.textContent = "Claude 還原中…（約 10–30 秒）";
+      const res = await post(`/sheet/row/${ai.dataset.ai}/ai`, {});
+      if (!res.ok) { say(res.error || "沒有成功", true); ai.disabled = false; ai.textContent = "請 Claude 還原這一列"; return; }
+      await refreshMark(ai.dataset.ai);
       loadPanel.force = true;
       return loadPanel(panelRow);
     }

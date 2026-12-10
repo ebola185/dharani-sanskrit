@@ -745,3 +745,64 @@ def clean_iast(text: str) -> str:
     # â ê î ô û 是使用者標示連音的寫法，轉寫時當成長音
     t = t.translate(str.maketrans("âêîôûÂÊÎÔÛ", "āeīoūĀEĪOŪ"))
     return " ".join(w for w in t.split() if w.strip("'"))
+
+
+# ---------------------------------------------------------------------------
+# Claude 還原（綜合各版本、夾注、上下文）
+# ---------------------------------------------------------------------------
+
+def cell_text(rs: list[Row], i: int, cid: int) -> str:
+    """第 i 列某欄的文字；被合併格蓋住時，取合併範圍最上面那一格。"""
+    for j in range(i - 1, -1, -1):
+        n = rs[j].spans.get(cid, 1)
+        if n > 1:
+            return rs[j].get(cid) if j + n - 1 >= i else rs[i].get(cid)
+    return rs[i].get(cid)
+
+
+def row_inputs(rs: list[Row], cs: list[Col], i: int, ctx: int = 2) -> dict:
+    """整理送給 Claude 的資料：各版本漢字、目前 IAST、簡譯、註解、前後列。"""
+    r = rs[i]
+    vers = []
+    for c in cs:
+        if c.kind == "version":
+            t = cell_text(rs, i, c.id).strip()
+            if t and t != DASH:
+                vers.append(f"{c.title[:40]}：{t}")
+    iast = first_col(cs, "iast")
+    tr = first_col(cs, "tr")
+    note = first_col(cs, "note")
+    context = []
+    for j in list(range(max(0, i - ctx), i)) + list(range(i + 1, min(len(rs), i + ctx + 1))):
+        if iast:
+            t = clean_iast(cell_text(rs, j, iast.id))
+            if t:
+                context.append(f"{'前' if j < i else '後'}{abs(j - i)} 列：{t}")
+    return dict(versions=vers,
+                current_iast=cell_text(rs, i, iast.id).strip() if iast else "",
+                translation=cell_text(rs, i, tr.id).strip() if tr else "",
+                note=cell_text(rs, i, note.id).strip() if note else "",
+                context=context, row_id=r.id)
+
+
+def save_ai(db, mid: int, rid: int, result: dict, model: str) -> None:
+    """把 Claude 的還原結果存在這一列（不改動 IAST 格，使用者按「填入」才寫進去）。"""
+    sheet_ai = {**result, "model": model, "at": time.time()}
+    apply_op(db, mid, {"op": "set_extra", "row": rid, "extra": {"ai": sheet_ai}})
+
+
+def ai_differs(r: Row, iast_text: str) -> bool:
+    """Claude 的第一候選和目前 IAST 不同（忽略括號說明、大小寫、標點）。"""
+    ai = (r.extra or {}).get("ai")
+    if not ai or not ai.get("candidates"):
+        return False
+    norm = lambda s: re.sub(r"[\s\-'’.,;|/]", "", clean_iast(s).lower())  # noqa: E731
+    return norm(ai["candidates"][0]["iast"]) != norm(iast_text)
+
+
+def ai_mark(r: Row, iast_text: str) -> str:
+    """IAST 格的小標記：filled＝內容是 Claude 填入且尚未人工修改；diff＝Claude 的建議和目前不同。"""
+    ex = r.extra or {}
+    if iast_text and ex.get("ai_filled") == iast_text:
+        return "filled"
+    return "diff" if iast_text and ai_differs(r, iast_text) else ""

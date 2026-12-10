@@ -1,9 +1,26 @@
 {% import "_sheet_macros.html" as mm %}
 <div class="rp" data-r="{{ r.id }}">
   <div class="rp-head"><b>第 {{ no }} 列</b>{% if section %}<span class="muted small">　{{ section }}</span>{% endif %}</div>
+  <section class="rp-ai">
+  <h4>Claude 還原 <span class="small muted">（綜合本列所有版本、夾注與前後文；LLM 推測，請自行判斷）</span></h4>
+  {% set a = r.extra.ai %}
+  {% if a %}
+  <ul class="cands ai">{% for c in a.candidates %}<li>
+    <span class="iast"><b>{{ c.iast }}</b></span> <span class="badge b-llm">Claude</span> <span class="muted">信心 {{ "%.2f" | format(c.confidence) }}</span>
+    {% if iast_col %}{% if c.iast == raw %}<span class="small ok-mark">＝目前的 IAST</span>{% else %}<button type="button" class="btn small" data-fill="{{ c.iast }}" data-ai-fill="1">填入 IAST</button>{% endif %}{% endif %}
+    {% if c.words %}<div class="small">{{ c.words }}</div>{% endif %}
+    {% if c.rationale %}<div class="small muted">{{ c.rationale }}</div>{% endif %}
+  </li>{% endfor %}</ul>
+  {% if a.caution %}<div class="small warnline">留意：{{ a.caution }}</div>{% endif %}
+  <div class="small muted">{{ a.model }}</div>
+  {% endif %}
+  <button type="button" class="btn small{{ ' light' if a }}" data-ai="{{ r.id }}" {{ 'disabled' if not llm_ok }}>{{ '請 Claude 重新還原' if a else '請 Claude 還原這一列' }}</button>
+  {% if not llm_ok %}<span class="small muted">（{{ llm_msg }}，<a href="/settings">到設定</a>）</span>{% endif %}
+  </section>
+
   {% if iast_col %}
   <h4>IAST</h4>
-  {% if raw %}<div class="iast big">{{ raw }}</div>{% else %}<div class="muted">（這一列還沒有 IAST，可以用下面的版本推測）</div>{% endif %}
+  {% if raw %}<div class="iast big">{{ raw }}</div>{% else %}<div class="muted">（這一列還沒有 IAST，可以請 Claude 還原）</div>{% endif %}
   {% if clean %}
   {% if clean != raw %}<div class="small muted">轉寫依據：<span class="iast">{{ clean }}</span>（括號內、「/」之後與漢字說明不轉寫）</div>{% endif %}
   <div class="kv small">
@@ -19,12 +36,12 @@
   {% endif %}
   {% endif %}
 
-  <h4>用版本推測 IAST <span class="small muted">（規則推測，僅供參考）</span></h4>
+  <details class="rp-rule"><summary class="small">規則推測（不用 AI，錯誤較多，僅供比對）</summary>
   <div class="small">{% for c in cols if c.kind == 'version' %}{% set t = texts[c.id] %}
     <div class="rp-ver"><div class="muted">{{ c.title | short(28) }}</div><div>{{ t or "（空）" }}</div>
       {% if t and t != '-' %}<button type="button" class="btn small light" data-guess="{{ c.id }}">用這個版本推測</button>{% endif %}
       <div class="guess" data-guess-out="{{ c.id }}"></div></div>
-  {% endfor %}</div>
+  {% endfor %}</div></details>
 
   <h4>Claude 解說 <span class="small muted">（LLM 推測）</span></h4>
   {% set e = r.extra.explain %}

@@ -214,6 +214,8 @@ class App:
         r("GET", r"/sheet/row/(\d+)", self.sheet_row_panel)
         r("GET", r"/sheet/row/(\d+)/guess", self.sheet_row_guess)
         r("POST", r"/sheet/row/(\d+)/explain", self.sheet_row_explain)
+        r("POST", r"/sheet/row/(\d+)/ai", self.sheet_row_ai)
+        r("POST", r"/m/(\d+)/sheet/ai", self.sheet_ai_batch)
         r("GET", r"/import", self.import_page)
         r("POST", r"/import", self.import_save)
         r("POST", r"/m/(\d+)/rename", self.mantra_rename)
@@ -349,8 +351,9 @@ class App:
                 d = _scripts_for(sh.clean_iast(r.get(iast_col.id)))
                 if d:
                     scripts[r.id] = d
+        ai = {r.id: sh.ai_mark(r, r.get(iast_col.id)) for r in rs} if iast_col else {}
         return dict(cols=cs, rows=rs, covered=sh.covered(rs), sec_span=sh.sections(rs), scripts=scripts,
-                    iast_col=iast_col, kind_label=sh.KIND_LABEL)
+                    iast_col=iast_col, kind_label=sh.KIND_LABEL, ai_marks=ai)
 
     def sheet_page(self, q, form, mid):
         from mantra import sheet as sh
@@ -391,6 +394,8 @@ class App:
             if iast and int(op.get("col") or 0) == iast.id:
                 out["html"] = str(_env.get_template("_sheet_macros.html").module.iast_inner(
                     out.get("text", ""), _scripts_for(sh.clean_iast(out.get("text", "")))))
+                r = sh.row(db, int(op.get("row") or 0))
+                out["ai"] = sh.ai_mark(r, out.get("text", "")) if r else ""
         return {"ok": True, **out}
 
     def sheet_rebuild(self, q, form, mid):
@@ -506,6 +511,103 @@ class App:
         r.extra["explain"] = {**detail, "model": model}
         sh.apply_op(db, mid, {"op": "set_extra", "row": r.id, "extra": {"explain": r.extra["explain"]}})
         return {"ok": True}
+
+    def sheet_row_ai(self, q, form, rid):
+        """請 Claude 綜合各版本還原這一列的 IAST（結果存在這一列，按「填入」才寫進 IAST 格）。"""
+        from mantra import sheet as sh
+        from mantra.reconstruct import llm
+
+        ok, msg = llm_status()
+        if not ok:
+            return {"ok": False, "error": msg}
+        db = DB()
+        r, mid, cs, rs = self._sheet_row(db, rid)
+        i = next(k for k, x in enumerate(rs) if x.id == r.id)
+        inp = sh.row_inputs(rs, cs, i)
+        if not inp["versions"]:
+            return {"ok": False, "error": "這一列沒有任何版本的漢字可以還原"}
+        try:
+            res, model = llm.restore_row(inp["versions"], current_iast=inp["current_iast"],
+                                         translation=inp["translation"], note=inp["note"], context=inp["context"])
+        except llm.LLMError as e:
+            return {"ok": False, "error": str(e)}
+        sh.save_ai(db, mid, r.id, res, model)
+        return {"ok": True}
+
+    def sheet_ai_batch(self, q, form, mid):
+        """背景工作：請 Claude 還原多列（一個段落、IAST 空白的列、或全部）。"""
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        from mantra import sheet as sh
+        from mantra.reconstruct import llm
+
+        db = DB()
+        m = self._mantra(db, mid)
+        ok, msg = llm_status()
+        if not ok:
+            raise Redirect(with_msg(f"/m/{mid}", msg, "error"))
+        scope = (form.get("scope") or ["empty"])[0]
+        fill = bool(form.get("fill"))
+        redo = bool(form.get("redo"))
+        cs, rs = sh.cols(db, m["id"]), sh.rows(db, m["id"])
+        iast_col = sh.first_col(cs, "iast")
+        idx = list(range(len(rs)))
+        if scope.startswith("section:"):
+            rid = int(scope.split(":", 1)[1] or 0)
+            start = next((k for k, x in enumerate(rs) if x.id == rid), None)
+            if start is None:
+                raise Redirect(with_msg(f"/m/{mid}", "找不到這一列", "error"))
+            while start > 0 and not rs[start].section:
+                start -= 1
+            end = start + 1
+            while end < len(rs) and not rs[end].section:
+                end += 1
+            idx = list(range(start, end))
+        elif scope == "empty":
+            idx = [k for k in idx if not (iast_col and sh.cell_text(rs, k, iast_col.id).strip())]
+        jobs = []
+        for k in idx:
+            if not redo and (rs[k].extra or {}).get("ai"):
+                continue
+            inp = sh.row_inputs(rs, cs, k)
+            if inp["versions"]:
+                jobs.append((k, inp))
+        if not jobs:
+            raise Redirect(with_msg(f"/m/{mid}", "範圍內沒有需要還原的列（沒有漢字，或已經請 Claude 還原過）。"))
+        mid_i = m["id"]
+
+        def work(job: Job) -> str:
+            d = DB()
+            done = failed = filled = 0
+            job.say(f"共 {len(jobs)} 列，每列約 10–30 秒，同時處理 4 列。")
+            with ThreadPoolExecutor(4) as ex:
+                futs = {ex.submit(llm.restore_row, inp["versions"], current_iast=inp["current_iast"],
+                                  translation=inp["translation"], note=inp["note"], context=inp["context"]): (k, inp)
+                        for k, inp in jobs}
+                for f in as_completed(futs):
+                    k, inp = futs[f]
+                    try:
+                        res, model = f.result()
+                    except llm.LLMError as e:
+                        failed += 1
+                        job.say(f"第 {k + 1} 列失敗：{e}")
+                        continue
+                    sh.save_ai(d, mid_i, inp["row_id"], res, model)
+                    if fill and iast_col and not inp["current_iast"]:
+                        top = res["candidates"][0]["iast"]
+                        rr = sh.row(d, inp["row_id"])
+                        if rr is not None and (rr.id, iast_col.id) not in sh.covered(sh.rows(d, mid_i)):
+                            sh.apply_op(d, mid_i, {"op": "set", "row": rr.id, "col": iast_col.id, "text": top})
+                            sh.apply_op(d, mid_i, {"op": "set_extra", "row": rr.id, "extra": {"ai_filled": top}})
+                            filled += 1
+                    done += 1
+                    job.say(f"第 {k + 1} 列完成（{done}/{len(jobs)}）：{res['candidates'][0]['iast']}")
+            note = f"Claude 已還原 {done} 列" + (f"，其中 {filled} 列空白的 IAST 已填入" if filled else "") + \
+                (f"，{failed} 列失敗" if failed else "") + "。有「AI」或「≠」標記的格子可以點開右側比對。"
+            return with_msg(f"/m/{mid_i}", note, "error" if failed and not done else "ok")
+
+        job = start_job(f"請 Claude 還原「{_short_name(m['name'], 20)}」{len(jobs)} 列", f"/m/{mid}", work)
+        raise Redirect(f"/job/{job.id}")
 
     def import_page(self, q, form):
         return render("import.html", q=q)

@@ -277,3 +277,17 @@ body.chantmode .sheet col[data-c]{width:auto!important}
 body.sheetmode .pane-foot{display:block;margin:.3em 0 0}
 @media (min-width:1000px){body.sheetmode{overflow:hidden}}
 @media (max-width:999px){.sheet-split{grid-template-columns:1fr;height:auto}.sheet-wrap{max-height:75vh}}
+/* Claude 還原 */
+.aimenu{position:relative;display:inline-block}
+.aimenu .menu-body{left:0;right:auto;width:27em}
+.aimenu summary.ai-btn{background:#b26a00;color:#fff;border-color:#b26a00}
+.rp-ai{background:#fff8ec;border:1px solid #ecd9b5;border-radius:8px;padding:.3em .8em .7em;margin-bottom:.8em}
+.rp-ai h4{margin-top:.4em}
+.cands.ai li{display:block}
+.ok-mark{color:#2e7d32}
+.warnline{color:#8a4b00;margin:.3em 0}
+.rp-rule{margin:.8em 0}.rp-rule summary{cursor:pointer;color:#6b5430}
+.sheet td.k-iast.ai-filled,.sheet td.k-iast.ai-diff{position:relative}
+.sheet td.k-iast.ai-filled::after,.sheet td.k-iast.ai-diff::after{position:absolute;top:2px;right:3px;font-size:10px;line-height:1;padding:2px 4px;border-radius:4px;color:#fff;font-weight:600}
+.sheet td.k-iast.ai-filled::after{content:"AI";background:#b26a00}
+.sheet td.k-iast.ai-diff::after{content:"≠";background:#a33}
