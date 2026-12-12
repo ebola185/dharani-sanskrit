@@ -158,3 +158,80 @@ document.addEventListener("submit", (e) => {
   }
   apply();
 })();
+
+// ---- IAST 字母輸入小工具：任何輸入框都能用 --------------------------------------
+// 1) 右下角「ā」按鈕打開字母盤，點一下就插入到游標位置（游標不會跑掉）。
+// 2) 快速鍵：在輸入框打一個字母後按 Ctrl+;（分號），會依序換成帶符號的字母，例如 a→ā、s→ś→ṣ→s。
+(function () {
+  const LETTERS = ["ā", "ī", "ū", "ṛ", "ṝ", "ḷ", "ḹ", "ṃ", "ḥ", "ṅ", "ñ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ṁ", "'"];
+  const CYCLE = {a: "ā", ā: "a", i: "ī", ī: "i", u: "ū", ū: "u", r: "ṛ", ṛ: "ṝ", ṝ: "r", l: "ḷ", ḷ: "ḹ", ḹ: "l",
+    m: "ṃ", ṃ: "ṁ", ṁ: "m", h: "ḥ", ḥ: "h", n: "ṅ", ṅ: "ñ", ñ: "ṇ", ṇ: "n", t: "ṭ", ṭ: "t", d: "ḍ", ḍ: "d",
+    s: "ś", ś: "ṣ", ṣ: "s"};
+  const isField = (el) => el && ((el.tagName === "TEXTAREA" && !el.readOnly) ||
+    (el.tagName === "INPUT" && /^(text|search|)$/.test(el.type || "") && !el.readOnly));
+  let last = null;
+  document.addEventListener("focusin", (e) => { if (isField(e.target)) last = e.target; });
+
+  function target() {
+    if (isField(document.activeElement)) return document.activeElement;
+    if (window.mantraIastTarget) { const t = window.mantraIastTarget(); if (t) return t; }  // 工作表：選取的格子
+    return last && document.body.contains(last) ? last : null;
+  }
+  function insert(el, text, replaceBefore = 0) {
+    el.focus();
+    const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+    el.setRangeText(text, s - replaceBefore, e, "end");
+    el.dispatchEvent(new Event("input", {bubbles: true}));
+  }
+  function cycleBefore(el) {
+    const s = el.selectionStart;
+    if (s == null || s !== el.selectionEnd || s === 0) return false;
+    const ch = el.value[s - 1], low = ch.toLowerCase(), up = ch !== low;
+    const nx = CYCLE[low];
+    if (!nx) return false;
+    insert(el, up ? nx.toUpperCase() : nx, 1);
+    return true;
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && !e.altKey && (e.key === ";" || e.code === "Semicolon") && isField(e.target)) {
+      if (cycleBefore(e.target)) e.preventDefault();
+    }
+  }, true);
+
+  const box = document.createElement("div");
+  box.className = "iastpad";
+  box.innerHTML = `<button type="button" class="ip-toggle" title="IAST 字母輸入（快速鍵：打字母後按 Ctrl+;）">ā</button>
+    <div class="ip-body" hidden>
+      <div class="ip-keys"></div>
+      <div class="ip-foot"><button type="button" class="ip-shift" title="大寫">大寫</button>
+        <span>先點要輸入的格子，再點字母。也可以打字母後按 <b>Ctrl+;</b> 換成帶符號的字母（a→ā、s→ś→ṣ）。</span></div>
+    </div>`;
+  const keys = box.querySelector(".ip-keys");
+  let upper = false;
+  function draw() {
+    keys.innerHTML = LETTERS.map((c) => `<button type="button" data-ch="${c}">${upper ? c.toUpperCase() : c}</button>`).join("");
+  }
+  draw();
+  // mousedown 不搶焦點：游標留在原本的輸入框
+  box.addEventListener("mousedown", (e) => { if (e.target.closest("button")) e.preventDefault(); });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("ip-toggle")) {
+      const body = box.querySelector(".ip-body");
+      body.hidden = !body.hidden;
+      localStorage.setItem("mantra.iastpad", body.hidden ? "" : "1");
+      return;
+    }
+    if (b.classList.contains("ip-shift")) { upper = !upper; b.classList.toggle("on", upper); return draw(); }
+    if (b.dataset.ch) {
+      const el = target();
+      if (!el) { b.blur(); return alert("請先點一下要輸入的欄位"); }
+      insert(el, upper ? b.dataset.ch.toUpperCase() : b.dataset.ch);
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.appendChild(box);
+    if (localStorage.getItem("mantra.iastpad")) box.querySelector(".ip-body").hidden = false;
+  });
+})();

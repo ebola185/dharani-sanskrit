@@ -159,6 +159,8 @@
     }
   });
   editor.addEventListener("blur", () => finishEdit(true));
+  // IAST 字母小工具：沒有輸入框在用時，插入到選取的格子（自動開始編輯）
+  window.mantraIastTarget = () => { if (!editing && sel) startEdit(sel); return editing ? editor : null; };
   wrap.addEventListener("scroll", () => { if (editing) finishEdit(true); });
 
   // 方向鍵移動：用畫面位置找鄰格（合併儲存格也能正確移動）
