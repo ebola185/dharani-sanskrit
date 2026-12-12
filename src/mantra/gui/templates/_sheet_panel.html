@@ -29,8 +29,8 @@
     <div>悉曇體</div><div class="sidd">{{ info.siddham }}</div>
     {% if info.split | length > 1 %}<div>連音拆解</div><div><span class="iast">{{ info.split | join(" + ") }}</span>{% if info.rules %}<div class="muted">{{ info.rules | join("；") }}</div>{% endif %}</div>{% endif %}
     <div>詞法</div>
-    <div>{% for w in info.words %}<div><span class="iast"><b>{{ w.word }}</b></span>：{% if w.readings %}{% set a = w.readings[0] %}{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% endif %}{% if a.en %}<span class="muted"> {{ a.en[:70] }}</span>{% endif %}
-      {% for b in w.readings[1:] %}<div class="muted" style="margin-left:1.2em">或：{{ b.stem }}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
+    <div>{% for w in info.words %}<div><span class="iast"><b>{{ w.word }}</b></span>{{ mm.dict_links(w.readings[0].stem if w.readings else w.word, w.word) }}：{% if w.readings %}{% set a = w.readings[0] %}{{ a.stem }}（{{ a.pos }}{% if a.grammar %}；{{ a.grammar }}{% endif %}）{% if a.zh %}「{{ a.zh }}」{% endif %}{% if a.en %}<span class="muted"> {{ a.en[:70] }}</span>{% endif %}
+      {% for b in w.readings[1:] %}<div class="muted" style="margin-left:1.2em">或：{{ b.stem }}{% if b.stem != w.readings[0].stem %}{{ mm.dict_links(b.stem) }}{% endif %}（{{ b.pos }}{% if b.grammar %}；{{ b.grammar }}{% endif %}）{% if b.zh %}「{{ b.zh }}」{% endif %}</div>{% endfor %}
       {% else %}<span class="muted">字典查不到（可能是咒語音節）</span>{% endif %}</div>{% endfor %}</div>
   </div>
   {% endif %}

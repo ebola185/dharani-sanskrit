@@ -1,3 +1,6 @@
 {% macro zy_words(ws) %}<span class="zyv">{% for w in ws %}<span class="zyw">{% for syl, z in w %}<span class="zys" title="{{ syl }}">{% for u in z | zy_units %}<span>{{ u }}</span>{% endfor %}</span>{% endfor %}</span>{% endfor %}</span>{% endmacro %}
 
 {% macro iast_inner(text, sc) %}<div class="ct">{{ text }}</div>{% if sc %}{% if sc.zy %}<div class="sub s-zy">{{ zy_words(sc.zy) }}</div>{% endif %}{% if sc.deva %}<div class="sub s-deva">{{ sc.deva }}</div>{% endif %}{% if sc.sidd %}<div class="sub s-sidd">{{ sc.sidd }}</div>{% endif %}{% endif %}{% endmacro %}
+
+
+{% macro dict_links(term, word="") %}{% set t = (term or word) | replace("√", "") %}<span class="dictlinks" title="用「{{ t }}」查辭典（開新分頁）"><a href="https://sanskritdictionary.com/?iencoding=iast&amp;q={{ t | urlencode }}&amp;lang=sans&amp;action=Search" target="_blank" rel="noopener">SD</a><a href="https://www.wisdomlib.org/index.php?type=search&amp;mode=text&amp;input={{ t | urlencode }}" target="_blank" rel="noopener">WL</a><a href="https://www.google.com/search?hl=zh-TW&amp;q={{ (t ~ ' 梵語') | urlencode }}" target="_blank" rel="noopener">G</a></span>{% endmacro %}

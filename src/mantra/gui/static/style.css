@@ -307,3 +307,7 @@ body.sheetmode .pane-foot{display:block;margin:.3em 0 0}
 .zys{align-items:flex-start;border-bottom:none;border-radius:4px;padding:.12em .22em .15em;background:#f3e7cf}
 .zyw .zys:nth-child(even){background:#dfeaf3}
 .zyw{gap:.12em}
+/* 右側面板：辭典搜尋 */
+.dictlinks{display:inline-flex;gap:3px;margin:0 .35em;vertical-align:1px}
+.dictlinks a{font-size:11px;line-height:1;padding:3px 5px;border-radius:4px;border:1px solid #d9ccb2;background:#fbf7ef;color:#6b5430;text-decoration:none;font-weight:600}
+.dictlinks a:hover{background:#6b5430;color:#fff}

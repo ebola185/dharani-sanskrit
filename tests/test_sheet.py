@@ -102,6 +102,9 @@ def test_sheet_gui_routes(db, server):  # noqa: F811
     assert "gate gate" in server.get(f"/m/{mid}/sheet/grid").text
     panel = server.get(f"/sheet/row/{rs[0].id}").text
     assert "गते" in panel and "南無薩怛他(一)" in panel
+    # 每個詞都有辭典搜尋按鈕（sanskritdictionary.com、wisdomlib、Google）
+    assert "sanskritdictionary.com/?iencoding=iast&amp;q=" in panel and "wisdomlib.org/index.php?type=search" in panel
+    assert "google.com/search?hl=zh-TW" in panel
     x = server.get(f"/m/{mid}/sheet.xlsx")
     assert x.status_code == 200 and x.content[:2] == b"PK"
     assert server.get(f"/m/{mid}/classic").status_code == 200
